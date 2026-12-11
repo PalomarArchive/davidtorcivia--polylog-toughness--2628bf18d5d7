@@ -1,0 +1,98 @@
+\section{Elementary tools and the binary transversal test}\label{sec:tools}
+
+\subsection{Toughness, switches, and elementary rules}\label{sec:elementary}
+
+\begin{proposition}\label{prop:toughness-basics}
+Let $G$ be a $t$-tough graph with real $t \ge 0$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $G$ is noncomplete, then $\kappa(G) \ge 2t$, $\delta(G) \ge 2t$, $|V(G)| \ge 2t + 2$, and $|\Gamma_G(I)| \ge t|I|$ for every independent set $I \subseteq V(G)$.
+  \item Deleting any $b$ vertices from $G$ leaves a $(t - b/2)$-tough graph whenever $t - b/2 \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), a minimum cut gives $\kappa(G) \ge 2t$; isolating any non-universal vertex $x$ via $N_G(x)$ gives $\deg_G(x) \ge 2t$ (and any universal vertex has larger degree), whence $|V(G)| \ge |N_G[x]| + 1 \ge 2t + 2$. For an independent set $I$, $|I| \le 1$ uses $\delta(G) \ge 2t$, and $|I| \ge 2$ uses $c(G - \Gamma_G(I)) \ge |I|$. For~(2), adding a deleted $b$-set $X$ back to any cut $S$ of $G - X$ with $c := c(G - X - S) \ge 2$ gives $|S| \ge tc - b \ge (t - b/2)c$.
+\end{proof}
+
+\begin{definition}[Switches and promises]\label{def:switch}
+A \emph{switch} at $w \in V(G)$ with \emph{support} $U_w \subseteq V(G) \setminus \{w\}$ consists of two vertex-disjoint path partitions $\mathcal{P}_w^{\mathrm{base}}$ of $U_w$ and $\mathcal{P}_w^{\mathrm{aug}}$ of $U_w \cup \{w\}$, where every path has two distinct endpoints and the two partitions induce the same set of unordered endpoint pairs.
+\end{definition}
+
+If every path of $\mathcal{P}_w^{\mathrm{base}}$ occurs as a contiguous subpath of a vertex-disjoint path family $\mathcal{Q}$ missing $w$, substituting $\mathcal{P}_w^{\mathrm{aug}}$ simultaneously (reversing paths as needed) covers $V(\mathcal{Q}) \cup \{w\}$ with the same ordered endpoints, even when vertices redistribute among paths; pairwise disjoint supports commute. A \emph{promise} records that a root will be given a switch if a later tree contains it.
+
+\begin{proposition}\label{prop:elementary}
+The following four rules hold.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Convex price-capacity rule.)} Let $v_1, \dots, v_m \in \mathbb{R}^N$ ($m \ge 1$) and $c \in \mathbb{R}^N$. If for every $y \in \mathbb{R}_{\ge 0}^N$ some $v_i$ satisfies $v_i \cdot y \le c \cdot y$, then some convex combination $v$ of $\{v_1, \dots, v_m\}$ satisfies $v \le c$ coordinatewise.
+  \item \emph{(Exponential tails.)} For $X_1, \dots, X_m \in [0, 1]$ with deterministic bounds $\mu_i \ge \mathbb{E}[X_i \mid X_1, \dots, X_{i-1}]$ summing to $\mu$, we have $\Pr(\sum X_i \ge x) \le e^\mu 2^{-x}$ (in particular $\Pr(\sum X_i \ge 2\mu) \le (e/4)^\mu$). For independent indicators $X_1, \dots, X_m \in \{0, 1\}$ with mean sum $\mu$, $\Pr(\sum X_i \le \mu/2) \le 2^{\mu/2} e^{-\mu/2} \le e^{-\mu/8}$. Throughout we use $2/3 < \ln 2 < 3/4$ and $e < 3$.
+  \item \emph{(Integer flows, Hall, Menger.)} In any finite directed network with nonnegative integer capacities, maximum integer flow equals minimum cut capacity and decomposes into source-to-sink paths after cycle removal. Hence: (a) a bipartite graph on $(U_1, U_2)$ admits an injection $U_1 \to U_2$ iff $|N(I)| \ge |I|$ for all $I \subseteq U_1$; (b) the maximum number of pairwise vertex-disjoint $U_1$--$U_2$ paths (allowing length~$0$ at $U_1 \cap U_2$) equals the minimum size of a vertex set separating $U_1$ from $U_2$ (allowed to meet $U_1 \cup U_2$).
+  \item \emph{(Lov\'asz local lemma.)} Let $E_1, \dots, E_m$ be events on nonempty subsets of $k_i \ge 1$ mutually independent variables, with $i \sim j$ ($i \ne j$) when $E_i, E_j$ share a variable. If $x_1, \dots, x_m \in [0, 1)$ satisfy $\Pr(E_i) \le x_i \prod_{j \sim i} (1 - x_j)$, then $\Pr(\bigcap_i \overline{E_i}) > 0$. In particular: (a) $x_i := 2^{k_i} \Pr(E_i)$ suffices when the sum of $x_j$ incident to any single variable is at most $1/8$; (b) if each event has dependency degree at most $d_L \ge 1$ and $\Pr(E_i) \le 1/(4(d_L + 1))$, then $x_i := 1/(d_L + 1)$ suffices.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), minimize $f(x) := \|(x - c)_+\|_2^2$ on the compact convex hull of $\{v_1, \dots, v_m\}$. At a minimizer $x^*$, put $y := (x^* - c)_+ \ge 0$; if $y \ne 0$, picking $v_i$ with $v_i \cdot y \le c \cdot y$ gives right derivative $2y \cdot (v_i - x^*) \le -2\|y\|_2^2 < 0$, contradiction.
+
+For~(2), $2^a \le 1 + a \le e^a$ on $[0, 1]$ and successive conditioning give $\mathbb{E}[2^{\sum X_i}] \le e^\mu$; Markov yields $e^\mu 2^{-x}$. For independent indicators, $2^{-a} = 1 - a/2 \le e^{-a/2}$ gives $\mathbb{E}[2^{-\sum X_i}] \le e^{-\mu/2}$, so Markov yields $2^{\mu/2} e^{-\mu/2} \le e^{-\mu/8}$ using $\ln 2 < 3/4$. Midpoint and trapezoid bounds on $\int_1^2 t^{-1}\,dt$ give $2/3 < \ln 2 < 3/4$, and $\sum_{k \ge 0} 1/k! < 3$ gives $e < 3$.
+
+For~(3), unit residual augmentations terminate at a saturated cut; unit side capacities give~(a), and splitting each vertex into an entrance--exit unit arc gives~(b).
+
+For~(4), induct on $|S|$ to prove $\Pr(\bigcap_{j \in S} \overline{E_j}) > 0$ and $\Pr(E_i \mid \bigcap_{j \in S} \overline{E_j}) \le x_i$ for $i \notin S$: splitting $S = S_1 \sqcup S_2$ into neighbors and nonneighbors of $i$ gives
+\[
+  \Pr\!\left(E_i \,\middle|\, \bigcap_{j \in S} \overline{E_j}\right)
+  \le \frac{\Pr(E_i)}{\Pr\bigl(\bigcap_{j \in S_1} \overline{E_j} \mid \bigcap_{j \in S_2} \overline{E_j}\bigr)}
+  \le \frac{\Pr(E_i)}{\prod_{j \in S_1} (1 - x_j)} \le x_i.
+\]
+For~(a), assigning each $j \sim i$ to one shared variable gives $\prod_{j \sim i}(1 - x_j) \ge (1 - 1/8)^{k_i} > 2^{-k_i}$; for~(b), $(1 - 1/(d_L + 1))^{d_L} \ge 1/e > 1/4$.
+\end{proof}
+
+\subsection{The binary transversal test}\label{sec:transversal}
+
+The following lemma gives a binary-homology proof of the selection principle of Aharoni and Berger~\cite{AharoniBerger2006}.
+
+\begin{lemma}\label{lem:transversal}
+Let $M$ be a finite multigraph with named edge set $E$, let $c(E')$ count components (including isolates) on edge set $E' \subseteq E$, and let $c_0 \le c(E)$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Given a conflict graph $G_{\mathrm{conf}}$ on vertex set $E$, suppose that for every $X \subseteq E$, every total dominating set of $G_{\mathrm{conf}}[X]$ (every $x \in X$ has a neighbor in the set) has size at least $2[c(E \setminus X) - c_0]$. Then there exists a forest $F_0 \subseteq E$ with $c_0$ components independent in $G_{\mathrm{conf}}$.
+  \item In particular, if each edge $e \in E$ claims at most $b > 0$ resources, and for every $X \subseteq E$ every resource set hitting all claims of $X$ has size at least
+  \begin{equation}\label{eq:transversal}
+    2b\,[c(E \setminus X) - c_0],
+  \end{equation}
+  then there exists a forest $F_0 \subseteq E$ with $c_0$ components whose edges have pairwise disjoint claims.
+\end{enumerate}
+\end{lemma}
+
+Setting $X = \varnothing$ forces $c_0 = c(E)$. Placing a separate vertex pair with parallel edges per request yields disjoint (or conflict-free) representatives.
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Part~(2) follows from~(1) by putting an edge in $G_{\mathrm{conf}}$ between distinct options with intersecting claims: the resource union of any total dominating set $D_0 \subseteq X$ has size at most $b|D_0|$ and hits all claims of $X$, forcing $|D_0| \ge 2[c(E \setminus X) - c_0]$ (if $G_{\mathrm{conf}}[X]$ has an isolate, no total dominating set exists and~(1) is vacuous). We prove~(1), where $c_0 = c(E)$.
+
+For a finite simplicial complex $\mathcal{K}$ (including $\varnothing$ of dimension $-1$), let $C_d(\mathcal{K})$ be the $\mathbb{F}_2$-vector space on $d$-dimensional faces with boundary $\partial(\sigma) := \sum_{x \in \sigma}(\sigma \setminus \{x\})$ and $\partial(\varnothing) := 0$, so $\partial^2 = 0$. Write $h(\mathcal{K}) \ge a$ ($a \ge 0$) if every cycle in dimensions $-1$ through $a - 2$ bounds ($a = 0$ is automatic).
+
+\begin{claim}\label{clm:tr-join}
+Cones satisfy $h(\mathcal{K}) \ge a$ for every $a \ge 0$. For disjoint ground sets, $h(\mathcal{K}_1 * \mathcal{K}_2) \ge h(\mathcal{K}_1) + h(\mathcal{K}_2)$.
+\end{claim}
+
+\begin{claimproof}{clm:tr-join}
+For a cone with apex $v$, $u(\sigma) := \sigma \cup \{v\}$ ($v \notin \sigma$) and $u(\sigma) := 0$ ($v \in \sigma$) satisfies $\partial u + u \partial = \mathrm{id}$. For the join, decompose $C_*(\mathcal{K}_1)$ and $C_*(\mathcal{K}_2)$ into two-term identity pairs ($0 \to \mathbb{F}_2 \xrightarrow{\sim} \mathbb{F}_2 \to 0$) and isolated homology generators in degrees $\ge a_1 - 1$ and $\ge a_2 - 1$ respectively. Tensoring bases gives $C_d(\mathcal{K}_1 * \mathcal{K}_2) \cong \bigoplus_{p+q=d-1} C_p(\mathcal{K}_1) \otimes C_q(\mathcal{K}_2)$ with differential $\partial_1 \otimes \mathrm{id} + \mathrm{id} \otimes \partial_2$. Any tensor factor containing a two-term pair contracts by inverting that pair on its lower term and sending its upper term to $0$ (cross terms cancel via $\partial^2 = 0$). Surviving degrees are at least $(a_1 - 1) + (a_2 - 1) + 1 = a_1 + a_2 - 1$.
+\end{claimproof}
+
+\begin{claim}\label{clm:tr-indep}
+If every total dominating set of a graph $J$ has size at least $2a$ ($a \ge 0$), then $h(\mathcal{I}(J)) \ge a$.
+\end{claim}
+
+\begin{claimproof}{clm:tr-indep}
+Induct on $e(J)$; $a = 0$ is automatic. If $a \ge 1$, an isolate makes $\mathcal{I}(J)$ a cone (Claim~\ref{clm:tr-join}), and the empty graph is impossible, so pick an edge $xy$. Both $J_1 := J - xy$ (bound $2a$) and $J_2 := J - (N_J[x] \cup N_J[y])$ (bound $2(a - 1)$, since adding $x, y$ restores total domination) satisfy the induction hypothesis. Fill any cycle $z \in C_d(\mathcal{I}(J))$ ($d \le a - 2$) in $\mathcal{I}(J_1)$ as $z = \partial(w_1)$ with $w_1 = w_0 + \{x, y\} * \beta$, $w_0 \in C_{d+1}(\mathcal{I}(J))$, and $\beta \in C_{d-1}(\mathcal{I}(J_2))$. Inspecting faces containing $\{x, y\}$ in $\partial(w_1) = z$ gives $\partial(\beta) = 0$. Pick $\beta' \in C_d(\mathcal{I}(J_2))$ with $\partial(\beta') = \beta$; then $w_1 + \partial(\{x, y\} * \beta') = w_0 + \{x\} * \beta' + \{y\} * \beta' \in C_{d+1}(\mathcal{I}(J))$ fills $z$.
+\end{claimproof}
+
+\begin{claim}\label{clm:tr-matroid}
+For the complex $\mathcal{M}$ of linearly independent subsets of columns of an $\mathbb{F}_2$-matrix of rank $r$, $h(\mathcal{M}) \ge r$.
+\end{claim}
+
+\begin{claimproof}{clm:tr-matroid}
+Induct on the column count, discarding zero columns ($r = 0$ is automatic). An indispensable column gives a cone (Claim~\ref{clm:tr-join}). Otherwise delete a nonzero column $v$: the deletion $\mathcal{M}_1$ has rank $r$ and the link $\mathcal{M}_2$ (quotient modulo $\langle v \rangle$) has rank $r - 1$. Writing a cycle $z \in C_d(\mathcal{M})$ ($d \le r - 2$) as $z_0 + \{v\} * \beta$ gives $\partial(\beta) = 0$ in $\mathcal{M}_2$, so $\beta = \partial(\beta')$ by induction; then $z + \partial(\{v\} * \beta') \in C_d(\mathcal{M}_1)$ bounds in $\mathcal{M}_1$ (including $d = -1$ with $\beta = 0$).
+\end{claimproof}
+
+To finish~(1), let $B_{\mathrm{inc}}$ be the binary incidence matrix of $M$, which has rank $|V(M)| - c(E')$ on any $E' \subseteq E$, and let $N_{\mathrm{ker}}$ have rows forming a basis of $\ker(B_{\mathrm{inc}})$. On columns $X \subseteq E$, $\operatorname{rank}(N_{\mathrm{ker}}|_X) = \dim\ker(B_{\mathrm{inc}}) - \dim\ker(B_{\mathrm{inc}}|_{E \setminus X}) = |X| - c(E \setminus X) + c(E)$. On two disjoint copies $E^{(1)}, E^{(2)}$ of $E$, form the join $\mathcal{J} := \mathcal{I}(G_{\mathrm{conf}}) * \mathcal{M}(N_{\mathrm{ker}})$. By Claims~\ref{clm:tr-join}--\ref{clm:tr-matroid}, its restriction $\mathcal{J}_X$ to $X^{(1)} \cup X^{(2)}$ satisfies $h(\mathcal{J}_X) \ge |X|$ for every $X \subseteq E$. Set $f(\varnothing) := \varnothing \in C_{-1}(\mathcal{J}_\varnothing)$ and recursively pick $f(X) \in C_{|X|-1}(\mathcal{J}_X)$ filling the cycle $\sum_{e \in X} f(X \setminus \{e\})$. Projecting faces to $E$ (killing any face containing both copies of an element) commutes with $\partial$ and sends $f(X) \mapsto X$ by induction (as $X$ is the only $(|X|-1)$-face and has nonzero boundary for $X \ne \varnothing$). Hence $f(E)$ contains a face $F_1^{(1)} \cup X^{(2)}$ partitioning $E$. Linear independence of $X^{(2)}$ forces $|X| = |X| - c(E \setminus X) + c(E)$, so $c(F_1) = c(E) = c_0$, and $F_1$ is conflict-free; dropping cycles gives $F_0$.
+\end{proof}

@@ -1,0 +1,150 @@
+\section{Sampling, seed projection, and fresh-pool trees}\label{sec:trees}
+
+\subsection{Finite thinning, sprinkling, and stability}\label{sec:thinning}
+
+The next lemma gives a finite-constant version of the thinning-and-sprinkling argument of Christoph, Hunter, and Sudakov~\cite[Sections~2 and~4]{ChristophHunterSudakov2026}.
+
+\begin{lemma}\label{lem:thinning}
+Let $G_0$ be a $t$-tough graph of order at most $n$ (real $t > 0$).
+\begin{enumerate}[label=(\arabic*)]
+  \item Sample $W \subseteq V(G_0)$ independently at rate $\pi \in (0, 1]$. If $z := \pi^2 t \ge 2^{32} L$, then $\tau(G_0[W]) \ge z/1024$ except with probability at most $n^{-12}$.
+  \item \emph{(Stability.)} If $\tau(G_0[C_0]) \ge 2s$ and $|\Gamma_{G_0}(I) \cap C_0| \ge 2s|I|$ for every independent $I \subseteq V(G_0)$, then $G_0[U]$ is $s$-tough for every $C_0 \subseteq U \subseteq V(G_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+For~(1), fix $2 \le a \le n$. If $G_0[W]$ has a cut $S_W$ of size $< za/1024$ leaving at least $a$ components, choose $S_W$ and $a$ representatives in distinct components. Thin $W$ by $1/2$ to $W_{\mathrm{mid}}$, and again by $1/2$ to seeds $W_{\mathrm{seed}}$. With conditional probability at least $2^{-za/1024 - 2a}$, $S_W$ misses $W_{\mathrm{mid}}$ and all $a$ representatives enter $W_{\mathrm{seed}}$, leaving at least $a$ seeded components in $G_0[W_{\mathrm{mid}}]$.
+
+Couple $(W_{\mathrm{seed}}, W_{\mathrm{mid}})$ from below: sample $W_{\mathrm{seed}}$ at rate $\pi/4$, add $M := \lfloor az/128 \rfloor$ independent sets $U_1, \dots, U_M$ at rate $q_0 := 16/(a\pi t)$, then add $U_{\mathrm{fin}}$ at rate $\pi/8$. Since $M q_0 + \pi/8 \le \pi/4$, independent coins on absent vertices lift $W' := W_{\mathrm{seed}} \cup \bigcup_{j=1}^M U_j \cup U_{\mathrm{fin}}$ to the exact law of $W_{\mathrm{mid}}$ while only decreasing seeded components. Write $W_j := W_{\mathrm{seed}} \cup \bigcup_{r=1}^j U_r$.
+
+\begin{claim}\label{clm:th-paths}
+Any $a$ nonempty pairwise disjoint anticomplete sets $C_1, \dots, C_a \subseteq V(G_0)$ (union $C$) admit at least $at/2$ paths, pairwise disjoint outside $C$, each either (i) joining distinct $C_i, C_j$ through at most $2$ vertices outside $C$, or (ii) of the form $x_0 x_1 x_2$ with $x_0 \in C$, $x_1 \notin C$, and $x_2 \notin N_{G_0}[C]$.
+\end{claim}
+
+\begin{claimproof}{clm:th-paths}
+Deleting all outside vertices of a maximal family of fewer than $at/2$ paths removes fewer than $at$ vertices, so two sets $C_i, C_j$ remain joined by $t$-toughness. A shortest path between any two distinct sets either has length at most $3$ (type~(i)) or has its third vertex outside $N_{G_0}[C]$ by shortestness (type~(ii)), contradicting maximality.
+\end{claimproof}
+
+Fix an ordered $a$-tuple $\mathbf{v} = (v_1, \dots, v_a)$. Call $\mathbf{v}$ \emph{valid} after step $j - 1$ if $v_1, \dots, v_a \in W_{\mathrm{seed}}$ lie in distinct components $C_1, \dots, C_a$ of $G_0[W_{j-1}]$. Call step $j \in [M]$ \emph{successful} for $\mathbf{v}$ if $\mathbf{v}$ is invalid after step $j - 1$, or $C_1, \dots, C_a$ already admit at least $at/4$ disjoint type~(i) paths, or $\bigcup C_i$ gains a new seed in $G_0[W_j]$.
+
+\begin{claim}\label{clm:th-grow}
+Some $a$-tuple $\mathbf{v}$ has at most $a L$ successful steps with probability at most $e^{-az/540}$.
+\end{claim}
+
+\begin{claimproof}{clm:th-grow}
+At step $j$, reveal the flags of $\mathbf{v}$, past additions $U_1, \dots, U_{j-1}$, and only the $W_{\mathrm{seed}}$-flags encountered while exploring the components $C_1, \dots, C_a$ of $\mathbf{v}$ in $G_0[W_{j-1}]$ and their external boundaries. Validity is persistent. When valid with fewer than $at/4$ type~(i) paths, Claim~\ref{clm:th-paths} gives at least $at/4$ disjoint type~(ii) pairs $(x_1, x_2)$ with $x_2$ outside $N_{G_0}[\bigcup C_i]$ (hence untouched and independent in $W_{\mathrm{seed}}$ at rate $\pi/4$) and $x_1$ independent in $U_j$ at rate $q_0$. Each pair hits with probability $q_0 \pi/4 = 4/(at)$, so step $j$ fails with conditional probability at most $e^{-1}$, and success is checked by the next exploration without querying further pairs. Summing over $\le n^a$ tuples and $\le a L$ success times gives failure at most $n^a 2^M e^{-M + a L} \le e^{-az/540}$ (using $M \ge az/129$, $\ln 2 < 3/4$, and $z \ge 2^{32} L$).
+\end{claimproof}
+
+Outside the event of Claim~\ref{clm:th-grow}, if $G_0[W_M]$ has $a$ seeded components $K_1, \dots, K_a$, trace each backwards from $M$ to $0$, choosing at every merger a predecessor with the fewest positive seeds, and pick one seed per initial component to form $\mathbf{v}$. Each seed gain at least doubles a tracked lineage's seed count, so at most $a \log_2 n < a L$ gain steps occur; hence at some earlier step $j \le M$ at least $at/4$ disjoint type~(i) paths existed, which shorten to disjoint type~(i) paths between $K_1, \dots, K_a$. For each of at most $n^a$ component collections, $U_{\mathrm{fin}}$ hits each path's at most two interiors with probability at least $(\pi/8)^2$, missing the whole family with probability at most $e^{-az/256}$; union over collections gives at most $e^{-az/300}$, and adding Claim~\ref{clm:th-grow} gives at most $e^{-az/600}$. Dividing by $2^{-za/1024 - 2a}$ gives at most $e^{-az/2048}$ (since $1/600 - 3/(4 \cdot 1024) - 2/z > 1/2048$), summing over $a \ge 2$ to less than $n^{-12}$.
+
+For~(2), if $X \subseteq U$ leaves $a$ components meeting $C_0$ and $b$ missing $C_0$ ($a + b \ge 2$), then $|X| \ge 2sa$ when $a \ge 2$ and $|X| \ge 2sb$ when $b \ge 1$ (by independent representatives); $\max(2sa, 2sb) \ge s(a + b)$ covers all cases including $a = b = 1$.
+\end{proof}
+
+\subsection{Seed projection and disjoint degree-64 trees}\label{sec:seed-proj}
+
+\begin{lemma}\label{lem:seed-proj}
+Let $G_0$ have order at most $n$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Suppose $|\Gamma_{G_0}(I)| \ge t|I|$ for every independent $I \subseteq V(G_0)$ (real $t > 0$), and sample $S \subseteq V(G_0)$ at rate $p$ with $pt \ge 256 L$. Except with probability at most $n^{-20}$,
+  \begin{equation}\label{eq:seed-dom}
+    |\Gamma_{G_0}(I) \cap S| \ge \frac{pt}{2}|I| \quad \text{for every independent } I \subseteq V(G_0),
+  \end{equation}
+  and, when $t$ is an integer, simultaneously
+  \begin{equation}\label{eq:seed-undom}
+    \bigl|\{x \in V(G_0) : N_{G_0}(x) \cap (S \setminus X) = \varnothing\}\bigr| \le \frac{4|X|}{p} \quad \text{for every } X \subseteq S.
+  \end{equation}
+  \item Let $S_1, \dots, S_r \subseteq V(G_0)$ be pairwise disjoint \emph{nonempty} seed classes and $B \subseteq V(G_0) \setminus \bigcup_i S_i$ disjoint helpers such that each $G_0[B \cup S_i]$ is $s$-tough and at most $b_0 |X|$ helpers have no neighbor in $S_i \setminus X$ for every $X \subseteq S_i$, with $1 + b_0 \le 2s$. Offering on $S_i$ all paths of length at most $3$ between distinct seeds with interiors in $B$, deleting all options touching $X \subseteq S_i$ or $Z \subseteq B$ leaves component excess over $1$ on $S_i$ at most
+  \begin{equation}\label{eq:comp-excess}
+    |X| + \frac{(1 + b_0)|X| + |Z|}{s} \le 3|X| + \frac{|Z|}{s}.
+  \end{equation}
+  If $s \ge 8r$, there exist pairwise disjoint physical trees $T_1, \dots, T_r$ of maximum degree at most $64$ with $S_i \subseteq V(T_i) \subseteq S_i \cup B$ and $|V(T_i)| \le 3|S_i|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), test every nonempty $J \subseteq V(G_0)$ with $|\Gamma_{G_0}(J)| \ge t|J|$ for $|\Gamma_{G_0}(J) \cap S| \ge \frac{1}{2} p |\Gamma_{G_0}(J)|$; by Proposition~\ref{prop:elementary}(2), total error is at most $\sum_{j \ge 1}(n e^{-pt/8})^j < n^{-20}$, giving~\eqref{eq:seed-dom}. When $t$ is integral and $X \subseteq S$, let $U_X := \{x : N_{G_0}(x) \cap (S \setminus X) = \varnothing\}$. Greedily build $J \subseteq U_X$ by adding vertices contributing at least $t$ fresh neighbors each to $\Gamma_{G_0}(J)$; then $\Gamma_{G_0}(J) \cap S \subseteq X$ gives $|\Gamma_{G_0}(J)| \le 2|X|/p$ by the test. Vertices of $U_X \setminus \Gamma_{G_0}(J)$ induce maximum degree at most $t - 1$ (integral $t$), hence are $t$-colorable, and each color class has size at most $2|X|/(pt)$ by~\eqref{eq:seed-dom}, giving $|U_X| \le 4|X|/p$.
+
+For~(2), delete $X$, $Z$, and the at most $b_0 |X|$ helpers having no neighbor in $S_i \setminus X$. Mapping surviving seeds to themselves and surviving helpers to neighboring surviving seeds sends each surviving physical edge to equal images or an offered path (after simplifying), so surviving physical components map into seed components; counting deleted seeds separately gives~\eqref{eq:comp-excess} (including $X = S_i$). For $s \ge 8r$, offer all $64^2$ slot copies of each option (claiming $b = 4$ resources: two slots and $\le 2$ helpers). A hitting set exhausting seeds $X_i$ and helpers $Z$ costs at least $64\sum |X_i| + |Z| \ge 8(3\sum |X_i| + (r/s)|Z|)$, paying $2b$ times the total excess. Lemma~\ref{lem:transversal}(2) at $c_0 = r$ gives disjoint spanning trees whose physical expansions have maximum degree at most $64$ and order at most $3|S_i|$.
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint-trees}
+Every noncomplete $t$-tough graph $G_0$ of order $N \le n$ with $t \ge 2^{50} r L$ ($r \ge 1$) contains $r$ pairwise disjoint trees of maximum degree at most $64$ and order at most $6 p_0 N$ ($p_0 := 2^{30} L / t$), each containing at least $2|I|$ neighbors of every independent $I \subseteq V(G_0)$.
+\end{corollary}
+
+\begin{proof}
+Assign $r$ exclusive seed colors at rate $p_0$ each, leaving the rest in $B$. Each $B \cup S_i$ has rate at least $1/2$, so Lemma~\ref{lem:thinning}(1) gives $s := t/4096$, Lemma~\ref{lem:seed-proj}(1) at $\lfloor t \rfloor$ gives $b_0 := 4/p_0$ with $1 + b_0 \le 2s$ and $s \ge 8r$, and Proposition~\ref{prop:elementary}(2) bounds $|S_i| \le 2 p_0 N$. Total error is at most $r(n^{-12} + n^{-20} + (e/4)^{p_0 N}) < 1$; apply Lemma~\ref{lem:seed-proj}(2).
+\end{proof}
+
+\subsection{Cut preservation via independent edge copies}\label{sec:cut-sampling}
+
+\begin{lemma}\label{lem:cut-sampling}
+In Lemma~\ref{lem:seed-proj}(2) for one nonempty class $S$ with $s \ge 2^{14}$ and option multigraph $E_{\mathrm{opt}}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item There is a spanning-tree mixture of $E_{\mathrm{opt}}$ with edge marginals $(x_e)$ having mean degree at most $12$ per seed and mean interior occurrence at most $4/s$ per helper.
+  \item Retain $J := 2^{18} L$ independent copies of each $e \in E_{\mathrm{opt}}$, each independently with probability $x_e$, forming $\mathcal{E}_{\mathrm{ret}}$. Except with probability at most $n^{-16}$, $\mathcal{E}_{\mathrm{ret}}$ yields a physical tree $T_0$ spanning $S$ of maximum degree at most $2048$ using only helpers in $\mathcal{E}_{\mathrm{ret}}$.
+  \item For any fixed $u_e \ge 1$ ($e \in E_{\mathrm{opt}}$), $\mathbb{E}[\prod_{e \in \mathcal{E}_{\mathrm{ret}}} u_e] \le \exp(J \sum_e x_e (u_e - 1))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1) (trivial if $|S| = 1$), give options path costs under arbitrary prices $y \ge 0$ on $S \cup B$ and run Kruskal's algorithm. Options avoiding $\{v : y_v > z\}$ cost at most $4z$, so at threshold $4z$ the remaining tree edges equal the component excess, at most $3|X_z| + |Z_z|/s$ by~\eqref{eq:comp-excess}. Integrating over $z \ge 0$ bounds the tree cost by $12 \sum_S y_v + (4/s) \sum_B y_w$; Proposition~\ref{prop:elementary}(1) gives the mixture.
+
+For~(2) (trivial if $|S| = 1$), group nontrivial cuts $(U, S \setminus U)$ into $\mathcal{U}_j := \{U : j \le x(\partial U) < j + 1\}$ ($j \ge 1$). A mixture tree crosses any $U \in \mathcal{U}_j$ at most $2j + 2$ times with probability at least $1/2$ by Markov, and a fixed tree has at most $2 \sum_{h \le 2j + 2} \binom{|S|-1}{h} \le 2(2n)^{2j+2}$ such oriented cuts (crossing edges and starting side determine the cut), so $|\mathcal{U}_j| \le 4(2n)^{2j+2}$. By Proposition~\ref{prop:elementary}(2), the probability that some cut keeps fewer than $J/2$ copies, some seed has degree $> 64 J$, or some helper occurs $> J/128$ times is at most
+\[
+  \sum_{j \ge 1} 4(2n)^{2j+2} e^{-Jj/8} + n\bigl(e^{12 J} 2^{-64 J} + e^{4 J / s} 2^{-J/128}\bigr) < n^{-16}
+\]
+(using $\ln(2n) \le L$ and $(\ln 2)/128 - 4/s > 1/256$). On success, give each seed $2048$ slots and offer all slot copies of retained options ($b = 4$ claims). A hitting set exhausting seeds $X$ and helpers $Z$ kills at most $64 J |X| + (J/128)|Z|$ retained copies. If $c \ge 2$ components remain, their cuts totaled at least $c J / 2$ initially (counting lost copies at most twice), so $c - 1 \le 256|X| + |Z|/32$ (also for $c = 1$), and $2048|X| + |Z| \ge 8(c - 1)$. Lemma~\ref{lem:transversal}(2) gives $T_0$. Part~(3) follows from $\prod_e (1 + x_e(u_e - 1))^J \le \exp(J \sum_e x_e(u_e - 1))$.
+\end{proof}
+
+\subsection{Fresh-pool correlated trees}\label{sec:fresh-pools}
+
+\begin{lemma}\label{lem:fresh-pools}
+Let $G$ be a noncomplete $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, let $u, v \in V(G)$ be distinct, and set $Q := G - \{u, v\}$ and
+\begin{equation}\label{eq:fresh-params}
+\begin{gathered}
+  t := \frac{T(n)}{2^{42}} = 2^{478} L^6 A^8, \qquad
+  R := 2^{14} L, \qquad
+  f := \frac{1}{4R} = \frac{2^{-16}}{L}, \qquad
+  p := \frac{2^{-80}}{L D^3}, \\
+  s := \frac{f^2 t}{1024}, \qquad
+  k_0 := 2^{18} K, \qquad
+  h := 2^{40} K.
+\end{gathered}
+\end{equation}
+Then $t$ is an exact integer, $Q$ is $t$-tough, $u$ and $v$ each have at least $2t$ neighbors in $Q$, and $n \ge 4t + 2$. Assume $Q$ is noncomplete. Independently assign each vertex of $Q$ at most one label from $\{\mathrm{seed}_r, \mathrm{help}_r : r \in [R]\}$ with probability $p$ per $\mathrm{seed}_r$ and $f$ per $\mathrm{help}_r$. Sequentially reveal $(S_r, B_r)$ for $r = 1, \dots, R$ and build a degree-$\le 2048$ tree $T_r$ via Lemma~\ref{lem:cut-sampling} (stopping with empty trees upon any structural or rounding failure). Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item Except with probability at most $1/16$, the procedure never stops and every $r \in [R]$ gives a nonempty $T_r$ with $|\Gamma_Q(I) \cap S_r| \ge \frac{pt}{2}|I| \ge 2h|I|$ for every independent $I \subseteq V(Q)$, and $|N_G(u) \cap S_r|, |N_G(v) \cap S_r| \ge pt/2$.
+  \item For every round $r$ and deterministic $y : V(Q) \to [0, 1]$ measurable before round $r$ ($W := \sum_Q y_x$),
+  \begin{equation}\label{eq:round-mgf}
+    \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{history before round } r\right] \le e^{3 p W}.
+  \end{equation}
+  \item Consequently, for any $0 \le r_0 \le R$, $P := \bigcup_{r = r_0 + 1}^R V(T_r)$ satisfies~\eqref{eq:tail-hyp} conditioned on the history after round $r_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\tau(G) \ge 4t$ and $t$ is an exact integer, Proposition~\ref{prop:toughness-basics} gives $\tau(Q) \ge 4t - 1 \ge t$, end degrees at least $2\tau(G) - 1 \ge 2t$ in $Q$, and $n \ge 4t + 2$. Direct substitution from~\eqref{eq:params} and~\eqref{eq:fresh-params} ($fJ = 4$, $g \ge 2^{240} L^2$) gives
+\begin{equation}\label{eq:fresh-checks}
+\begin{gathered}
+  pt = 2^{98} g, \qquad ps = 2^{56} g / L^2 \ge 16, \qquad pt/2 \ge 2h, \qquad f^2 t \ge 2^{32} L, \\
+  s \ge 2^{14}, \qquad 8 f J / s \le p \le f, \qquad R(p + f) < 1/2, \qquad 3 R p \le \rho, \qquad 1 + 4/p \le 2s.
+\end{gathered}
+\end{equation}
+
+For~(1), in each round $r$ require:~\eqref{eq:seed-dom}--\eqref{eq:seed-undom} at integer $t$ (Lemma~\ref{lem:seed-proj}(1), error $\le n^{-20}$); at least $pt/2$ neighbors of each end in $S_r$ (Proposition~\ref{prop:elementary}(2), error $\le 2 e^{-pt/8}$, ensuring $S_r \ne \varnothing$); $\tau(Q[S_r \cup B_r]) \ge s$ at $\pi = p + f$ (Lemma~\ref{lem:thinning}(1), error $\le n^{-12}$); and Lemma~\ref{lem:cut-sampling}(2) with fresh coins (error $\le n^{-16}$). Summing unconditionally over $R \le n$ rounds gives error at most $R(n^{-12} + n^{-20} + 2 e^{-pt/8} + n^{-16}) < 1/16$.
+
+For~(2), condition first on $(S_r, B_r)$. Applying Lemma~\ref{lem:cut-sampling}(3) with $u_e := 2^{\sum_{w \in \operatorname{int}(e)} y_w / 2} \le 1 + \sum_{w \in \operatorname{int}(e)} y_w / 2$ (as $|\operatorname{int}(e)| \le 2$) and $\sum_{e : w \in \operatorname{int}(e)} x_e \le 4/s$ gives
+\[
+  \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{past},\, S_r, B_r\right]
+  \le 2^{y(S_r)/2} \exp\!\left(\frac{2J}{s}\, y(B_r)\right),
+\]
+which also dominates stopped or failed histories. Before revealing round $r$, still-unlabeled vertices receive $\mathrm{seed}_r, \mathrm{help}_r$ independently and exclusively with conditional rates at most $2p, 2f$ (by $R(p + f) < 1/2$). Since $2J/s \le 1/4 \le 1$ (from $8 f J / s \le p \le f$), $e^a - 1 \le 2a$ and $2^{a/2} - 1 \le a$ on $[0, 1]$ yield
+\begin{align*}
+  \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{past}\right]
+  &\le \prod_{x \in V(Q)} \!\left(1 + 2p \bigl(2^{y_x/2} - 1\bigr) + 2f \bigl(e^{(2J/s) y_x} - 1\bigr)\right) \\
+  &\le \prod_{x \in V(Q)} \!\left(1 + 2p y_x + \frac{8 f J}{s} y_x\right)
+  \le e^{3 p W},
+\end{align*}
+using $8 f J / s \le p$. Iterating~\eqref{eq:round-mgf} over $r > r_0$ and applying Markov with $3 R p \le \rho$ proves~(3).
+\end{proof}

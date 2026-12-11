@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[font=small]{caption}
+\usepackage{color}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.55}
+\usepackage[colorlinks=true,citecolor=darkblue,linkcolor=darkblue,urlcolor=darkblue]{hyperref}
+\hypersetup{pdftitle={Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages},pdfauthor={David Torcivia}}
+
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,itemsep=1.5pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=1.5pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{theorem*}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{plain}
+\newtheorem{claim}{Claim}
+\newcounter{claimblock}
+\renewcommand{\theHclaim}{\arabic{claimblock}.\arabic{claim}}
+\newenvironment{claimproof}[1]
+  {\begin{proof}[Proof of Claim~\ref{#1}]\renewcommand{\qedsymbol}{$\square$}}
+  {\end{proof}}
+
+\BeforeBeginEnvironment{theorem}{\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{claim}{\Needspace{3\baselineskip}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages}
+\author{David Torcivia}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chv\'atal's toughness conjecture asks whether a constant toughness threshold guarantees Hamiltonicity. For general $n$-vertex graphs, the sharpest previous sufficient bounds were $\sqrt{n/2} + O(1)$ via the Chv\'atal--Erd\H{o}s theorem and $1 + n^{2/9}(\ln n)^{18}$ in an earlier preprint. Set $L := 2 + \lceil \log_2 n \rceil$, $A := 1 + \lceil \log_2 L \rceil$, and $T(n) := 2^{520} L^6 A^8 = O\bigl((\ln n)^6 (\ln(e\ln n))^8\bigr)$. We prove that for every $n \ge 3$, every $n$-vertex graph $G$ with $\tau(G) \ge T(n)/2^{40}$ is Hamilton-connected (and hence Hamiltonian). At $\tau(G) \ge T(n)$, we deduce deletion resilience, spanning $k$-linkages for all $1 \le k \le \tau(G)/65536$ (sharp in the order of $k$), the exact binary Hamilton-cycle span ($Z(G)$ for odd $n$ and its even-cardinality subspace $Z_0(G)$ for even $n$), and prescribed path and cycle lengths. At $\tau(G) \ge 2^{160} L A = O(\ln n \ln(e\ln n))$, we obtain paths and cycles omitting $O(L \alpha(G)) = O(n L / \tau(G))$ vertices, together with exact Hamilton-connectedness (and spanning $k$-linkages at $2^{180} L A$) under local switch lists. Finally, we prove an $\Omega(q^2/\ln q)$ switch-support lower bound at girth $q \ge 16$ and construct a colored block-ring family showing that independent marginal layers with disjoint private switches require toughness $\Omega\bigl((\ln n)^7 / (\ln(e\ln n))^4\bigr)$, separating correlated physical trees from independent layers. All auxiliary ingredients, including a binary-homology transversal lemma, finite thinning-and-sprinkling, and a linear-toughness linkage lemma, are proved in full.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Toughness; Hamilton-connected; Hamiltonian cycle; spanning linkage; binary cycle space; absorbing switch; bounded-degree tree
+
+\input{sec_intro}
+\input{sec_tools}
+\input{sec_switches}
+\input{sec_trees}
+\input{sec_main_proof}
+\input{sec_consequences}
+\input{sec_local}
+\input{sec_barriers}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

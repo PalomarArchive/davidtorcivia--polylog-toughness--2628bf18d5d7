@@ -1,0 +1,82 @@
+\section{Switch support lower bounds and separation of layer models}\label{sec:barriers}
+
+\subsection{Cycle rank and non-backtracking walk entropy}\label{sec:entropy}
+
+\begin{lemma}\label{lem:entropy}
+In any graph $G$ of girth at least $q \ge 16$, every single-vertex switch uses $\Omega(q^2 / \ln q)$ support vertices.
+\end{lemma}
+
+\begin{proof}
+Pair matching-endpoint paths of $\mathcal{P}_w^{\mathrm{base}}$ and $\mathcal{P}_w^{\mathrm{aug}}$, discard identical pairs, and trim common prefixes and suffixes on the remaining $P \ge 1$ pairs (keeping divergence and reunion vertices). Removed vertices agree on both sides and meet no other path, while $w$ stays internal. In the simple union $H_{\mathrm{tr}}$ of the $P$ trimmed pairs, write $v_0, e_0, c_0$ for order, size, and component count, and $z_0 := e_0 - v_0 + c_0$. Every vertex has $\deg_{H_{\mathrm{tr}}} \ge 2$. Each pair has nonempty even symmetric difference meeting the complement of any spanning forest, and each edge lies in at most $2$ pair differences, so $z_0 \ge P/2$. The total symmetric difference is even and nonempty (at $w$), hence contains a cycle $C_0$ of length at least $q$. Apart from $w$ and at most $2P$ pair ends, every vertex of $C_0$ is internal on both sides with changed incident edges, so has degree at least $3$ in $H_{\mathrm{tr}}$. Thus
+\begin{equation}\label{eq:rank-lb}
+  z_0 \ge \max\!\left(\frac{P}{2},\, \frac{q - 2P - 1}{2}\right) \ge \frac{q - 1}{6}.
+\end{equation}
+If $c_0 \ge (q - 1)/12$, then $v_0 \ge q c_0 \ge q(q - 1)/12$. Otherwise $e_0 - v_0 \ge (q - 1)/12$.
+
+Take a random non-backtracking walk of $s_0 := \lfloor (q - 1)/2 \rfloor$ edges in $H_{\mathrm{tr}}$ starting from a uniform directed edge and stepping uniformly among the $\deg(y) - 1 \ge 1$ non-backtracking choices. Directed edges stay uniform at every step, and walks are simple and determined by their ordered ends since $2 s_0 < q$. By Jensen's inequality on Shannon entropy ($\le \ln(v_0^2)$) and convexity of $d \ln(d - 1)$ on $d \ge 2$ (second derivative $(d - 2)/(d - 1)^2 \ge 0$),
+\[
+  2 \ln v_0
+  \ge \ln(2 e_0) + (s_0 - 1) \frac{\sum_x \deg(x) \ln(\deg(x) - 1)}{2 e_0}
+  \ge (s_0 - 1) \ln\!\left(\frac{2 e_0}{v_0} - 1\right).
+\]
+If $v_0 \ge q^2$, support $v_0 - 1$ already suffices. For $q \le v_0 < q^2$, we have $2 e_0/v_0 - 1 \ge 1 + (q - 1)/(6 v_0)$ with $(q - 1)/(6 v_0) < 1$, so $\ln(1 + u) \ge u/2$ gives $4\ln q \ge 2\ln v_0 \ge (s_0 - 1)(q - 1)/(12 v_0)$, whence $v_0 - 1 = \Omega(q^2 / \ln q)$.
+\end{proof}
+
+\subsection{A unified colored block-ring family}\label{sec:ring}
+
+\begin{lemma}\label{lem:ring}
+For sufficiently large $N$, write $x := \ln N$, $n := N^2$, $\ell := \ln n = 2x$, $\lambda := \ln(e\ell)$, and $q := \lfloor x/(2000\ln x) \rfloor$. For every integer $1 \le a \le x^{10}$, there exists an $n$-vertex graph $G_a$ that is properly $64a$-colorable, has girth at least $q$, satisfies $a \le \tau(G_a) \le 8a$, is a cyclic ring of $N$ identical $N$-vertex blocks joined by $8a$-matchings whose $16a$ ports per block have pairwise internal distance at least $q$, and in which every single-vertex switch uses at least $q(q - 1)/18 - 1 = \Omega(q^2)$ support vertices.
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Set $k := 64a$, $d_0 := x^{80}$, $B' := x^{12}$, and $u_0 := \lfloor N / x^{30} \rfloor$.
+
+\begin{claim}\label{clm:ring-block}
+For large $N$, there is an equitable $k$-partite graph $B_0$ of order $N$ with $\Delta(B_0) \le 2 d_0$, girth at least $q$, fewer than $v_0 + v_0/q$ edges on every $1 \le v_0 \le x^2$ vertices, at least $4 B' j$ external neighbors for every $j$-set ($1 \le j \le k u_0$), an edge between any two $u_0$-sets in distinct classes, and $\tau(B_0) \ge 8a$.
+\end{claim}
+
+\begin{claimproof}{clm:ring-block}
+Include each cross-class edge independently at rate $d_0/N$. By Proposition~\ref{prop:elementary}(2), $\Delta \le 2 d_0$ holds whp. Intersecting distinct cycles of length $< q$ form a connected union on $v_0 \le 2q$ vertices with $\ge v_0 + 1$ edges, occurring with probability at most $\sum_{v_0 \le 2q} N^{-1}(v_0^2 d_0)^{v_0 + 1} = o(1)$ (as $82(2q + 1)\ln x < x/2$). Deleting one edge per short cycle removes a matching. Before deletion, with $h_v := \lceil v_0/q \rceil$, the probability that some $1 \le v_0 \le x^2$ vertices span $v_0 + h_v$ edges is at most $\sum_{v_0 \le x^2} N^{-h_v}(v_0^2 d_0)^{v_0 + h_v} \le x^2 e^{-x/2} = o(1)$ ($v_0 \le q h_v$, $84(q + 1)\ln x < x/2$), giving $< v_0 + v_0/q$ edges. For every $j$-set ($j \le k u_0$) and $\lceil 4 B' j \rceil$-set outside it, each vertex has at least $N/2$ other destinations ($4 B' k u_0 = o(N)$), so having at most $j$ edges outside fails with probability at most $\sum_{j \ge 1}\exp(j((4 B' + 2)x - d_0/16)) = o(1)$. Every two opposite-class $u_0$-sets have expected edge count $\ge N x^{20}/4$, keeping $> N$ edges over all $\le 4^N$ tests whp. All properties survive matching deletion.
+
+For toughness, $\alpha(B_0) \le \lceil N/k \rceil + k u_0 \le N/(32a)$, so cuts of size $\ge N/4$ pay $8a$ per component. For $|X| < N/4$, two classes keep $\ge 4 u_0$ survivors each. Some component $K^*$ holds $\ge u_0$ survivors of the first class (else collecting whole components to $[u_0, 2u_0 - 1]$ first-class survivors captures all but $< u_0$ second-class survivors, which forces back all but $< u_0$ first-class survivors, contradiction). Hence $K^*$ captures all but $j < k u_0$ vertices of $B_0 - X$; if $j > 0$, those $j$ vertices require $|X| \ge 4 B' j \ge 8a(j + 1)$, proving $\tau(B_0) \ge 8a$.
+\end{claimproof}
+
+Join $N$ copies $B_1, \dots, B_N$ of $B_0$ cyclically by $8a$-matchings from right ports (class~$2$) to left ports (class~$1$), choosing all $16a$ ports per block at pairwise internal distance $\ge q$ (possible since $16a(1 + 2d_0)^q = o(N/k)$). Coloring and girth $\ge q$ persist. Removing $16a$ ports of one block gives $\tau(G_a) \le 8a$. Conversely, for any cut $X$ with $c(G_a - X) \ge 2$, call a block \emph{bad} if it loses $\ge 4a$ vertices; good blocks stay connected and consecutive good blocks stay joined, so at least $b_{\mathrm{bad}} \ge 1$ bad blocks exist. Good runs number at most $b_{\mathrm{bad}}$, and bad blocks contribute at most $b_{\mathrm{bad}} + |X|/(8a)$ components, giving $c(G_a - X) \le 2 b_{\mathrm{bad}} + |X|/(8a) \le |X|/(2a) + |X|/(8a) < |X|/a$, so $\tau(G_a) \ge a$.
+
+For the switch lower bound, take the trimmed union $H_{\mathrm{tr}}$ of Lemma~\ref{lem:entropy} with $z_0 \ge (q - 1)/6$ (if $v_0 > x^2$, the bound holds). For $v_0 \le x^2$, block sparsity gives at most $v_0 + v_0/q$ internal edges. From each endpoint of a used interface edge, walk internally in $H_{\mathrm{tr}}$ without backtracking for $\lfloor (q - 1)/2 \rfloor$ steps ($\delta(H_{\mathrm{tr}}) \ge 2$ and a single external edge permit the first step, and port spacing $\ge q$ prevents reaching another port). Each walk has $\lfloor (q - 1)/2 \rfloor + 1 = \lfloor (q + 1)/2 \rfloor$ vertices including the starting port, is simple by girth, and is disjoint from all other such walks by spacing. Hence each interface edge costs $2\lfloor (q + 1)/2 \rfloor \ge q$ distinct vertices, bounding interface edges by $v_0/q$. Also $c_0 \le v_0/q$, so $(q - 1)/6 \le z_0 \le 3 v_0/q$, giving $v_0 - 1 \ge q(q - 1)/18 - 1$.
+\end{proof}
+
+\begin{remark}\label{rem:high-polylog}
+For any fixed $p_0 \ge 10$, taking $B' := x^{p_0 + 2}$, $u_0 := \lfloor N/x^{3 p_0} \rfloor$, $d_0 := x^{8 p_0}$, and $q := \lfloor x/(200 p_0 \ln x) \rfloor$ extends Lemma~\ref{lem:ring} to all $a \le x^{p_0}$, excluding pancyclicity at arbitrarily high polylogarithmic toughness.
+\end{remark}
+
+\subsection{Counting layers and proof of Theorem~\ref{thm:barriers}}\label{sec:layer-count}
+
+\begin{lemma}\label{lem:layer-count}
+Fix $c > 0$, let $G_a$ be as in Lemma~\ref{lem:ring}, and let $R_1, \dots, R_r$ ($r \ge c\ln n$) be pairwise disjoint layers with union $U := \bigcup_{i=1}^r R_i$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If every $w \in U$ has a private switch in $G_a$, with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint, and every independent $I \subseteq V(G_a) \setminus U$ (optionally excluding two terminals) has $|\Gamma_{G_a}(I) \cap R_i| \ge \beta |I|$ for all $i \in [r]$ (fixed $\beta > 0$, arbitrary correlation), then $a = \Omega(\ell^3/\lambda^2)$.
+  \item If each $R_i$ marginally includes vertices independently at deterministic rate $p_i \in (0, 1/2]$ (no cross-layer independence assumed) and whp all $r$ layers are simultaneously connected and dominating, then $a = \Omega(\ell^3)$ even without switches, and $a = \Omega(\ell^7/\lambda^4)$ when whp every $w \in U$ also owns a private switch with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Disjoint private switches in $V(G_a) \setminus U$ with support $\Omega(q^2)$ (Lemma~\ref{lem:ring}) force
+\begin{equation}\label{eq:U-vol}
+  |U| = O(n / q^2) = o(n).
+\end{equation}
+For~(1), the largest color class inside $V(G_a) \setminus U$ (off $\le 2$ terminals) has size at least $(n - |U| - 2)/(64a) \ge n/(128a)$ eventually, forcing $|U| \ge \beta r n/(128a)$; comparing with~\eqref{eq:U-vol} gives $a = \Omega(r q^2) = \Omega(\ell^3/\lambda^2)$.
+
+For~(2), let $p_{\min} := \min_i p_i$ be attained at $i^*$. On $\lfloor N/3 \rfloor$ disjoint block triples $(B_{3j-2}, B_{3j-1}, B_{3j})$, the probability that $R_{i^*}$ misses all $16a$ matching edges at both interfaces of $B_{3j-1}$ while retaining a non-port of $B_{3j-1}$ is $(1 - p_{\min}^2)^{16a}(1 - (1 - p_{\min})^{N - 16a})$, independently across triples. If $N p_{\min}$ were bounded on a subsequence, a single triple would be empty with probability bounded away from $0$, violating domination. Otherwise, if $a p_{\min}^2 \le x/64$ on a subsequence, using $\ln(1 - y) \ge -2y$ on $[0, 1/2]$ gives expected count $\Omega(\sqrt{N})$, so Proposition~\ref{prop:elementary}(2) yields two severed middle blocks whp, violating connectivity of $R_{i^*}$. Thus $p_{\min} > \sqrt{x/(64a)}$ eventually. Since $p_{\min} \le 1/r$ by disjointness, $a > x r^2/64 = \Omega(\ell^3)$ even without switches.
+
+With private switches, note that $r \le n$ because simultaneous domination requires all $r$ disjoint layers to be nonempty on a positive-probability outcome. Since $a \le x^{10}$, $n p_{\min}/8 \gg \ln n$, so a union bound of half-mean lower tails over all $r \le n$ layers gives $|U| \ge \frac{1}{2} r n p_{\min} = \Omega(n \ell^{3/2}/\sqrt{a})$ whp. Comparing with~\eqref{eq:U-vol} forces $\sqrt{a} = \Omega(\ell^{3/2} q^2)$, hence $a = \Omega(\ell^7/\lambda^4)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barriers}]
+Part~(1) is Lemma~\ref{lem:entropy} and parts~(2)(a)--(b) are Lemmas~\ref{lem:ring} and~\ref{lem:layer-count}. Since $T(N^2)/(\ell^7/\lambda^4) = O(\lambda^{12}/\ell) = o(1)$, $a := \lceil T(N^2) \rceil \le x^{10}$ for all large $N$. Taking $u, v$ to be the ends of any edge of $G_a$, Lemma~\ref{lem:prepare} produces $R - L = \Theta(\ln n)$ disjoint connected trees $T_{L+1}, \dots, T_R$ in $G_a - \{u, v\}$ with pairwise disjoint private switches in $V(G_a) \setminus U$. Every independent set $I \subseteq V(G_a)$ contains at most one of $u, v$; singletons see $\ge pt/2$ vertices per tree by Lemma~\ref{lem:fresh-pools}(1), and for $|I| \ge 2$ dropping $\{u, v\}$ keeps at least $|I|/2$ vertices seeing $\ge (pt/4)|I| \ge |I|$ neighbors per tree. Thus our correlated trees realize the model on $G_a$ below the independent-layer barrier.
+\end{proof}
+
+\begin{remark}\label{rem:closing}
+Neither lower bound in Theorem~\ref{thm:barriers}(2) applies to Hamilton-connectedness itself: independent exclusive labels at rate $1/(2r)$ achieve connected domination across $r = \Theta(L)$ layers at $O(\ell^3)$ toughness by Lemmas~\ref{lem:thinning} and~\ref{lem:seed-proj}, matching~(2)(b) without switches. Between $O(\ell^6 \lambda^8)$ and the correlated-layer barrier $\Omega(\ell^3/\lambda^2)$ of~(2)(a), a gap remains. Shared supports of multiplicity $b$ relax~\eqref{eq:U-vol} only to $O(b n / q^2)$ and require separate compatibility for simultaneous substitution.
+\end{remark}
