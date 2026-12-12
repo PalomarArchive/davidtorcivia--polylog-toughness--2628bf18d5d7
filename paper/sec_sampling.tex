@@ -1,0 +1,93 @@
+\section{Thinning, bounded-degree trees, and tree joining}\label{sec:sampling}
+
+This section builds the sampling and tree-extraction tools used in both the warm-up proof of Theorem~\ref{thm:local} (Section~\ref{sec:local}) and the full proof of Theorem~\ref{thm:main} (Section~\ref{sec:main-proof}).
+
+\subsection{Finite thinning, sprinkling, and stability}\label{sec:thinning}
+
+The next lemma gives an explicit finite-constant version of the thinning-and-sprinkling argument of Christoph, Hunter, and Sudakov~\cite[Sections~2 and~4]{ChristophHunterSudakov2026}.
+
+\begin{lemma}\label{lem:thinning}
+Let $G_0$ be a $t$-tough graph of order at most $n$ (real $t > 0$).
+\begin{enumerate}[label=(\arabic*)]
+  \item Sample $W \subseteq V(G_0)$ independently at rate $\pi \in (0, 1]$. If $z := \pi^2 t \ge 2^{32} L$, then $\tau(G_0[W]) \ge z/1024$ except with probability at most $n^{-12}$.
+  \item \emph{(Stability.)} If $\tau(G_0[C_0]) \ge 2s$ and $|\Gamma_{G_0}(I) \cap C_0| \ge 2s|I|$ for every independent $I \subseteq V(G_0)$, then $G_0[U]$ is $s$-tough for every $C_0 \subseteq U \subseteq V(G_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+For~(1), fix $2 \le a \le n$. Suppose $G_0[W]$ has a cut $S_W$ of size $< za/1024$ leaving at least $a$ components; pick $S_W$ and $a$ representatives in distinct components. Thin $W$ independently by $1/2$ to $W_{\mathrm{mid}}$, and again by $1/2$ to seeds $W_{\mathrm{seed}}$. With conditional probability at least $2^{-za/1024 - 2a}$, $S_W$ misses $W_{\mathrm{mid}}$ and all $a$ representatives enter $W_{\mathrm{seed}}$, leaving at least $a$ seeded components in $G_0[W_{\mathrm{mid}}]$.
+
+We couple $(W_{\mathrm{seed}}, W_{\mathrm{mid}})$ from below: sample $W_{\mathrm{seed}}$ at rate $\pi/4$, add $M := \lfloor az/128 \rfloor$ independent sets $U_1, \dots, U_M$ at rate $q_0 := 16/(a\pi t)$, and then add $U_{\mathrm{fin}}$ at rate $\pi/8$. Since $M q_0 + \pi/8 \le \pi/4$, independent coins on absent vertices lift $W' := W_{\mathrm{seed}} \cup \bigcup_{j=1}^M U_j \cup U_{\mathrm{fin}}$ to the exact law of $W_{\mathrm{mid}}$ while only decreasing seeded components. Write $W_j := W_{\mathrm{seed}} \cup \bigcup_{r=1}^j U_r$.
+
+\begin{claim}\label{clm:th-paths}
+Any $a$ nonempty pairwise disjoint anticomplete sets $C_1, \dots, C_a \subseteq V(G_0)$ (union $C$) admit at least $at/2$ paths, pairwise disjoint outside $C$, each either (i)~joining distinct $C_i, C_j$ through at most $2$ vertices outside $C$, or (ii)~of the form $x_0 x_1 x_2$ with $x_0 \in C$, $x_1 \notin C$, and $x_2 \notin N_{G_0}[C]$.
+\end{claim}
+
+\begin{claimproof}{clm:th-paths}
+Deleting all outside vertices of a maximal family of fewer than $at/2$ such paths removes fewer than $at$ vertices, so two sets $C_i, C_j$ remain joined by $t$-toughness. A shortest path between any two distinct sets either has length at most $3$ (type~(i)) or has its third vertex outside $N_{G_0}[C]$ by shortestness (type~(ii)), contradicting maximality.
+\end{claimproof}
+
+Fix an ordered $a$-tuple $\mathbf{v} = (v_1, \dots, v_a)$. Call $\mathbf{v}$ \emph{valid} after step $j - 1$ if $v_1, \dots, v_a \in W_{\mathrm{seed}}$ lie in distinct components $C_1, \dots, C_a$ of $G_0[W_{j-1}]$. Call step $j \in [M]$ \emph{successful} for $\mathbf{v}$ if $\mathbf{v}$ is invalid after step $j - 1$, or $C_1, \dots, C_a$ already admit at least $at/4$ disjoint type~(i) paths, or $\bigcup C_i$ gains a new seed in $G_0[W_j]$.
+
+\begin{claim}\label{clm:th-grow}
+Some $a$-tuple $\mathbf{v}$ has at most $a L$ successful steps with probability at most $e^{-az/540}$.
+\end{claim}
+
+\begin{claimproof}{clm:th-grow}
+At step $j$, reveal the flags of $\mathbf{v}$, past additions $U_1, \dots, U_{j-1}$, and only the $W_{\mathrm{seed}}$-flags encountered while exploring the components $C_1, \dots, C_a$ of $\mathbf{v}$ in $G_0[W_{j-1}]$ and their external boundaries. Validity is persistent. When valid with fewer than $at/4$ type~(i) paths, Claim~\ref{clm:th-paths} yields at least $at/4$ disjoint type~(ii) pairs $(x_1, x_2)$ with $x_2$ outside $N_{G_0}[\bigcup C_i]$ (hence untouched and independent in $W_{\mathrm{seed}}$ at rate $\pi/4$) and $x_1$ independent in $U_j$ at rate $q_0$. Each pair hits with probability $q_0 \pi/4 = 4/(at)$, so step~$j$ fails with conditional probability at most $e^{-1}$, and success is checked by the next exploration without querying further pairs. Summing over at most $n^a$ tuples and at most $a L$ success times gives failure at most $n^a 2^M e^{-M + a L} \le e^{-az/540}$, using $M \ge az/129$, $\ln 2 < 3/4$, and $z \ge 2^{32} L$.
+\end{claimproof}
+
+Outside the event of Claim~\ref{clm:th-grow}, suppose $G_0[W_M]$ has $a$ seeded components $K_1, \dots, K_a$. Trace each backwards from $M$ to $0$, choosing at every merger a predecessor with the fewest positive seeds, and pick one seed per initial component to form $\mathbf{v}$. Each seed gain at least doubles a tracked lineage's seed count, so at most $a \log_2 n < a L$ gain steps occur. Hence at some earlier step $j \le M$, at least $at/4$ disjoint type~(i) paths existed, which shorten to disjoint type~(i) paths between $K_1, \dots, K_a$.
+
+For each of at most $n^a$ component collections, $U_{\mathrm{fin}}$ hits each path's at most two interiors with probability at least $(\pi/8)^2$, missing the whole family with probability at most $e^{-az/256}$. A union bound over collections gives at most $e^{-az/300}$, and adding Claim~\ref{clm:th-grow} gives at most $e^{-az/600}$. Dividing by $2^{-za/1024 - 2a}$ yields at most $e^{-az/2048}$ (since $1/600 - 3/(4 \cdot 1024) - 2/z > 1/2048$), which sums over $a \ge 2$ to less than $n^{-12}$.
+
+For~(2), if $X \subseteq U$ leaves $a$ components meeting $C_0$ and $b$ missing $C_0$ ($a + b \ge 2$), then $|X| \ge 2sa$ when $a \ge 2$ and $|X| \ge 2sb$ when $b \ge 1$ (by independent representatives); $\max(2sa, 2sb) \ge s(a + b)$ covers all cases including $a = b = 1$.
+\end{proof}
+
+\subsection{Seed projection and disjoint degree-64 trees}\label{sec:seed-proj}
+
+\begin{lemma}\label{lem:seed-proj}
+Let $G_0$ have order at most $n$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Suppose $|\Gamma_{G_0}(I)| \ge t|I|$ for every independent $I \subseteq V(G_0)$ (real $t > 0$), and sample $S \subseteq V(G_0)$ at rate $p$ with $pt \ge 256 L$. Except with probability at most $n^{-20}$,
+  \begin{equation}\label{eq:seed-dom}
+    |\Gamma_{G_0}(I) \cap S| \ge \frac{pt}{2}|I| \quad \text{for every independent } I \subseteq V(G_0),
+  \end{equation}
+  and, when $t$ is an integer, simultaneously
+  \begin{equation}\label{eq:seed-undom}
+    \bigl|\{x \in V(G_0) : N_{G_0}(x) \cap (S \setminus X) = \varnothing\}\bigr| \le \frac{4|X|}{p} \quad \text{for every } X \subseteq S.
+  \end{equation}
+  \item Let $S_1, \dots, S_r \subseteq V(G_0)$ be pairwise disjoint \emph{nonempty} seed classes and $B \subseteq V(G_0) \setminus \bigcup_i S_i$ disjoint helpers. Suppose each $G_0[B \cup S_i]$ is $s$-tough, and at most $b_0 |X|$ helpers have no neighbor in $S_i \setminus X$ for every $X \subseteq S_i$, with $1 + b_0 \le 2s$. Offering on $S_i$ all paths of length at most $3$ between distinct seeds with interiors in $B$, deleting all options touching $X \subseteq S_i$ or $Z \subseteq B$ leaves component excess over $1$ on $S_i$ at most
+  \begin{equation}\label{eq:comp-excess}
+    |X| + \frac{(1 + b_0)|X| + |Z|}{s} \le 3|X| + \frac{|Z|}{s}.
+  \end{equation}
+  If $s \ge 8r$, there exist pairwise disjoint physical trees $T_1, \dots, T_r$ of maximum degree at most $64$ with $S_i \subseteq V(T_i) \subseteq S_i \cup B$ and $|V(T_i)| \le 3|S_i|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), test every nonempty $J \subseteq V(G_0)$ with $|\Gamma_{G_0}(J)| \ge t|J|$ for $|\Gamma_{G_0}(J) \cap S| \ge \frac{1}{2} p |\Gamma_{G_0}(J)|$. By Proposition~\ref{prop:elementary}(2), total error is at most $\sum_{j \ge 1}(n e^{-pt/8})^j < n^{-20}$, proving~\eqref{eq:seed-dom}. When $t$ is integral and $X \subseteq S$, let $U_X := \{x : N_{G_0}(x) \cap (S \setminus X) = \varnothing\}$. Greedily build $J \subseteq U_X$ by adding vertices contributing at least $t$ fresh neighbors each to $\Gamma_{G_0}(J)$; then $\Gamma_{G_0}(J) \cap S \subseteq X$ gives $|\Gamma_{G_0}(J)| \le 2|X|/p$ by the test. The remaining vertices $U_X \setminus \Gamma_{G_0}(J)$ induce maximum degree at most $t - 1$, hence are $t$-colorable, and each color class has size at most $2|X|/(pt)$ by~\eqref{eq:seed-dom}. Thus $|U_X| \le 4|X|/p$.
+
+For~(2), delete $X$, $Z$, and the at most $b_0 |X|$ helpers having no neighbor in $S_i \setminus X$. Mapping surviving seeds to themselves and surviving helpers to neighboring surviving seeds sends each surviving physical edge to equal images or an offered path (after simplifying), so surviving physical components map into seed components. Counting deleted seeds separately yields~\eqref{eq:comp-excess} (including $X = S_i$). When $s \ge 8r$, offer all $64^2$ slot copies of each option (claiming $b = 4$ resources: two slots and at most $2$ helpers). A hitting set exhausting seeds $X_i$ and helpers $Z$ costs at least $64\sum |X_i| + |Z| \ge 8(3\sum |X_i| + (r/s)|Z|)$, paying $2b$ times the total excess. Lemma~\ref{lem:transversal}(2) at $c_0 = r$ produces disjoint spanning trees whose physical expansions have maximum degree at most $64$ and order at most $3|S_i|$.
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint-trees}
+Every noncomplete $t$-tough graph $G_0$ of order $N \le n$ with $t \ge 2^{50} r L$ ($r \ge 1$) contains $r$ pairwise disjoint trees of maximum degree at most $64$ and order at most $6 p_0 N$ ($p_0 := 2^{30} L / t$), each containing at least $2|I|$ neighbors of every independent $I \subseteq V(G_0)$.
+\end{corollary}
+
+\begin{proof}
+Assign $r$ exclusive seed colors at rate $p_0$ each, leaving the rest in $B$. Each $B \cup S_i$ has rate at least $1/2$, so Lemma~\ref{lem:thinning}(1) gives $s := t/4096$, Lemma~\ref{lem:seed-proj}(1) at $\lfloor t \rfloor$ gives $b_0 := 4/p_0$ with $1 + b_0 \le 2s$ and $s \ge 8r$, and Proposition~\ref{prop:elementary}(2) bounds $|S_i| \le 2 p_0 N$. Total error is at most $r(n^{-12} + n^{-20} + (e/4)^{p_0 N}) < 1$; apply Lemma~\ref{lem:seed-proj}(2).
+\end{proof}
+
+\subsection{Tree joining}\label{sec:joining}
+
+Both Section~\ref{sec:local} and Section~\ref{sec:main-proof} merge a spanning path forest into a single path using the following deterministic pairing lemma inside bounded-degree trees.
+
+\begin{lemma}\label{lem:joining}
+Every tree $T$ of maximum degree at most $\Delta$ ($\Delta \ge 2$) with $q_{\mathrm{mk}} \ge 2$ marked vertices contains at least $q_{\mathrm{mk}} / (2(\Delta + 1))$ pairwise vertex-disjoint simple paths joining pairs of marked vertices.
+\end{lemma}
+
+\begin{proof}
+Root $T$ arbitrarily. Repeatedly pick a deepest vertex $x$ whose rooted subtree $T_x$ holds at least $2$ marks, join two marks in $T_x$, and delete $T_x$. By depth maximality, each proper child subtree holds at most $1$ mark, so $T_x$ loses at most $\Delta + 1$ marks per step and at most $1$ remains at the end. If $s_{\mathrm{p}} \ge 1$ paths are found, then $s_{\mathrm{p}}(\Delta + 1) + 1 \ge q_{\mathrm{mk}}$, giving $s_{\mathrm{p}} \ge q_{\mathrm{mk}}/(2(\Delta + 1))$.
+\end{proof}

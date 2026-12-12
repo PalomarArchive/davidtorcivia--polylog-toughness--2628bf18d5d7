@@ -1,21 +1,58 @@
-\section{One-potential extraction, two-cutoff routes, and packed menus}\label{sec:switches}
+\section{Parameters, extraction, two-cutoff routes, and packed menus}\label{sec:switches}
 
-Fix $n \ge 3$ with $L := 2 + \lceil \log_2 n \rceil \ge 4$ and $A := 1 + \lceil \log_2 L \rceil \ge 3$. Set
-\begin{equation}\label{eq:params}
-\begin{gathered}
-  D := 2^{20} L A, \qquad
-  H := 2^{50} A^2, \qquad
-  g := 2^{220} L D A^4, \qquad
-  K := 256 g, \\
-  T(n) := 2^{220} L D^3 g = 2^{520} L^6 A^8, \qquad
-  \eta := 2^{-80}/L, \qquad
-  \rho := 2^{-50}/D^3.
-\end{gathered}
-\end{equation}
+We now build the general-graph absorber engine for Theorem~\ref{thm:main}. All explicit power-of-two constants are collected once in Table~\ref{tab:params} and Lemma~\ref{lem:param-facts} so that the subsequent proofs read conceptually rather than as inline arithmetic.
+
+\subsection{Parameter schedule and routine inequalities}\label{sec:params}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Symbol & Asymptotic scale & Exact value (Lean~4) & Role in the proof \\
+\midrule
+$L$ & $\Theta(\ell)$ & $2 + \lceil \log_2 n \rceil \ge 4$ & Preparation rounds / log order \\
+$A$ & $\Theta(\lambda)$ & $1 + \lceil \log_2 L \rceil \ge 3$ & Doubly logarithmic scale \\
+$D, d$ & $\Theta(\ell\lambda)$ & $D := 2^{20} L A$,\quad $d := D/16$ & Max cycle / chord length \\
+$H$ & $\Theta(\lambda^2)$ & $2^{50} A^2$ & Two-cutoff price factor \\
+$g$ & $\Theta(\ell^2 \lambda^5)$ & $2^{220} L D A^4$ & Minimum separator threshold \\
+$K$ & $\Theta(\ell^2 \lambda^5)$ & $256 g$ & Extraction / mark-capacity constant \\
+$T(n)$ & $\Theta(\ell^6 \lambda^8)$ & $2^{220} L D^3 g = 2^{520} L^6 A^8$ & Main toughness threshold (Thms.~\ref{thm:main}--\ref{thm:consequences}) \\
+$\eta$ & $\Theta(1/\ell)$ & $2^{-80} / L$ & Uniform menu overlap ceiling \\
+$\rho$ & $\Theta(1/(\ell\lambda)^3)$ & $2^{-50} / D^3$ & Reservoir moment-bound exponent \\
+\midrule
+$t$ & $\Theta(\ell^6 \lambda^8)$ & $T(n)/2^{42} = 2^{478} L^6 A^8$ & Integral toughness of $Q = G - \{u, v\}$ \\
+$R, f$ & $\Theta(\ell),\, \Theta(1/\ell)$ & $R := 2^{14} L$,\quad $f := 1/(4R) = 2^{-16}/L$ & Tree rounds and helper rate \\
+$p$ & $\Theta(1/(\ell^4 \lambda^3))$ & $2^{-80} / (L D^3)$ & Seed sampling rate per round \\
+$J, s$ & $\Theta(\ell),\, \Theta(\ell^4 \lambda^8)$ & $J := 2^{18} L$,\quad $s := f^2 t / 1024$ & Edge copies and pool toughness \\
+$k_0, h$ & $\Theta(\ell^2 \lambda^5)$ & $k_0 := 2^{18} K$,\quad $h := 2^{40} K$ & Piece mark weight and mark demand \\
+\bottomrule
+\end{tabular}
+\caption{Global parameters for $n \ge 3$ ($\ell := \ln n$, $\lambda := \ln(e\ell)$). All exact relations are certified in \texttt{PolylogToughness/ParameterArith.lean}.}
+\label{tab:params}
+\end{table}
+
+\begin{lemma}[Parameter facts]\label{lem:param-facts}
+For every integer $n \ge 3$ and the parameters of Table~\ref{tab:params}, $t$ is an exact integer and the following inequalities hold:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Logarithmic and price scales.)} $\ln D \le 7 A$, $\ln(2 g D^5) \le 200 A$, $(32 \cdot 2^{36} A^2 + 1) \le H/16$, $8 D H^2 / g \le \eta$, and $35 D^3 \rho < 2^{-23}$.
+  \item \emph{(Fresh-pool scales.)} $f J = 4$, $g \ge 2^{240} L^2$, $pt = 2^{98} g$, $ps = 2^{56} g / L^2 \ge 16$, $pt/2 \ge 2h$, $f^2 t \ge 2^{32} L$, $s \ge 2^{14}$, $8 f J / s \le p \le f$, $R(p + f) < 1/2$, $3 R p \le \rho$, and $1 + 4/p \le 2s$.
+  \item \emph{(Tail and union-bound scales.)} $\exp\bigl((35 D^3 \rho - 2^{-22})/(2\eta)\bigr) < e^{-300 L}$, $16 n (n + 1) e^{-300 L} < 4 n e^{-100 L}$, $\exp\bigl((2^{-19} - 2^{-10}\ln 2)/\eta\bigr) < e^{-300 L}$, $2\exp\bigl((2^{-19} - 2^{-10}\ln 2)/\eta\bigr) < e^{-200 L}$, $n e^{-300 L} + 2 n^2 e^{-200 L} < 1$, and $1/16 + 8 L n e^{-100 L} + e^{(\rho - 1/8)|V(Q)|} < 1$ whenever $|V(Q)| \ge 4t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $L \ge 4$ and $A \ge 3$, we have $\ln L, \ln A \le A$ and $\ln(2n) \le L$. Every inequality follows by direct substitution from Table~\ref{tab:params} together with $2/3 < \ln 2 < 3/4$; each is formally verified in \texttt{PolylogToughness/ParameterArith.lean}.
+\end{proof}
 
 \subsection{One separator, two extractions}\label{sec:extraction}
 
-Define $F(x) := 2 + (\ln x)/L - A/(A + \ln x)$ for $1 \le x \le n$. Then $1 \le F(x) \le 3$ and $0 < x F'(x) = 1/L + A/(A + \ln x)^2 \le 1/4 + 1/3 < 1$. Call an induced subgraph $G_0$ of order $n_0 \le n$ \emph{good} if for every partition $V(G_0) = S_0 \sqcup U_1 \sqcup U_2$ into a separator $S_0$ and two nonempty anticomplete sides with $a := \min(|U_1|, |U_2|)$,
+Define the separator potential
+\[
+  F(x) := 2 + \frac{\ln x}{L} - \frac{A}{A + \ln x} \qquad (1 \le x \le n).
+\]
+Then $1 \le F(x) \le 3$ and $0 < x F'(x) = 1/L + A/(A + \ln x)^2 \le 1/4 + 1/3 < 1$. Call an induced subgraph $G_0$ of order $n_0 \le n$ \emph{good} if for every partition $V(G_0) = S_0 \sqcup U_1 \sqcup U_2$ into a separator $S_0$ and two nonempty anticomplete sides with $a := \min(|U_1|, |U_2|)$,
 \begin{equation}\label{eq:good}
   |S_0| > g + \frac{a\,[F(n_0) - F(a)]}{64}.
 \end{equation}
@@ -30,15 +67,15 @@ Let $G_1$ be a graph of order $N \le n$.
 \end{lemma}
 
 \begin{proof}
-For~(1), repeatedly split any part violating~\eqref{eq:good} into its two anticomplete sides, deleting the separator. Each split reduces the sum of $x F(x)$ over parts by at least $a[F(n_0) - F(a)]$ by monotonicity of $F$. Starting from $N F(N) \le 3N$, producing $m$ leaf parts deletes at most $g(m - 1) + 3N/64$ vertices. Since leaf independence numbers sum to at most $\alpha(G_1)$, we have $m \le \alpha(G_1)$; if no leaf were local, $N \le 32g\alpha(G_1) + g(m - 1) + 3N/64 < 33g\alpha(G_1) + 3N/64$, contradicting $N > 256 g \alpha(G_1)$.
+For~(1), repeatedly split any part violating~\eqref{eq:good} into its two anticomplete sides, deleting the separator. Each split reduces the sum of $x F(x)$ over parts by at least $a[F(n_0) - F(a)]$ by monotonicity of $F$. Starting from $N F(N) \le 3N$, producing $m$ leaf parts deletes at most $g(m - 1) + 3N/64$ vertices. Since leaf independence numbers sum to at most $\alpha(G_1)$, we have $m \le \alpha(G_1)$. If no leaf were local, then $N \le 32g\alpha(G_1) + g(m - 1) + 3N/64 < 33g\alpha(G_1) + 3N/64$, contradicting $N > 256 g \alpha(G_1)$.
 
-For~(2), choose a minimum-order induced subgraph $G_0 \subseteq G_1$ with $n_0 > 2g$ and $e(G_0) > 32g(n_0 - g)F(n_0 - g)$. Since $e(G_1) > 256 g N$, $F \le 3$, and $e(G_1) < N^2/2$, $G_1$ qualifies and $n_0 > 32g$. Put $w_0 := n_0 - g$ and $z := a[F(n_0) - F(a)]/64$ at a violating split $(S_0, U_1, U_2)$ with $a := |U_1| \le |U_2|$. Form $H_1 := G_0[U_1 \cup S_0]$ (order $n_1 \le g + a + z < n_0$) and $H_2 := G_0[U_2 \cup S_0]$ (order $n_2 = n_0 - a \ge n_0/2 > 2g$). If $n_1 \le 2g$, removing $U_1$ deletes at most $2g a$ edges while lowering the threshold by at least $32g a$, contradicting minimality at $H_2$.
+For~(2), choose a minimum-order induced subgraph $G_0 \subseteq G_1$ with $n_0 > 2g$ and $e(G_0) > 32g(n_0 - g)F(n_0 - g)$. Since $e(G_1) > 256 g N$, $F \le 3$, and $e(G_1) < N^2/2$, $G_1$ qualifies and $n_0 > 32g$. Suppose $G_0$ has a violating split $(S_0, U_1, U_2)$ with $a := |U_1| \le |U_2|$, and set $w_0 := n_0 - g$ and $z := a[F(n_0) - F(a)]/64$. Form $H_1 := G_0[U_1 \cup S_0]$ (order $n_1 \le g + a + z < n_0$) and $H_2 := G_0[U_2 \cup S_0]$ (order $n_2 = n_0 - a \ge n_0/2 > 2g$). If $n_1 \le 2g$, removing $U_1$ deletes at most $2g a$ edges while lowering the threshold by at least $32g a$, contradicting minimality at $H_2$.
 
-Suppose instead $n_1 > 2g$. Then $(x F(x))' \le 4$ gives $(a + z)F(a + z) \le a F(a) + 4z$. As a function of $\ln x$, $F$ is increasing and concave, and $w_0/n_0 > 31/32$ with $n_0/a \ge 2$ gives $\ln(w_0/a) \ge \frac{1}{2}\ln(n_0/a)$, whence $F(w_0) - F(a) \ge \frac{1}{2}[F(n_0) - F(a)]$ and
+Suppose instead $n_1 > 2g$. Then $(x F(x))' \le 4$ gives $(a + z)F(a + z) \le a F(a) + 4z$. As a function of $\ln x$, $F$ is increasing and concave; since $w_0/n_0 > 31/32$ and $n_0/a \ge 2$, we have $\ln(w_0/a) \ge \frac{1}{2}\ln(n_0/a)$, hence $F(w_0) - F(a) \ge \frac{1}{2}[F(n_0) - F(a)]$ and
 \[
   (a + z)F(a + z) \le a F(a) + \frac{a[F(n_0) - F(a)]}{16} \le a F(w_0).
 \]
-By minimality of $G_0$, both $H_1$ and $H_2$ fail the threshold, so $e(G_0) \le e(H_1) + e(H_2) \le 32g\, a F(w_0) + 32g(w_0 - a)F(w_0) = 32g\, w_0 F(w_0)$, contradiction. Deleting any vertex of degree at most $32g$ also contradicts minimality, so $\delta(G_0) > 32g > g$.
+By minimality of $G_0$, both $H_1$ and $H_2$ fail the threshold, so $e(G_0) \le e(H_1) + e(H_2) \le 32g\, a F(w_0) + 32g(w_0 - a)F(w_0) = 32g\, w_0 F(w_0)$, a contradiction. Deleting any vertex of degree at most $32g$ also contradicts minimality, so $\delta(G_0) > 32g > g$.
 \end{proof}
 
 \subsection{Two-cutoff price growth and short cycles}\label{sec:two-cutoff}
@@ -56,7 +93,7 @@ Let $G_0$ be a good induced subgraph of order $n_0 \le n$ with $\delta(G_0) > g$
 
 \begin{proof}
 \setcounter{claim}{0}\stepcounter{claimblock}
-\emph{(1)} Adjacent or equal ends are trivial. Exempt $x, x'$ from prices and explicitly exclude them from both the top-$g/16$ and top-$g D^3$ omitted sets below (including under ties). Grow reached sets $W_0 = \{x\} \subseteq W_1 \subseteq \dots$ from $x$ (and separately from $x'$): while $a := |W_r| < g D^5$ (\emph{early phase}), add neighbors outside $X_0$ and the $g/16$ highest-priced non-endpoints; once $a \ge g D^5$ (\emph{late phase}), instead bar $X_0$ and the $g D^3$ highest-priced non-endpoints. Always retain all vertices of $W_r$, so paths follow first entries without paying twice. (If a cutoff exceeds $n_0 - 2$, its phase is never entered.) In step~$1$, $|W_1| > 7g/8$ by $\delta(G_0) > g$.
+\emph{(1)} Adjacent or equal ends are trivial. Exempt $x, x'$ from prices and explicitly exclude them from both omitted sets below (including under ties). Grow reached sets $W_0 = \{x\} \subseteq W_1 \subseteq \dots$ from $x$ (and separately from $x'$): while $a := |W_r| < g D^5$ (\emph{early phase}), add neighbors outside $X_0$ and the $g/16$ highest-priced non-endpoints; once $a \ge g D^5$ (\emph{late phase}), instead bar $X_0$ and the $g D^3$ highest-priced non-endpoints. Always retain all vertices of $W_r$, so paths follow first entries without paying twice. (If a cutoff exceeds $n_0 - 2$, its phase is never entered.) In step~$1$, $|W_1| > 7g/8$ by $\delta(G_0) > g$.
 
 \begin{claim}\label{clm:tc-growth}
 Whenever $a := |W_r| \le n_0/2$ ($r \ge 1$), the increment satisfies
@@ -66,14 +103,14 @@ Whenever $a := |W_r| \le n_0/2$ ($r \ge 1$), the increment satisfies
 \end{claim}
 
 \begin{claimproof}{clm:tc-growth}
-Otherwise the shell $S_1 := W_{r+1} \setminus W_r$ has size at most $a/128$. The remaining omitted set $S_2$ outside $W_r$ satisfies $|S_2| \le g/8 \le a/7$ in the early phase, and $|S_2| \le g/16 + g D^3 \le 2a/D^2$ with $g D^3 < a[F(n_0) - F(a)]/256$ (since $F(n_0) - F(a) \ge (\ln 2)/L$) in the late phase. Either way $|S_1 \cup S_2| \le a/2$, leaving at least $a/2$ vertices anticomplete to $W_r$, and applying~\eqref{eq:good} to $(S_1 \cup S_2, W_r, V(G_0) \setminus (W_r \cup S_1 \cup S_2))$ contradicts the bounds on $|S_1|$ and $|S_2|$.
+Otherwise the shell $S_1 := W_{r+1} \setminus W_r$ has size at most $a/128$. The remaining omitted set $S_2$ outside $W_r$ satisfies $|S_2| \le g/8 \le a/7$ in the early phase, and $|S_2| \le g/16 + g D^3 \le 2a/D^2$ with $g D^3 < a[F(n_0) - F(a)]/256$ (since $F(n_0) - F(a) \ge (\ln 2)/L$) in the late phase. Either way $|S_1 \cup S_2| \le a/2$, leaving at least $a/2$ vertices anticomplete to $W_r$. Applying~\eqref{eq:good} to $(S_1 \cup S_2, W_r, V(G_0) \setminus (W_r \cup S_1 \cup S_2))$ contradicts the bounds on $|S_1|$ and $|S_2|$.
 \end{claimproof}
 
-Put $\phi_r := \ln(n_0 / |W_r|)$. By Claim~\ref{clm:tc-growth} and $\ln(1 + u) \ge u/2$ on $[0, 1]$, each step while $|W_r| \le n_0/2$ reduces $\phi_r$ by at least $\phi_r / (512 L)$. After $d/2 - 1$ steps we would have $\phi_{d/2} \le L e^{-(d/2 - 1)/(512 L)} < \ln 2$ (using $\ln L \le A$), so both balls exceed $n_0/2$ within $d/2$ steps and meet, giving a simple path of length at most $d$. Using $A \ge 3$ and $\ln L, \ln A \le A$, we have $\ln D \le 7A$ and $\ln(2 g D^5) \le 200 A$. Hence for $a < g D^5$ and $2a \le n_0$,
+Put $\phi_r := \ln(n_0 / |W_r|)$. By Claim~\ref{clm:tc-growth} and $\ln(1 + u) \ge u/2$ on $[0, 1]$, each step while $|W_r| \le n_0/2$ reduces $\phi_r$ by at least $\phi_r / (512 L)$. After $d/2 - 1$ steps we would have $\phi_{d/2} \le L e^{-(d/2 - 1)/(512 L)} < \ln 2$, so both balls exceed $n_0/2$ within $d/2$ steps and meet in a simple path of length at most $d$. By Lemma~\ref{lem:param-facts}(1), $\ln(2 g D^5) \le 200 A$, so for $a < g D^5$ and $2a \le n_0$,
 \[
-  F(n_0) - F(a) \ge \frac{A \ln 2}{(A + \ln a)(A + \ln(2a))} \ge \frac{2^{-16}}{A},
+  F(n_0) - F(a) \ge \frac{A \ln 2}{(A + \ln a)(A + \ln(2a))} \ge \frac{2^{-16}}{A}.
 \]
-so each early step after step~$1$ increases $\ln |W_r|$ by at least $2^{-25}/A$, bounding early steps by $2^{36} A^2$ per side. Early entries cost at most $16 M_g(y)/g$ and late entries at most $\|y\|_1/(g D^3)$, giving interior price at most $(32 \cdot 2^{36} A^2 + 1)\Phi(y) \le H \Phi(y)/16$.
+Each early step after step~$1$ therefore increases $\ln |W_r|$ by at least $2^{-25}/A$, bounding early steps by $2^{36} A^2$ per side. Early entries cost at most $16 M_g(y)/g$ and late entries at most $\|y\|_1/(g D^3)$, giving interior price at most $(32 \cdot 2^{36} A^2 + 1)\Phi(y) \le H \Phi(y)/16$ by Lemma~\ref{lem:param-facts}(1).
 
 \medskip\noindent\emph{(2)} Since $G_0$ is local, $n_0 > 32g$ and $\delta(G_0) > g$ by~\eqref{eq:good}. Let $V_{\mathrm{ch}}$ be the $\lfloor n_0/2 \rfloor$ cheapest vertices of $G_0 - w$; each has price at most $4 M_g(y)/g$ and at most $4\|y\|_1/n_0$.
 
@@ -87,7 +124,7 @@ Otherwise, in every induced remainder of $G_0[V_{\mathrm{ch}}]$, every breadth-f
 
 Take $C_0$ from Claim~\ref{clm:tc-odd}. If $n_0 \le g D^3$, then $|V(C_0)| \le 2^{11} A$ and $y(V(C_0)) \le 2^{13} A M_g(y)/g \le H\Phi(y)/4$; if $n_0 > g D^3$, then $|V(C_0)| \le 2L < D$ and $y(V(C_0)) \le 4 D \|y\|_1 / (g D^3) \le H\Phi(y)/4$. Joining $w$ to two distinct vertices of $C_0$ by two calls to~(1) (forbidding at most $|V(C_0)| + d < 4D < g/16$ vertices) and choosing the odd-length arc of $C_0$ gives an odd cycle through $w$ of length at most $2d + 2L + 1 < D$ and off-$w$ price at most $H\Phi(y)$.
 
-\medskip\noindent\emph{(3)} Pick a cheapest neighbor $u_0$ of $w$ and two further distinct cheapest neighbors $u_1, u_2$ of $w$; each costs at most $2 M_g(y)/g$ (as $\delta(G_0) > g \ge 4$). Apply~(1) twice to join $u_1$ to $u_0$ avoiding $\{w, u_2\}$ and then $u_2$ to $u_0$ avoiding $\{w, u_1\}$ and the first path's interior. Together with the edge $w u_0$, this gives three internally disjoint $w$--$u_0$ paths of odd lengths $1, \ell_1 \ge 3, \ell_2 \ge 3$ (by bipartiteness). Two are congruent modulo~$4$, forming a cycle through $w$ of length congruent to $2 \pmod 4$, between $6$ and $2d + 2 \le D$, with off-$w$ price at most $6 M_g(y)/g + 2 H\Phi(y)/16 \le H\Phi(y)$.
+\medskip\noindent\emph{(3)} Pick a cheapest neighbor $u_0$ of $w$ and two further distinct cheapest neighbors $u_1, u_2$ of $w$; each costs at most $2 M_g(y)/g$ since $\delta(G_0) > g \ge 4$. Apply~(1) twice to join $u_1$ to $u_0$ avoiding $\{w, u_2\}$ and then $u_2$ to $u_0$ avoiding $\{w, u_1\}$ and the first path's interior. Together with $w u_0$, this gives three internally disjoint $w$--$u_0$ paths of odd lengths $1, \ell_1 \ge 3, \ell_2 \ge 3$ (by bipartiteness). Two are congruent modulo~$4$, forming a cycle through $w$ of length congruent to $2 \pmod 4$, between $6$ and $2d + 2 \le D$, with off-$w$ price at most $6 M_g(y)/g + 2 H\Phi(y)/16 \le H\Phi(y)$.
 \end{proof}
 
 \subsection{Reflection switches and the single overlap estimate}\label{sec:reflection}
@@ -113,14 +150,14 @@ Let $G_0$ be a local graph or a bipartite graph usable for incidence, and let $w
 \end{lemma}
 
 \begin{proof}
-For~(1), on $\mathbb{Z}_{2a}$ define the reflection $\psi(j) := -j \pmod{2a}$ and the two adjacent perfect matchings $\iota_0(j) := j + (-1)^j$ (avoiding the wrap $\{2a - 1, 0\}$) and $\iota_1(j) := j - (-1)^j$ (using the wrap). For each $\varepsilon \in \{0, 1\}$, combining $\iota_\varepsilon$ with the $a - 1$ chords $\{i, \psi(i)\}$ ($1 \le i < a$) leaves degrees $1$ at $0, a$ and $2$ elsewhere. For $a = 1$ this is one edge; for $a \ge 2$ any separate cycle avoids $\{0, a\}$, is invariant under $\iota_\varepsilon$ and $\psi$, and contains an even index $j$, whence $(\psi \circ \iota_\varepsilon)^2(j) = j \pm 2 \pmod{2a}$ forces $0$ onto the cycle, contradiction. Thus both matchings give a Hamilton $0$--$a$ path. Expanding the wrap through $w$ realizes a local switch. In the incidence setting, traverse each used piece along a simple path between its two portals (identical on both sides for chord pieces); for each piece vertex visited on only one side, append its private base partition on the visited side and its augmented partition on the omitted side.
+For~(1), on $\mathbb{Z}_{2a}$ define the reflection $\psi(j) := -j \pmod{2a}$ and the two adjacent perfect matchings $\iota_0(j) := j + (-1)^j$ (avoiding the wrap $\{2a - 1, 0\}$) and $\iota_1(j) := j - (-1)^j$ (using the wrap). For each $\varepsilon \in \{0, 1\}$, combining $\iota_\varepsilon$ with the $a - 1$ chords $\{i, \psi(i)\}$ ($1 \le i < a$) leaves degrees $1$ at $0, a$ and $2$ elsewhere. For $a = 1$ this is one edge. For $a \ge 2$, any separate cycle avoids $\{0, a\}$, is invariant under $\iota_\varepsilon$ and $\psi$, and contains an even index $j$, whence $(\psi \circ \iota_\varepsilon)^2(j) = j \pm 2 \pmod{2a}$ forces $0$ onto the cycle, a contradiction. Thus both matchings give a Hamilton $0$--$a$ path. Expanding the wrap through $w$ realizes a local switch. In the incidence setting, traverse each used piece along a simple path between its two portals (identical on both sides for chord pieces); for each piece vertex visited on only one side, append its private base partition on the visited side and its augmented partition on the omitted side.
 
 For~(2), let $\mathcal{V}_g := \{z \in \{0, 1/g\}^N : \sum z_i \le 1\}$, so $\max_{z \in \mathcal{V}_g} z \cdot y = M_g(y)/g$. Apply Proposition~\ref{prop:elementary}(1) to the finite list $\{\ind_{\mathrm{opt}} - H z : \mathrm{opt}\text{ valid},\, z \in \mathcal{V}_g\}$ with constant capacity $H/(g D^2)$, using Lemma~\ref{lem:two-cutoff} (forbidding the rest of $\gamma$ for chords). Averaging gives~\eqref{eq:marginal-bound}, which persists under extending by zeros and mixing.
 
-For~(3), testing $y = \ind_{\{v\}}$ in~\eqref{eq:marginal-bound} gives $\|x\|_\infty \le 2H/g$; since each skeleton has $< D$ requests and $\le D$ charged resources, $\|b_\gamma\|_1, \|q_w\|_1 \le 2 D^2$ and $\|b_\gamma\|_\infty, \|q_w\|_\infty \le 4 D H/g$. Applying~\eqref{eq:marginal-bound} with $M_g(y)/g \le \|y\|_\infty$ bounds $x \cdot q_{w'}$ and $x \cdot b_{\gamma'}$ by $6 D H^2/g$, and $x \cdot \ind_{\gamma'} \le D\|x\|_\infty \le 2 D H/g$, proving~\eqref{eq:overlap}.
+For~(3), testing $y = \ind_{\{v\}}$ in~\eqref{eq:marginal-bound} gives $\|x\|_\infty \le 2H/g$. Since each skeleton has fewer than $D$ requests and at most $D$ charged resources, $\|b_\gamma\|_1, \|q_w\|_1 \le 2 D^2$ and $\|b_\gamma\|_\infty, \|q_w\|_\infty \le 4 D H/g$. Applying~\eqref{eq:marginal-bound} with $M_g(y)/g \le \|y\|_\infty$ bounds $x \cdot q_{w'}$ and $x \cdot b_{\gamma'}$ by $6 D H^2/g$, and $x \cdot \ind_{\gamma'} \le D\|x\|_\infty \le 2 D H/g$. Combining with Lemma~\ref{lem:param-facts}(1) proves~\eqref{eq:overlap}.
 \end{proof}
 
-\subsection{Deletion, pricing, and packing}\label{sec:packing}
+\subsection{Deletion, pricing, and forced-run packing}\label{sec:packing}
 
 On at most $n$ resources containing candidate roots, removing resources removes those menus placing positive mass on any removed resource.
 
@@ -168,28 +205,35 @@ For each root $i$, let $W_i(P)$ be $1$ if $a_i$ fails~\eqref{eq:samp-test} (else
 \end{claim}
 
 \begin{claimproof}{clm:pack-samp}
-Set $q_v := 0$ for non-root resources $v \in V$. For fixed $x$, weights $w_v := x(v) + x \cdot q_v$ ($v \in V$) satisfy $w_v \le 2\eta$ by~\eqref{eq:overlap} and $\sum_{v \in V} w_v \le 35 D^3$ by~\eqref{eq:marginal-bound} and~\eqref{eq:load}. Scaling by $2\eta$ and applying~\eqref{eq:tail-hyp} gives
+Set $q_v := 0$ for non-root resources $v \in V$. For any fixed $x$, the weights $w_v := x(v) + x \cdot q_v$ ($v \in V$) satisfy $w_v \le 2\eta$ by~\eqref{eq:overlap} and $\sum_{v \in V} w_v \le 35 D^3$ by~\eqref{eq:marginal-bound} and~\eqref{eq:load}. Scaling by $2\eta$ and applying~\eqref{eq:tail-hyp} together with Lemma~\ref{lem:param-facts}(3) gives
 \[
   \Pr\!\left(x(P) + x \cdot \sum_{j \in P} q_j > 2^{-20}\right)
   \le \exp\!\left(\frac{35 D^3 \rho - 2^{-22}}{2\eta}\right) < e^{-300 L}.
 \]
-Each skeleton has fewer than $n$ chord requests (distinct endpoints), so $\mathbb{E}[W_i(P)] \le (n + 1) e^{-300 L}$. Markov's inequality and a union bound give failure at most $16 n (n + 1) e^{-300 L} < 4 n e^{-100 L}$.
+Each skeleton has fewer than $n$ chord requests (distinct endpoints), so $\mathbb{E}[W_i(P)] \le (n + 1) e^{-300 L}$. Markov's inequality and a union bound give failure at most $16 n (n + 1) e^{-300 L} < 4 n e^{-100 L}$ by Lemma~\ref{lem:param-facts}(3).
 \end{claimproof}
 
-Fix $P$ with $W_i(P) \le 1/16$ for all $i$. Order $P$ arbitrarily and draw skeletons $\gamma_i$ sequentially: at turn $i$, call $\gamma$ \emph{eligible} if it avoids $P$ and all earlier $\gamma_j$ and has no chord failing~\eqref{eq:samp-test}; if eligible mass $M_i < 1/2$, stop (with zero increments thereafter), else draw $\gamma_i$ from $\sigma_i$ conditioned on eligibility.
+Fix any outcome $P$ with $W_i(P) \le 1/16$ for all $i$. Order $P$ arbitrarily and draw skeletons $\gamma_i$ sequentially. At turn~$i$, call $\gamma$ \emph{eligible} if it avoids $P$ and all earlier $\gamma_j$ and has no chord failing~\eqref{eq:samp-test}. Let $M_i$ be the $\sigma_i$-mass of eligible skeletons; if $M_i < 1/2$, stop the process (with zero increments thereafter), else draw $\gamma_i$ from $\sigma_i$ conditioned on eligibility.
 
 \begin{claim}\label{clm:pack-skel}
-With positive probability, the draw never stops and every $x$ that is $a_i$ ($i \in P$) or $\mu_\alpha$ for a request $\alpha$ of an actually drawn $\gamma_i$ satisfies
+With positive probability, the draw never stops and every $x$ that is either $a_i$ ($i \in P$) or $\mu_\alpha$ for a request $\alpha$ of an actually drawn $\gamma_i$ satisfies
 \begin{equation}\label{eq:skel-test}
   \sum_{j \in P} x \cdot (\ind_{\gamma_j} + b_{\gamma_j}) \le 2^{-10}.
 \end{equation}
 \end{claim}
 
 \begin{claimproof}{clm:pack-skel}
-For any fixed $x$ passing~\eqref{eq:samp-test}, each increment is at most $\eta$ by~\eqref{eq:overlap} with conditional mean at most $2 x \cdot q_j$, totaling at most $2^{-19}$. Proposition~\ref{prop:elementary}(2) bounds the failure of~\eqref{eq:skel-test} by $\exp((2^{-19} - 2^{-10}\ln 2)/\eta) < e^{-300 L}$, costing at most $n e^{-300 L}$ over all $a_i$.
+First consider any fixed $x$ passing~\eqref{eq:samp-test}. At each turn~$j$, the increment $x \cdot (\ind_{\gamma_j} + b_{\gamma_j})$ is at most $\eta$ by~\eqref{eq:overlap}, and conditioning on eligibility ($M_j \ge 1/2$) at most doubles its expectation to $2 x \cdot q_j$. These conditional means sum over $j \in P$ to at most $2^{-19}$. Scaling by $\eta$ and applying Proposition~\ref{prop:elementary}(2) with Lemma~\ref{lem:param-facts}(3) bounds the failure of~\eqref{eq:skel-test} by $\exp((2^{-19} - 2^{-10}\ln 2)/\eta) < e^{-300 L}$. Summing over all $a_i$ ($i \in P$) costs at most $n e^{-300 L}$.
 
-For a fixed $(i, \gamma)$ (all requests passing~\eqref{eq:samp-test}), define the \emph{forced run}: follow the original law before turn $i$; at turn $i$, if the run has not stopped earlier, the eligible mass passes $M_i \ge 1/2$, and $\gamma$ is eligible, force $\gamma_i := \gamma$ and continue normally; otherwise stop at once. Every original trajectory drawing $\gamma_i = \gamma$ reaches turn $i$ with $M_i \ge 1/2$ and $\gamma$ eligible, so its original probability is at most $2 \sigma_i(\gamma)$ times its forced probability. In the forced run, any passing request marginal $x = \mu_\alpha$ of $\gamma$ incurs one extra deterministic increment at most $\eta$ at turn $i$, so~\eqref{eq:skel-test} still fails with probability at most $2\exp((2^{-19} - 2^{-10}\ln 2)/\eta) < e^{-200 L}$. Summing $2\sigma_i(\gamma) e^{-200 L}$ over at most $n$ requests per $\gamma$, all $\gamma$, and all $i \in P$ gives total cost at most $n e^{-300 L} + 2 n^2 e^{-200 L} < 1$. In any successful outcome, the lost $\sigma_i$-mass at turn $i$ is at most $1/16 + 2^{-20} + 2^{-10} < 1/2$, so $M_i \ge 1/2$ holds at every turn and the draw never stops.
+Next, to bound chord marginals $\mu_\alpha$ of randomly chosen skeletons $\gamma_i$, fix a pair $(i, \gamma)$ whose requests all pass~\eqref{eq:samp-test} and define the \emph{forced run}:
+\begin{itemize}
+  \item before turn~$i$, follow the original sequential law;
+  \item at turn~$i$, if the run has not stopped earlier, $M_i \ge 1/2$, and $\gamma$ is eligible, force $\gamma_i := \gamma$ and continue with the original law; otherwise stop immediately.
+\end{itemize}
+Every original trajectory drawing $\gamma_i = \gamma$ reaches turn~$i$ with $M_i \ge 1/2$ and $\gamma$ eligible, so its original probability is at most $2 \sigma_i(\gamma)$ times its forced probability. In the forced run, any fixed passing request marginal $x = \mu_\alpha$ of $\gamma$ incurs at most one extra deterministic increment $\le \eta$ at turn~$i$. Hence~\eqref{eq:skel-test} fails in the forced run with probability at most $2\exp((2^{-19} - 2^{-10}\ln 2)/\eta) < e^{-200 L}$ (Lemma~\ref{lem:param-facts}(3)).
+
+Multiplying by $2\sigma_i(\gamma)$ and summing over at most $n$ requests per $\gamma$, all $\gamma$, and all $i \in P$ gives total failure probability at most $n e^{-300 L} + 2 n^2 e^{-200 L} < 1$ (Lemma~\ref{lem:param-facts}(3)). Finally, on any outcome where~\eqref{eq:skel-test} holds for all $a_i$, the lost $\sigma_i$-mass at turn~$i$ is at most $W_i(P) + a_i(P) + \sum_{j < i} a_i \cdot \ind_{\gamma_j} \le 1/16 + 2^{-20} + 2^{-10} < 1/2$, so $M_i \ge 1/2$ at every turn and the draw never stops.
 \end{claimproof}
 
-Fix a successful tuple $(\gamma_i)_{i \in P}$ from Claim~\ref{clm:pack-skel}. Each chord request $\alpha$ retains at least $1 - 2^{-20} - 2^{-10} > 1/2$ mass off $P$ and $\bigcup_j \gamma_j$; let $\widetilde{\nu}_\alpha$ be its conditioned law (marginal $\le 2\mu_\alpha$). For each $\alpha$, the expected $\widetilde{\nu}$-mass of conflicting options in other lists is at most $4 \mu_\alpha \cdot \sum_{j \in P} b_{\gamma_j} \le 4 \cdot 2^{-10}$. Discard options in each list $\alpha$ conflicting with more than $1/4$ mass across other lists, losing at most $16 \cdot 2^{-10} < 1/2$ mass per list. Declaring conflicts only between distinct lists, any subset $X$ containing $j$ whole remaining lists has mass at least $j/2$, so any total dominating set in $X$ has size at least $2j$. Applying Lemma~\ref{lem:transversal}(1) selects disjoint chord routes and realizes switches via Lemma~\ref{lem:reflection}(1). (Equivalently, Proposition~\ref{prop:elementary}(4)(a) applies directly to independent draws from $\widetilde{\nu}_\alpha$ with incident charge at most $16 \cdot 2^{-10} < 1/8$.)
+Fix a successful tuple $(\gamma_i)_{i \in P}$ from Claim~\ref{clm:pack-skel}. Every chord request $\alpha$ retains at least $1 - 2^{-20} - 2^{-10} > 1/2$ mass off $P \cup \bigcup_j \gamma_j$; let $\widetilde{\nu}_\alpha$ be its conditioned law (marginal $\le 2\mu_\alpha$). For each $\alpha$, the expected $\widetilde{\nu}$-mass of conflicting options in other lists is at most $4 \mu_\alpha \cdot \sum_{j \in P} b_{\gamma_j} \le 4 \cdot 2^{-10}$. Discard from each list $\alpha$ every option conflicting with more than $1/4$ mass across other lists; by Markov's inequality this removes at most $16 \cdot 2^{-10} < 1/2$ mass per list. Declaring conflicts only between distinct lists, any subset $X$ containing $j$ whole remaining lists has mass at least $j/2$, so any total dominating set in $X$ has size at least $2j$. Applying Lemma~\ref{lem:transversal}(1) selects disjoint chord routes and realizes switches via Lemma~\ref{lem:reflection}(1). (Equivalently, Proposition~\ref{prop:elementary}(4)(a) applies directly to independent draws from $\widetilde{\nu}_\alpha$ with incident charge at most $16 \cdot 2^{-10} < 1/8$.)
 \end{proof}

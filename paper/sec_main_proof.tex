@@ -1,4 +1,74 @@
-\section{Preparation cascade, joining, and proof of Theorem~\ref{thm:main}}\label{sec:main-proof}
+\section{Correlated trees, preparation cascade, and proof of Theorem~\ref{thm:main}}\label{sec:main-proof}
+
+This section builds the correlated tree reservoirs $T_1, \dots, T_R$, runs the $L$-round adaptive preparation cascade, and completes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Cut preservation via independent edge copies}\label{sec:cut-sampling}
+
+\begin{lemma}\label{lem:cut-sampling}
+In Lemma~\ref{lem:seed-proj}(2) for one nonempty class $S$ with $s \ge 2^{14}$ and option multigraph $E_{\mathrm{opt}}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item There is a spanning-tree mixture of $E_{\mathrm{opt}}$ with edge marginals $(x_e)$ having mean degree at most $12$ per seed and mean interior occurrence at most $4/s$ per helper.
+  \item Retain $J := 2^{18} L$ independent copies of each $e \in E_{\mathrm{opt}}$, each independently with probability $x_e$, forming $\mathcal{E}_{\mathrm{ret}}$. Except with probability at most $n^{-16}$, $\mathcal{E}_{\mathrm{ret}}$ yields a physical tree $T_0$ spanning $S$ of maximum degree at most $2048$ using only helpers in $\mathcal{E}_{\mathrm{ret}}$.
+  \item For any fixed $u_e \ge 1$ ($e \in E_{\mathrm{opt}}$), $\mathbb{E}\bigl[\prod_{e \in \mathcal{E}_{\mathrm{ret}}} u_e\bigr] \le \exp\!\bigl(J \sum_e x_e (u_e - 1)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1) (trivial if $|S| = 1$), assign each option its path cost under arbitrary prices $y \ge 0$ on $S \cup B$ and run Kruskal's algorithm. Options avoiding $\{v : y_v > z\}$ cost at most $4z$, so at threshold $4z$ the remaining tree edges equal the component excess, which is at most $3|X_z| + |Z_z|/s$ by~\eqref{eq:comp-excess}. Integrating over $z \ge 0$ bounds the minimum spanning-tree cost by $12 \sum_S y_v + (4/s) \sum_B y_w$; Proposition~\ref{prop:elementary}(1) yields the mixture.
+
+For~(2) (trivial if $|S| = 1$), group nontrivial cuts $(U, S \setminus U)$ into $\mathcal{U}_j := \{U : j \le x(\partial U) < j + 1\}$ ($j \ge 1$). A mixture tree crosses any $U \in \mathcal{U}_j$ at most $2j + 2$ times with probability at least $1/2$ by Markov's inequality. A fixed tree has at most $2 \sum_{h \le 2j + 2} \binom{|S|-1}{h} \le 2(2n)^{2j+2}$ such oriented cuts (crossing edges and starting side determine the cut), so $|\mathcal{U}_j| \le 4(2n)^{2j+2}$. By Proposition~\ref{prop:elementary}(2), the probability that some cut keeps fewer than $J/2$ copies, some seed has degree $> 64 J$, or some helper occurs $> J/128$ times is at most
+\[
+  \sum_{j \ge 1} 4(2n)^{2j+2} e^{-Jj/8} + n\bigl(e^{12 J} 2^{-64 J} + e^{4 J / s} 2^{-J/128}\bigr) < n^{-16},
+\]
+using $\ln(2n) \le L$ and $(\ln 2)/128 - 4/s > 1/256$.
+
+On this good event, give each seed $2048$ slots and offer all slot copies of retained options ($b = 4$ claims). A hitting set exhausting seeds $X$ and helpers $Z$ kills at most $64 J |X| + (J/128)|Z|$ retained copies. If $c \ge 2$ components remain, their cuts totaled at least $c J / 2$ initially (counting lost copies at most twice), so $c - 1 \le 256|X| + |Z|/32$ (which also holds for $c = 1$), and $2048|X| + |Z| \ge 8(c - 1)$. Lemma~\ref{lem:transversal}(2) produces $T_0$.
+
+For~(3), independence across all copies gives $\mathbb{E}[\prod_{e \in \mathcal{E}_{\mathrm{ret}}} u_e] = \prod_e (1 + x_e(u_e - 1))^J \le \exp(J \sum_e x_e(u_e - 1))$.
+\end{proof}
+
+\subsection{Fresh-pool correlated trees}\label{sec:fresh-pools}
+
+\begin{lemma}\label{lem:fresh-pools}
+Let $G$ be a noncomplete $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, let $u, v \in V(G)$ be distinct, and set $Q := G - \{u, v\}$ with parameters $t, R, f, p, s, k_0, h$ from Table~\ref{tab:params}. Then $t$ is an exact integer, $Q$ is $t$-tough, $u$ and $v$ each have at least $2t$ neighbors in $Q$, and $n \ge 4t + 2$. Assume $Q$ is noncomplete.
+
+Independently assign each vertex of $Q$ at most one label from $\{\mathrm{seed}_r, \mathrm{help}_r : r \in [R]\}$ with probability $p$ per $\mathrm{seed}_r$ and $f$ per $\mathrm{help}_r$. Sequentially reveal $(S_r, B_r)$ for $r = 1, \dots, R$ and build a degree-$\le 2048$ tree $T_r$ via Lemma~\ref{lem:cut-sampling} (stopping with empty trees upon any structural or rounding failure). Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item Except with probability at most $1/16$, the procedure never stops and every $r \in [R]$ gives a nonempty $T_r$ with $|\Gamma_Q(I) \cap S_r| \ge \frac{pt}{2}|I| \ge 2h|I|$ for every independent $I \subseteq V(Q)$, and $|N_G(u) \cap S_r|, |N_G(v) \cap S_r| \ge pt/2$.
+  \item For every round $r$ and deterministic $y : V(Q) \to [0, 1]$ measurable before round~$r$ ($W := \sum_Q y_x$),
+  \begin{equation}\label{eq:round-mgf}
+    \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{history before round } r\right] \le e^{3 p W}.
+  \end{equation}
+  \item Consequently, for any $0 \le r_0 \le R$, $P := \bigcup_{r = r_0 + 1}^R V(T_r)$ satisfies~\eqref{eq:tail-hyp} conditioned on the history after round~$r_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\tau(G) \ge 4t$ and $t$ is an exact integer, Proposition~\ref{prop:toughness-basics} yields $\tau(Q) \ge 4t - 1 \ge t$, end degrees at least $2\tau(G) - 1 \ge 2t$ in $Q$, and $n \ge 4t + 2$. All parameter hypotheses used below are recorded in Lemma~\ref{lem:param-facts}(2).
+
+For~(1), in each round~$r$ require four events:
+\begin{itemize}
+  \item \eqref{eq:seed-dom}--\eqref{eq:seed-undom} at integer $t$ (Lemma~\ref{lem:seed-proj}(1), error $\le n^{-20}$);
+  \item at least $pt/2$ neighbors of each end $u, v$ in $S_r$ (Proposition~\ref{prop:elementary}(2), error $\le 2 e^{-pt/8}$, ensuring $S_r \ne \varnothing$);
+  \item $\tau(Q[S_r \cup B_r]) \ge s$ at rate $\pi = p + f$ (Lemma~\ref{lem:thinning}(1), error $\le n^{-12}$);
+  \item Lemma~\ref{lem:cut-sampling}(2) with fresh coins (error $\le n^{-16}$).
+\end{itemize}
+Summing unconditionally over $R \le n$ rounds gives failure probability at most $R(n^{-12} + n^{-20} + 2 e^{-pt/8} + n^{-16}) < 1/16$.
+
+For~(2), condition first on $(S_r, B_r)$. Apply Lemma~\ref{lem:cut-sampling}(3) with $u_e := 2^{\sum_{w \in \operatorname{int}(e)} y_w / 2} \le 1 + \sum_{w \in \operatorname{int}(e)} y_w / 2$ (as $|\operatorname{int}(e)| \le 2$) and $\sum_{e : w \in \operatorname{int}(e)} x_e \le 4/s$. This yields
+\[
+  \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{past},\, S_r, B_r\right]
+  \le 2^{y(S_r)/2} \exp\!\left(\frac{2J}{s}\, y(B_r)\right),
+\]
+which also dominates stopped or failed histories. Before revealing round~$r$, still-unlabeled vertices receive $\mathrm{seed}_r, \mathrm{help}_r$ independently and exclusively with conditional rates at most $2p, 2f$ (since $R(p + f) < 1/2$). Because $2J/s \le 1/4 \le 1$ (from $8 f J / s \le p \le f$), the elementary bounds $e^a - 1 \le 2a$ and $2^{a/2} - 1 \le a$ on $[0, 1]$ give
+\begin{align*}
+  \mathbb{E}\!\left[2^{y(V(T_r))/2} \,\middle|\, \text{past}\right]
+  &\le \prod_{x \in V(Q)} \!\left(1 + 2p \bigl(2^{y_x/2} - 1\bigr) + 2f \bigl(e^{(2J/s) y_x} - 1\bigr)\right) \\
+  &\le \prod_{x \in V(Q)} \!\left(1 + 2p y_x + \frac{8 f J}{s} y_x\right)
+  \le e^{3 p W},
+\end{align*}
+using $8 f J / s \le p$. Iterating~\eqref{eq:round-mgf} over $r > r_0$ and applying Markov's inequality with $3 R p \le \rho$ proves~(3).
+\end{proof}
 
 \subsection{Halving the unprocessed set in \texorpdfstring{$L$}{L} rounds}\label{sec:prepare}
 
@@ -8,9 +78,9 @@ In Lemma~\ref{lem:fresh-pools} (with $Q = G - \{u, v\}$ noncomplete), there exis
 
 \begin{proof}
 \setcounter{claim}{0}\stepcounter{claimblock}
-We process $V(Q)$ adaptively over the first $L$ rounds $r = 1, \dots, L$ of Lemma~\ref{lem:fresh-pools}, tracking an unprocessed set $U_r \subseteq V(Q)$ ($U_0 := V(Q)$). Fix round $r \in [L]$ assuming Lemma~\ref{lem:fresh-pools}(1) holds through round $r$. If $U_{r-1} = \varnothing$, set $U_r := \varnothing$ and skip. Otherwise put $U := U_{r-1}$, $b_* := |U| > 0$, and permanently retire $Z := U \cap V(T_r)$. Since the trees are pairwise disjoint, $T_r - Z$ consists solely of earlier settled vertices, each holding a promise (empty when $r = 1$).
+We process $V(Q)$ adaptively over the first $L$ rounds $r = 1, \dots, L$ of Lemma~\ref{lem:fresh-pools}, tracking an unprocessed set $U_r \subseteq V(Q)$ starting from $U_0 := V(Q)$. Fix round $r \in [L]$ assuming Lemma~\ref{lem:fresh-pools}(1) holds through round~$r$. If $U_{r-1} = \varnothing$, set $U_r := \varnothing$ and skip. Otherwise put $U := U_{r-1}$, $b_* := |U| > 0$, and permanently retire $Z := U \cap V(T_r)$. Because the trees are pairwise disjoint, $T_r - Z$ consists solely of earlier settled vertices, each holding a promise (empty when $r = 1$).
 
-First, run Lemma~\ref{lem:delete-price} locally on candidate roots $U \setminus Z$ (offering menus from Lemma~\ref{lem:reflection} on local induced subgraphs of $Q[U \setminus Z]$), obtaining surviving \emph{local group} $G^{\mathrm{loc}}_r$, paid roots $P^{\mathrm{loc}}_r$ ($|P^{\mathrm{loc}}_r| \le b_*/16$), and failed roots $B_0$ ($b := |B_0|$). By Lemmas~\ref{lem:delete-price}(2) and~\ref{lem:extraction}(1), every $Y \subseteq B_0$ satisfies
+\emph{Step 1: Local deletion-pricing.} Run Lemma~\ref{lem:delete-price} locally on candidate roots $U \setminus Z$, offering menus from Lemma~\ref{lem:reflection} on local induced subgraphs of $Q[U \setminus Z]$. This partitions $U \setminus Z$ into a surviving \emph{local group} $G^{\mathrm{loc}}_r$, paid roots $P^{\mathrm{loc}}_r$ ($|P^{\mathrm{loc}}_r| \le b_*/16$), and failed roots $B_0$ ($b := |B_0|$). By Lemmas~\ref{lem:delete-price}(2) and~\ref{lem:extraction}(1), every $Y \subseteq B_0$ satisfies
 \begin{equation}\label{eq:B0-alpha}
   |Y| \le K \alpha(Q[Y]).
 \end{equation}
@@ -20,60 +90,52 @@ Each $x \in B_0$ can be assigned $h$ distinct neighbors (\emph{marks}) in $V(T_r
 \end{claim}
 
 \begin{claimproof}{clm:prep-marks}
-By Proposition~\ref{prop:elementary}(3), a flow with demand $h$ per client in $B_0$, capacity $1$ per incidence, and capacity $K$ per head in $V(T_r)$ exists if $e_Q(X, V(T_r) \setminus W) + K|W| \ge h|X|$ for all $X \subseteq B_0$ and $W \subseteq V(T_r)$. Let $X' \subseteq X$ be the clients having fewer than $h$ neighbors in $V(T_r) \setminus W$. A maximum independent set $I \subseteq X'$ has at least $2h|I|$ neighbors in $S_r \subseteq V(T_r)$ by Lemma~\ref{lem:fresh-pools}(1), hence at least $h|I|$ in $W$. Thus $K|W| \ge h K \alpha(Q[X']) \ge h|X'|$ by~\eqref{eq:B0-alpha}, while each client in $X \setminus X'$ supplies at least $h$ edges.
+By Proposition~\ref{prop:elementary}(3), a flow with demand $h$ per client in $B_0$, capacity~$1$ per incidence, and capacity~$K$ per head in $V(T_r)$ exists if $e_Q(X, V(T_r) \setminus W) + K|W| \ge h|X|$ for all $X \subseteq B_0$ and $W \subseteq V(T_r)$. Let $X' \subseteq X$ be the clients having fewer than $h$ neighbors in $V(T_r) \setminus W$. A maximum independent set $I \subseteq X'$ has at least $2h|I|$ neighbors in $S_r \subseteq V(T_r)$ by Lemma~\ref{lem:fresh-pools}(1), hence at least $h|I|$ in $W$. Thus $K|W| \ge h K \alpha(Q[X']) \ge h|X'|$ by~\eqref{eq:B0-alpha}, while each client in $X \setminus X'$ supplies at least $h$ edges.
 \end{claimproof}
 
-Next, fix marks from Claim~\ref{clm:prep-marks} and delete $Z$ from $T_r$, losing at most $K|Z|$ marks and leaving at most $1 + 2048|Z|$ components by $\Delta(T_r) \le 2048$. Root each component and chop bottom-up, combining each vertex with its children's open pieces and closing a piece whenever its mark count reaches $k_0$ (closing any nonempty remainder at each component root). Each piece is connected, has mark weight at most $2048 k_0 + K \le 2049 k_0$, and the number of pieces is at most
+\emph{Step 2: Tree chopping and direct switches.} Fix marks from Claim~\ref{clm:prep-marks} and delete $Z$ from $T_r$. This loses at most $K|Z|$ marks and leaves at most $1 + 2048|Z|$ components by $\Delta(T_r) \le 2048$. Root each component and chop bottom-up: combine each vertex with its children's open pieces, closing a piece whenever its mark count reaches $k_0$ (and closing any nonempty remainder at each component root). Each resulting piece is connected, has mark weight at most $2048 k_0 + K \le 2049 k_0$, and the total number of pieces satisfies
 \begin{equation}\label{eq:piece-count}
   M \le 1 + 2048|Z| + \frac{h b}{k_0}.
 \end{equation}
-While any remaining root $x \in B_0$ has two marks in an available piece $P_0$, reserve $P_0$ privately for $x$, settle $x$ in the \emph{direct group}, and remove both $x$ and $P_0$. When promises on $T_r - Z$ are resolved, the path in $P_0$ between the two marks versus the two-edge path through $x$ (equalized by piece vertices' private switches as in Lemma~\ref{lem:reflection}(1)) realizes a switch for $x$.
+While any remaining root $x \in B_0$ has two marks in an available piece $P_0$, reserve $P_0$ privately for $x$, settle $x$ in the \emph{direct group}, and remove both $x$ and $P_0$. Once promises on $T_r - Z$ are resolved, the path in $P_0$ between the two marks versus the two-edge path through $x$ (equalized by the piece vertices' private switches as in Lemma~\ref{lem:reflection}(1)) realizes a switch for $x$.
 
-Then the remaining bipartite incidence graph between roots $B'_0 \subseteq B_0$ and available pieces $\mathcal{P}'$ is simple. Run Lemma~\ref{lem:delete-price} on candidate roots $B'_0$ and resource set $B'_0 \cup \mathcal{P}'$ (offering menus from Lemma~\ref{lem:reflection} on bipartite subgraphs usable for incidence), obtaining surviving \emph{incidence group} $G^{\mathrm{inc}}_r$, paid resources $P^{\mathrm{inc}}_r$ ($|P^{\mathrm{inc}}_r| \le b/16$), and failed roots $Y \subseteq B'_0$. Set $U_r := Y \cup P^{\mathrm{loc}}_r \cup (P^{\mathrm{inc}}_r \cap B'_0)$.
+\emph{Step 3: Incidence deletion-pricing.} The remaining bipartite incidence graph between roots $B'_0 \subseteq B_0$ and available pieces $\mathcal{P}'$ is simple. Run Lemma~\ref{lem:delete-price} on candidate roots $B'_0$ and resource set $B'_0 \cup \mathcal{P}'$ (offering menus from Lemma~\ref{lem:reflection} on bipartite subgraphs usable for incidence). This yields a surviving \emph{incidence group} $G^{\mathrm{inc}}_r$, paid resources $P^{\mathrm{inc}}_r$ ($|P^{\mathrm{inc}}_r| \le b/16$), and failed roots $Y \subseteq B'_0$. Set $U_r := Y \cup P^{\mathrm{loc}}_r \cup (P^{\mathrm{inc}}_r \cap B'_0)$.
 
 \begin{claim}\label{clm:prep-halve}
 We have $|U_r| < b_*/2$, so $U_L = \varnothing$.
 \end{claim}
 
 \begin{claimproof}{clm:prep-halve}
-Between $Y$ and the never-removed pieces $\mathcal{P}_{\mathrm{rem}}$, at least $h|Y| - K|Z| - 2049 k_0 (b + b/16)$ edges remain (subtracting marks lost to $Z$, direct reservations, and paid pieces). Meanwhile at most $K(|Y| + M)$ edges can lie there, else Lemma~\ref{lem:extraction}(2) would extract a bipartite induced subgraph usable for incidence (containing a primary root in $Y$ since $\delta > g \ge 1$), giving a menu to its earliest failed root and contradicting Lemma~\ref{lem:delete-price}(2). Using~\eqref{eq:piece-count}, $h - K \ge h/2$, $k_0 = 2^{18} K$, $h = 2^{40} K$, and $1, b, |Z| \le b_*$ gives
+Between $Y$ and the never-removed pieces $\mathcal{P}_{\mathrm{rem}}$, at least $h|Y| - K|Z| - 2049 k_0 (b + b/16)$ edges remain (subtracting marks lost to $Z$, direct reservations, and paid pieces). On the other hand, at most $K(|Y| + M)$ edges can lie there; otherwise Lemma~\ref{lem:extraction}(2) would extract a bipartite induced subgraph usable for incidence (containing a primary root in $Y$ since $\delta > g \ge 1$), giving a menu to its earliest failed root and contradicting Lemma~\ref{lem:delete-price}(2). Combining these two bounds with~\eqref{eq:piece-count}, $h - K \ge h/2$, $k_0 = 2^{18} K$, $h = 2^{40} K$, and $1, b, |Z| \le b_*$ gives
 \[
   \frac{|Y|}{b_*} \le \frac{2K + 2 \cdot 2049 k_0 (17/16) + 2 \cdot 2049 K}{h} + \frac{2K}{k_0} < \frac{1}{4}.
 \]
-Adding at most $2 b_*/16$ paid roots gives $|U_r| < (1/4 + 1/8) b_* < b_*/2$, so $|U_L| < n/2^L < 1$.
+Adding at most $2 b_*/16$ paid roots yields $|U_r| < (1/4 + 1/8) b_* < b_*/2$, whence $|U_L| < n/2^L < 1$.
 \end{claimproof}
 
-At the end of each round $r \in [L]$, fix balanced mixed menus~\eqref{eq:load} on the two disjoint groups $G^{\mathrm{loc}}_r$ and $G^{\mathrm{inc}}_r$ using only the history through round $r$. By Lemma~\ref{lem:fresh-pools}(3), $P^{(>r)} := \bigcup_{j = r + 1}^R V(T_j)$ satisfies~\eqref{eq:tail-hyp} given the history through round $r$, so Lemma~\ref{lem:packing} fails for a group with probability at most $4n e^{-100 L}$ (total error at most $8 L n e^{-100 L}$ over all $2L$ groups). Applying Lemma~\ref{lem:fresh-pools}(3) at $r_0 = 0$ with $y \equiv 1$ shows $|V_0| < |V(Q)|/2$ with probability at most $e^{(\rho - 1/8)|V(Q)|}$. Together with Lemma~\ref{lem:fresh-pools}(1), total error is at most $1/16 + 8 L n e^{-100 L} + e^{(\rho - 1/8)|V(Q)|} < 1$. Fix a successful realization.
+\emph{Step 4: Packing future targets and resolving promises.} At the end of each round $r \in [L]$, fix balanced mixed menus~\eqref{eq:load} on the two disjoint groups $G^{\mathrm{loc}}_r$ and $G^{\mathrm{inc}}_r$ using only the history through round~$r$. By Lemma~\ref{lem:fresh-pools}(3), the future set $P^{(>r)} := \bigcup_{j = r + 1}^R V(T_j)$ satisfies~\eqref{eq:tail-hyp} given the history through round~$r$. Lemma~\ref{lem:packing} therefore fails for a group with probability at most $4n e^{-100 L}$, totaling at most $8 L n e^{-100 L}$ over all $2L$ groups. Applying Lemma~\ref{lem:fresh-pools}(3) at $r_0 = 0$ with $y \equiv 1$ shows $|V_0| < |V(Q)|/2$ with probability at most $e^{(\rho - 1/8)|V(Q)|}$. Together with Lemma~\ref{lem:fresh-pools}(1), total failure probability is at most $1/16 + 8 L n e^{-100 L} + e^{(\rho - 1/8)|V(Q)|} < 1$ by Lemma~\ref{lem:param-facts}(3). Fix a successful realization.
 
 \begin{claim}\label{clm:prep-resolve}
 In this successful realization, every vertex of $\bigcup_{r = L + 1}^R V(T_r)$ receives a private switch in $Q$ with support in $V_0$, pairwise disjoint across the union.
 \end{claim}
 
 \begin{claimproof}{clm:prep-resolve}
-We resolve promises inductively for $r = 1, \dots, L$, maintaining that before round $r$, every earlier settled vertex in $\bigcup_{j = r}^R V(T_j)$ owns a switch avoiding $\bigcup_{j = r}^R V(T_j)$, with pairwise disjoint supports contained in earlier settled vertices (vacuous at $r = 1$). At round $r$, every vertex of $T_r - Z$ already owns such a switch. For roots landing in $P^{(>r)} = \bigcup_{j = r + 1}^R V(T_j)$:
+We resolve promises inductively for $r = 1, \dots, L$, maintaining the invariant that before round~$r$, every earlier settled vertex in $\bigcup_{j = r}^R V(T_j)$ owns a switch avoiding $\bigcup_{j = r}^R V(T_j)$, with pairwise disjoint supports contained in earlier settled vertices (vacuous at $r = 1$). At round~$r$, every vertex of $T_r - Z$ already owns such a switch. For roots landing in $P^{(>r)} = \bigcup_{j = r + 1}^R V(T_j)$:
 \begin{itemize}
   \item the round-$r$ local packing gives switches for $G^{\mathrm{loc}}_r \cap P^{(>r)}$ supported on surviving vertices of $U_{r-1} \setminus Z$ off $P^{(>r)}$;
   \item direct reservations settle roots in $(B_0 \setminus B'_0) \cap P^{(>r)}$ using only their privately reserved pieces of $T_r - Z$ (together with those piece vertices' already-resolved switches, and no primary vertices);
   \item the round-$r$ incidence packing gives switches for $G^{\mathrm{inc}}_r \cap P^{(>r)}$ using primary vertices in $G^{\mathrm{inc}}_r \subseteq B'_0$ (disjoint from $G^{\mathrm{loc}}_r$ and $B_0 \setminus B'_0$) and pairwise disjoint unreserved pieces of $T_r - Z$ together with their vertices' already-resolved switches.
 \end{itemize}
-All supports remain pairwise disjoint and avoid $P^{(>r)}$; discard old promises on $V(T_r)$ after using its pieces. Since $U_L = \varnothing$, completing round $L$ yields the claim.
+All supports remain pairwise disjoint and avoid $P^{(>r)}$; discard old promises on $V(T_r)$ after using its pieces. Since $U_L = \varnothing$, completing round~$L$ proves the claim.
 \end{claimproof}
 \end{proof}
 
-\subsection{Tree joining and proof of Theorem~\ref{thm:main}}\label{sec:joining}
-
-\begin{lemma}\label{lem:joining}
-Every tree $T$ of maximum degree at most $\Delta$ ($\Delta \ge 2$) with $q_{\mathrm{mk}} \ge 2$ marked vertices contains at least $q_{\mathrm{mk}} / (2(\Delta + 1))$ pairwise vertex-disjoint simple paths joining pairs of marked vertices.
-\end{lemma}
-
-\begin{proof}
-Root $T$ arbitrarily. Repeatedly pick a deepest vertex $x$ whose rooted subtree $T_x$ holds at least $2$ marks, join two marks in $T_x$, and delete $T_x$. By depth maximality, each proper child subtree holds at most $1$ mark, so $T_x$ loses at most $\Delta + 1$ marks per step and at most $1$ remains at the end. If $s_{\mathrm{p}} \ge 1$ paths are found, $s_{\mathrm{p}}(\Delta + 1) + 1 \ge q_{\mathrm{mk}}$, giving $s_{\mathrm{p}} \ge q_{\mathrm{mk}}/(2(\Delta + 1))$.
-\end{proof}
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $G$ be an $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, and let $u, v \in V(G)$ be distinct. Cliques are immediate. For noncomplete $G$, put $Q := G - \{u, v\}$; if $Q$ is complete, pick distinct neighbors of $u, v$ in $Q$ (each has at least $2\tau(G) - 1 \ge 2$ neighbors by Proposition~\ref{prop:toughness-basics}(1)) and order $Q$ between them.
+Let $G$ be an $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, and let $u, v \in V(G)$ be distinct. Cliques are immediate. For noncomplete $G$, put $Q := G - \{u, v\}$. If $Q$ is complete, pick distinct neighbors of $u, v$ in $Q$ (each has at least $2\tau(G) - 1 \ge 2$ neighbors by Proposition~\ref{prop:toughness-basics}(1)) and order $Q$ between them.
 
-Assume $Q$ is noncomplete and fix a realization from Lemma~\ref{lem:prepare}. Write $V_{\mathrm{join}} := \bigcup_{r = L + 1}^R V(T_r)$ and $V_0 := V(Q) \setminus V_{\mathrm{join}}$ ($|V_0| \ge |V(Q)|/2 \ge 2$). Starting from all switch base paths of $V_{\mathrm{join}}$ and remaining singletons of $V_0$, take a minimum-component spanning path forest $\mathcal{Q}_0$ of $Q[V_0]$ keeping every switch base path contiguous. Ends of distinct paths are nonadjacent by concatenation, so choosing one end per path gives an independent set; this persists whenever current paths are formed by joining disjoint groups of paths of $\mathcal{Q}_0$ (even for singletons).
+Assume now that $Q$ is noncomplete and fix a realization from Lemma~\ref{lem:prepare}. Write $V_{\mathrm{join}} := \bigcup_{r = L + 1}^R V(T_r)$ and $V_0 := V(Q) \setminus V_{\mathrm{join}}$ ($|V_0| \ge |V(Q)|/2 \ge 2$). Starting from all switch base paths of $V_{\mathrm{join}}$ and remaining singletons of $V_0$, take a minimum-component spanning path forest $\mathcal{Q}_0$ of $Q[V_0]$ keeping every switch base path contiguous. Ends of distinct paths are nonadjacent by concatenation, so choosing one end per path yields an independent set; this persists whenever current paths are formed by joining disjoint groups of paths of $\mathcal{Q}_0$ (even for singletons).
 
-In each merging round $r = L + 1, \dots, R - 2$ while $|\mathcal{Q}| \ge 2$, choose one end per path to form an independent set $I_{\mathcal{Q}}$. By Lemma~\ref{lem:fresh-pools}(1) and Proposition~\ref{prop:elementary}(3)(a), inject $I_{\mathcal{Q}}$ along edges into $V(T_r)$, and apply Lemma~\ref{lem:joining} ($\Delta(T_r) \le 2048$) to merge at least $|\mathcal{Q}|/4098$ pairs. Since $R - L - 2 \ge 8192 L$ and $n(1 - 1/4098)^{8192 L} \le n e^{-8192 L/4098} < 1$, we reach one path $P^*$ with ends $x^*, y^* \in V_0$. Join $x^*$ to $u$ through $T_{R-1}$ and $y^*$ to $v$ through $T_R$ via their neighbors in $S_{R-1}, S_R$ (allowing coincident entrance vertices), yielding a $u$--$v$ path $P^{**}$ covering $V_0$ with all switch bases contiguous. Simultaneously substituting $\mathcal{P}_w^{\mathrm{aug}}$ for every $w \in V_{\mathrm{join}} \setminus V(P^{**})$ produces a spanning $u$--$v$ path of $G$. Closing a spanning path between endpoints of any edge gives a Hamilton cycle.
+In each merging round $r = L + 1, \dots, R - 2$ while $|\mathcal{Q}| \ge 2$, choose one end per path to form an independent set $I_{\mathcal{Q}}$. By Lemma~\ref{lem:fresh-pools}(1) and Proposition~\ref{prop:elementary}(3)(a), inject $I_{\mathcal{Q}}$ along edges into $V(T_r)$, and apply Lemma~\ref{lem:joining} ($\Delta(T_r) \le 2048$) to merge at least $|\mathcal{Q}|/4098$ pairs. Because $R - L - 2 \ge 8192 L$ and $n(1 - 1/4098)^{8192 L} \le n e^{-8192 L/4098} < 1$, we reach a single path $P^*$ covering $V_0$ with ends $x^*, y^* \in V_0$. Join $x^*$ to $u$ through $T_{R-1}$ and $y^*$ to $v$ through $T_R$ via their neighbors in $S_{R-1}, S_R$ (allowing coincident entrance vertices), yielding a $u$--$v$ path $P^{**}$ covering $V_0$ with all switch bases contiguous. Simultaneously substituting $\mathcal{P}_w^{\mathrm{aug}}$ for every $w \in V_{\mathrm{join}} \setminus V(P^{**})$ produces a spanning $u$--$v$ path of $G$. Closing a spanning path between endpoints of any edge gives a Hamilton cycle.
 \end{proof}

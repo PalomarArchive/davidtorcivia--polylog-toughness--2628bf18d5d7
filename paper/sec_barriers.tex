@@ -1,4 +1,19 @@
-\section{Switch support lower bounds and separation of layer models}\label{sec:barriers}
+\section{Switch-support lower bounds and separation of layer models}\label{sec:barriers}
+
+We now prove the formal barrier theorem summarized in Section~\ref{sec:intro}, showing why high girth forces quadratic switch supports and why correlated physical trees strictly beat independent marginal layers with disjoint private switches.
+
+\begin{theorem}\label{thm:barriers}
+Write $\ell := \ln n$ and $\lambda := \ln(e\ell)$.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Girth-entropy lower bound.)} In any graph of girth at least $q \ge 16$, every single-vertex switch uses $\Omega(q^2 / \ln q)$ support vertices.
+  \item \emph{(Separation of layer models.)} For all large $N$ and every integer $1 \le a \le (\ln N)^{10}$, there exists an $n$-vertex graph $G_a$ of order $n = N^2$, girth at least $q := \lfloor (\ln N)/(2000 \ln\ln N) \rfloor = \Theta(\ell/\lambda)$, chromatic number at most $64a$, and toughness $a \le \tau(G_a) \le 8a$, in which every single-vertex switch uses $\Omega(q^2)$ support vertices. For any fixed $c > 0$, let $R_1, \dots, R_r$ ($r \ge c \ln n$) be pairwise disjoint layers in $G_a$ with union $U := \bigcup_{i=1}^r R_i$:
+  \begin{enumerate}[label=(\alph*)]
+    \item If each vertex of $U$ receives a private switch in $G_a$, with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint, and each $R_i$ contains at least $\beta |I|$ neighbors of every independent set $I \subseteq V(G_a) \setminus U$ (fixed $\beta > 0$, arbitrary correlation), then $a = \Omega(\ell^3 / \lambda^2)$.
+    \item If each individual $R_i$ marginally includes vertices independently at deterministic rate $p_i \in (0, 1/2]$ (with no cross-layer independence) and all $r$ layers are simultaneously connected and dominating with probability $1 - o(1)$, then $a = \Omega(\ell^3)$ even without switches. If in addition, with probability $1 - o(1)$, every vertex of $U$ owns a private switch in $G_a$ with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint, then $a = \Omega(\ell^7 / \lambda^4)$.
+  \end{enumerate}
+  Since $T(N^2)/(\ell^7/\lambda^4) = O(\lambda^{12}/\ell) = o(1)$, the correlated physical trees in Theorem~\ref{thm:main} realize this private-switch model on $G_a$ at $a = \lceil T(N^2) \rceil$, separating correlated trees from independent layers.
+\end{enumerate}
+\end{theorem}
 
 \subsection{Cycle rank and non-backtracking walk entropy}\label{sec:entropy}
 
@@ -39,7 +54,7 @@ For large $N$, there is an equitable $k$-partite graph $B_0$ of order $N$ with $
 \begin{claimproof}{clm:ring-block}
 Include each cross-class edge independently at rate $d_0/N$. By Proposition~\ref{prop:elementary}(2), $\Delta \le 2 d_0$ holds whp. Intersecting distinct cycles of length $< q$ form a connected union on $v_0 \le 2q$ vertices with $\ge v_0 + 1$ edges, occurring with probability at most $\sum_{v_0 \le 2q} N^{-1}(v_0^2 d_0)^{v_0 + 1} = o(1)$ (as $82(2q + 1)\ln x < x/2$). Deleting one edge per short cycle removes a matching. Before deletion, with $h_v := \lceil v_0/q \rceil$, the probability that some $1 \le v_0 \le x^2$ vertices span $v_0 + h_v$ edges is at most $\sum_{v_0 \le x^2} N^{-h_v}(v_0^2 d_0)^{v_0 + h_v} \le x^2 e^{-x/2} = o(1)$ ($v_0 \le q h_v$, $84(q + 1)\ln x < x/2$), giving $< v_0 + v_0/q$ edges. For every $j$-set ($j \le k u_0$) and $\lceil 4 B' j \rceil$-set outside it, each vertex has at least $N/2$ other destinations ($4 B' k u_0 = o(N)$), so having at most $j$ edges outside fails with probability at most $\sum_{j \ge 1}\exp(j((4 B' + 2)x - d_0/16)) = o(1)$. Every two opposite-class $u_0$-sets have expected edge count $\ge N x^{20}/4$, keeping $> N$ edges over all $\le 4^N$ tests whp. All properties survive matching deletion.
 
-For toughness, $\alpha(B_0) \le \lceil N/k \rceil + k u_0 \le N/(32a)$, so cuts of size $\ge N/4$ pay $8a$ per component. For $|X| < N/4$, two classes keep $\ge 4 u_0$ survivors each. Some component $K^*$ holds $\ge u_0$ survivors of the first class (else collecting whole components to $[u_0, 2u_0 - 1]$ first-class survivors captures all but $< u_0$ second-class survivors, which forces back all but $< u_0$ first-class survivors, contradiction). Hence $K^*$ captures all but $j < k u_0$ vertices of $B_0 - X$; if $j > 0$, those $j$ vertices require $|X| \ge 4 B' j \ge 8a(j + 1)$, proving $\tau(B_0) \ge 8a$.
+For toughness, $\alpha(B_0) \le \lceil N/k \rceil + k u_0 \le N/(32a)$, so cuts of size $\ge N/4$ pay $8a$ per component. For $|X| < N/4$, two classes keep $\ge 4 u_0$ survivors each. Some component $K^*$ holds $\ge u_0$ survivors of the first class (else collecting whole components to $[u_0, 2u_0 - 1]$ first-class survivors captures all but $< u_0$ second-class survivors, which forces back all but $< u_0$ first-class survivors, a contradiction). Hence $K^*$ captures all but $j < k u_0$ vertices of $B_0 - X$; if $j > 0$, those $j$ vertices require $|X| \ge 4 B' j \ge 8a(j + 1)$, proving $\tau(B_0) \ge 8a$.
 \end{claimproof}
 
 Join $N$ copies $B_1, \dots, B_N$ of $B_0$ cyclically by $8a$-matchings from right ports (class~$2$) to left ports (class~$1$), choosing all $16a$ ports per block at pairwise internal distance $\ge q$ (possible since $16a(1 + 2d_0)^q = o(N/k)$). Coloring and girth $\ge q$ persist. Removing $16a$ ports of one block gives $\tau(G_a) \le 8a$. Conversely, for any cut $X$ with $c(G_a - X) \ge 2$, call a block \emph{bad} if it loses $\ge 4a$ vertices; good blocks stay connected and consecutive good blocks stay joined, so at least $b_{\mathrm{bad}} \ge 1$ bad blocks exist. Good runs number at most $b_{\mathrm{bad}}$, and bad blocks contribute at most $b_{\mathrm{bad}} + |X|/(8a)$ components, giving $c(G_a - X) \le 2 b_{\mathrm{bad}} + |X|/(8a) \le |X|/(2a) + |X|/(8a) < |X|/a$, so $\tau(G_a) \ge a$.

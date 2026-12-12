@@ -33,7 +33,7 @@ jobs:
           fi
       - name: Build PolylogToughness
         run: lake build PolylogToughness
-      - name: Axiom audit (#print axioms)
+      - name: Axiom audit
         run: |
           set -euo pipefail
           cat <<'EOF' | lake env lean --stdin 2>&1 | tee axioms.out
@@ -63,6 +63,7 @@ jobs:
           #print axioms PolylogToughness.lemma_5_2_tree_joining
           #print axioms PolylogToughness.theorem_1_1
           #print axioms PolylogToughness.theorem_1_1_hamiltonian
+          #print axioms PolylogToughness.theorem_1_1_at_T
           #print axioms PolylogToughness.ordinary_linkage_of_tough
           #print axioms PolylogToughness.lemma_6_2_binary_span
           #print axioms PolylogToughness.theorem_1_2_deletion_resilience
@@ -91,6 +92,13 @@ jobs:
           #print axioms PolylogToughness.theorem_1_4_part1
           #print axioms PolylogToughness.theorem_1_4_part2
           #print axioms PolylogToughness.theorem_1_4_separation_realization
+          #print axioms PolylogToughness.theorem_1_1_mathlib_hamiltonian_path
+          #print axioms PolylogToughness.theorem_1_1_mathlib_hamiltonian
+          #print axioms PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian_path
+          #print axioms PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian
+          #print axioms PolylogToughness.nonvacuous_theorem_1_1
+          #print axioms PolylogToughness.nonvacuous_theorem_1_1_at_T
+          #print axioms PolylogToughness.nonvacuous_theorem_1_3
           EOF
           python3 - <<'PY'
           import re, sys
@@ -121,6 +129,7 @@ jobs:
               "PolylogToughness.lemma_5_2_tree_joining",
               "PolylogToughness.theorem_1_1",
               "PolylogToughness.theorem_1_1_hamiltonian",
+              "PolylogToughness.theorem_1_1_at_T",
               "PolylogToughness.ordinary_linkage_of_tough",
               "PolylogToughness.lemma_6_2_binary_span",
               "PolylogToughness.theorem_1_2_deletion_resilience",
@@ -149,6 +158,13 @@ jobs:
               "PolylogToughness.theorem_1_4_part1",
               "PolylogToughness.theorem_1_4_part2",
               "PolylogToughness.theorem_1_4_separation_realization",
+              "PolylogToughness.theorem_1_1_mathlib_hamiltonian_path",
+              "PolylogToughness.theorem_1_1_mathlib_hamiltonian",
+              "PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian_path",
+              "PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian",
+              "PolylogToughness.nonvacuous_theorem_1_1",
+              "PolylogToughness.nonvacuous_theorem_1_1_at_T",
+              "PolylogToughness.nonvacuous_theorem_1_3",
           }
           text = open("axioms.out").read()
           pat = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", re.S)

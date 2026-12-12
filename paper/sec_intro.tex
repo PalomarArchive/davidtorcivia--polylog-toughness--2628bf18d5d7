@@ -6,69 +6,86 @@ Let $t \ge 0$ be a real number. A graph $G$ is \emph{$t$-tough} if $|S| \ge t\, 
 There exists a constant $t_0$ such that every $t_0$-tough graph on at least three vertices is Hamiltonian.
 \end{conjecture*}
 
-Chv\'atal's conjecture remains open. Bauer, Broersma, and Veldman~\cite{BauerBroersmaVeldman2000} constructed non-Hamiltonian graphs with toughness arbitrarily close to $9/4$; see~\cite{BauerBroersmaSchmeichel2006} for a survey. For arbitrary $n$-vertex graphs ($n \ge 3$), the Chv\'atal--Erd\H{o}s theorem~\cite{ChvatalErdos1972} yields Hamiltonicity for $\kappa(G) \ge \alpha(G)$ and Hamilton-connectedness for $\kappa(G) \ge \alpha(G) + 1$. Since every noncomplete $t$-tough graph satisfies $\kappa(G) \ge 2t$ and $\alpha(G) \le n/(t + 1)$, this gives Hamiltonicity at $2t(t + 1) \ge n$ and Hamilton-connectedness at $2t(t + 1) > n$, both asymptotically $\sqrt{n/2}$; minimum-degree and Ore-type bounds~\cite{BauerBroersmaVanDenHeuvelVeldman1995,SankaShan2024} improve this only by an additive constant. Recently, Christoph, Hunter, and Sudakov~\cite[Theorem~1.7]{ChristophHunterSudakov2026} proved that toughness $\omega(\log^3 n)$ guarantees a cycle of length $(1 - o(1))n$, and an earlier preprint~\cite{Torcivia2026} lowered the general-graph Hamilton-connectedness threshold to $1 + n^{2/9}(\ln n)^{18}$.
+Chv\'atal's conjecture remains open. Bauer, Broersma, and Veldman~\cite{BauerBroersmaVeldman2000} constructed non-Hamiltonian graphs with toughness arbitrarily close to $9/4$; see~\cite{BauerBroersmaSchmeichel2006} for a survey. For arbitrary $n$-vertex graphs ($n \ge 3$), the Chv\'atal--Erd\H{o}s theorem~\cite{ChvatalErdos1972} gives Hamiltonicity at $\kappa(G) \ge \alpha(G)$ and Hamilton-connectedness at $\kappa(G) \ge \alpha(G) + 1$. Because every noncomplete $t$-tough graph satisfies $\kappa(G) \ge 2t$ and $\alpha(G) \le n/(t + 1)$, this yields both properties at toughness $\sqrt{n/2} + O(1)$, and minimum-degree or Ore-type sharpenings~\cite{BauerBroersmaVanDenHeuvelVeldman1995,SankaShan2024} improve the threshold only by an additive constant. Recently, Christoph, Hunter, and Sudakov~\cite[Theorem~1.7]{ChristophHunterSudakov2026} proved that toughness $\omega(\log^3 n)$ guarantees a cycle of length $(1 - o(1))n$, and an earlier preprint~\cite{Torcivia2026} reduced the general-graph Hamilton-connectedness bound to $1 + n^{2/9}(\ln n)^{18}$.
 
-Here we reduce the sufficient toughness for exact Hamilton-connectedness in arbitrary $n$-vertex graphs to $O\bigl((\ln n)^6 (\ln(e\ln n))^8\bigr)$, deduce spanning $k$-linkages, exact binary Hamilton-cycle generation, and prescribed path and cycle lengths, establish an $O(\ln n \ln(e\ln n))$ threshold for almost-spanning paths and local-switch Hamilton-connectedness, and prove structural barriers separating our correlated-tree construction from independent-layer methods with disjoint private switches.
+In this paper we bring the sufficient toughness for exact Hamilton-connectedness in arbitrary graphs down to a polylogarithm in $n$, deduce spanning linkages and exact binary cycle-space generation at the same scale, lower the almost-spanning threshold to $O(\ln n \ln\ln n)$ with prescribed endpoints, and prove structural barriers showing why correlated tree reservoirs are essential to this exponent.
 
 \subsection{Main results}\label{sec:main-results}
 
-All logarithms without a base are natural. For an integer $n \ge 3$, set
-\begin{equation}\label{eq:LA-T}
-  L := 2 + \lceil \log_2 n \rceil, \qquad
-  A := 1 + \lceil \log_2 L \rceil, \qquad
-  T(n) := 2^{520} L^6 A^8.
-\end{equation}
-With $\ell := \ln n$ and $\lambda := \ln(e\ell)$, we have $L = \Theta(\ell)$, $A = \Theta(\lambda)$, and $T(n) = \Theta(\ell^6 \lambda^8)$. A graph on at least three vertices is \emph{Hamilton-connected} if every pair of distinct vertices is joined by a spanning path.
+All logarithms without a base are natural. Throughout, for an integer $n \ge 3$ we set $\ell := \ln n$, $\lambda := \ln(e\ell)$, and the discrete logarithmic scales
+\[
+  L := 2 + \lceil \log_2 n \rceil = \Theta(\ell), \qquad
+  A := 1 + \lceil \log_2 L \rceil = \Theta(\lambda).
+\]
+A graph on at least three vertices is \emph{Hamilton-connected} if every pair of distinct vertices is joined by a spanning path. Our main theorem establishes Hamilton-connectedness at polylogarithmic toughness.
 
 \begin{theorem}\label{thm:main}
-Let $n \ge 3$ be an integer and let $G$ be an $n$-vertex graph. If $\tau(G) \ge T(n)/2^{40}$, then $G$ is Hamilton-connected (and hence Hamiltonian). In particular, $\tau(G) \ge T(n)$ (or $\tau(G) \ge 1 + T(n)$) suffices with room for the consequences below.
+There exists an absolute constant $C_0 > 0$ such that for every integer $n \ge 3$, every $n$-vertex graph $G$ satisfying
+\[
+  \tau(G) \ge C_0\, (\ln n)^6 \bigl(\ln(e\ln n)\bigr)^8
+\]
+is Hamilton-connected, and hence Hamiltonian. Explicitly, setting $T(n) := 2^{520} L^6 A^8$, the threshold $\tau(G) \ge T(n)$ suffices (in fact, $\tau(G) \ge T(n)/2^{40}$ already suffices).
 \end{theorem}
 
+\paragraph{Constants and non-vacuity.}
+The explicit constants in Theorem~\ref{thm:main} and Table~\ref{tab:params} are galactic and chosen purely for clean bookkeeping rather than optimality. Since any noncomplete $n$-vertex graph has toughness at most $(n - 2)/2$, the threshold $T(n)/2^{40}$ applies to noncomplete graphs only once $n \gtrsim 2^{564}$ (and $T(n)$ once $n \gtrsim 2^{605}$); similarly, Theorem~\ref{thm:local}(1) below bites for noncomplete graphs from roughly $n \approx 2^{172}$. Nevertheless, all hypotheses are genuinely satisfiable by noncomplete graphs above those orders: $K_n - e$ is noncomplete and has exact toughness $(n - 2)/2$, which exceeds $T(n)/2^{40}$ for all $n \ge 2^{570}$, exceeds $T(n)$ for all $n \ge 2^{615}$, and exceeds $2^{160} L A$ for all $n \ge 2^{180}$. These non-vacuity witnesses are formally certified in Lean~4 (Appendix~\ref{app:formal}).
+
+\medskip
 For $k \ge 1$, a \emph{spanning $k$-linkage} for $k$ pairwise disjoint pairs $(u_1, v_1), \dots, (u_k, v_k)$ of distinct vertices is a family of $k$ pairwise vertex-disjoint simple paths $P_1, \dots, P_k$ joining $u_i$ to $v_i$ with $\bigcup_{i=1}^k V(P_i) = V(G)$. Write $Z(G) \subseteq \mathbb{F}_2^{E(G)}$ for the binary cycle space of even-degree edge sets, $Z_0(G)$ for its even-cardinality subspace, and $W(G)$ for the subspace spanned by the edge sets of all Hamilton cycles of $G$.
 
 \begin{theorem}\label{thm:consequences}
-Let $n \ge 3$ be an integer and let $G$ be an $n$-vertex graph.
+Let $n \ge 3$ and let $G$ be an $n$-vertex graph, with $T(n) = 2^{520} L^6 A^8 = \Theta\bigl((\ln n)^6 (\ln(e\ln n))^8\bigr)$.
 \begin{enumerate}[label=(\arabic*)]
-  \item \emph{(Deletion resilience.)} For $b \ge 0$ with $n - b \ge 3$, if $\tau(G) \ge b/2 + T(n - b)/2^{40}$, then $G - X$ is Hamilton-connected for every $b$-subset $X \subseteq V(G)$; if $\tau(G) \ge b/2 + T(n)/2^{40}$, the same holds for every $X \subseteq V(G)$ with $|X| \le b$.
+  \item \emph{(Deletion resilience.)} For any $0 \le b \le n - 3$, if $\tau(G) \ge b/2 + T(n - b)/2^{40}$, then $G - X$ is Hamilton-connected for every $b$-subset $X \subseteq V(G)$; if $\tau(G) \ge b/2 + T(n)/2^{40}$, the same holds for every $X \subseteq V(G)$ with $|X| \le b$.
   \item \emph{(Spanning $k$-linkages.)} If $G$ is noncomplete with $\tau(G) \ge T(n)$, then for every $1 \le k \le \tau(G)/65536$, every $k$ pairwise disjoint pairs of distinct vertices admit a spanning $k$-linkage (and for $G = K_n$, every $1 \le k \le \lfloor n/2 \rfloor$). Moreover, the linear order $k = \Theta(\tau(G))$ is sharp up to a constant factor.
   \item \emph{(Exact binary Hamilton-cycle span.)} If $\tau(G) \ge T(n)$, then $W(G) = Z(G)$ if $n$ is odd, and $W(G) = Z_0(G)$ if $n$ is even. Moreover, whenever $G$ admits a spanning $j$-linkage for all $1 \le j \le k$ (in particular, $k = \lfloor \tau(G)/65536 \rfloor$ for noncomplete $G$ with $\tau(G) \ge T(n)$, or $k = \lfloor n/2 \rfloor$ for $G = K_n$), every even cycle of length $2j$ ($2 \le j \le k$) is the symmetric difference of two Hamilton cycles of $G$.
   \item \emph{(Prescribed path and cycle lengths.)} For every $3 \le m \le n$ satisfying $(m/n)^2 \tau(G) \ge 2^{32} L + T(m)/2^{30}$, every two distinct vertices are joined by a path on $m$ vertices; in particular, every edge lies in a cycle of length $m$.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:consequences}(3) resolves the binary Hamilton-space generation question at polylogarithmic toughness; its proof factors through Lemma~\ref{lem:binary-span}, a short standalone $\mathbb{F}_2$-linear-algebra criterion on twelve disjoint cores.
+Theorem~\ref{thm:consequences}(3) resolves the binary Hamilton-space generation problem at polylogarithmic toughness via a short $\mathbb{F}_2$-linear-algebra criterion on twelve disjoint cores (Lemma~\ref{lem:binary-span}). In the paper proof of Theorem~\ref{thm:consequences}(2) (and the local spanning-linkage statement in Theorem~\ref{thm:local}(2)), we cite the linear-connectivity linkage theorem of Thomas and Wollan~\cite[Corollary~1.3]{ThomasWollan2005}; the companion Lean~4 formalization instead proves a self-contained dense-side lemma showing that every noncomplete $32j$-tough graph is $j$-linked, which the constant $\tau/65536$ accommodates, so the formal proof does not depend on Thomas--Wollan.
 
-A \emph{switch} at $w \in V(G)$ with \emph{support} $U_w \subseteq V(G) \setminus \{w\}$ is a pair $(\mathcal{P}_w^{\mathrm{base}}, \mathcal{P}_w^{\mathrm{aug}})$ of vertex-disjoint path partitions of $U_w$ and $U_w \cup \{w\}$, respectively, whose paths have distinct endpoints and induce the same unordered endpoint pairs (Section~\ref{sec:tools}). A subset $V' \subseteq V(G)$ satisfies the \emph{local switch-list hypothesis} with parameters $(b, \Lambda, m)$ if $2 \le b \le 16$, $b\Lambda \le 256$, and $m \ge 2^{12} L$, and every $w \in V'$ is assigned $m$ switches at $w$ on pairwise disjoint supports of size at most $b$ in $V(G) \setminus \{w\}$. Moreover, every vertex of $G$ appears in the support union of at most $\Lambda m$ roots in $V'$.
+\medskip
+A \emph{switch} (multi-path absorber) at $w \in V(G)$ with \emph{support} $U_w \subseteq V(G) \setminus \{w\}$ is a pair $(\mathcal{P}_w^{\mathrm{base}}, \mathcal{P}_w^{\mathrm{aug}})$ of vertex-disjoint path partitions of $U_w$ and $U_w \cup \{w\}$, respectively, whose paths have distinct endpoints and induce the same unordered endpoint pairs (Definition~\ref{def:switch}). A subset $V' \subseteq V(G)$ satisfies the \emph{local switch-list hypothesis} with parameters $(b, \Lambda, m)$ if $2 \le b \le 16$, $b\Lambda \le 256$, $m \ge 2^{12} L$, every $w \in V'$ is assigned $m$ switches on pairwise disjoint supports of size at most $b$ in $V(G) \setminus \{w\}$, and every vertex of $G$ lies in the support union of at most $\Lambda m$ roots in $V'$.
 
 \begin{theorem}\label{thm:local}
-Let $n \ge 3$ be an integer and let $G$ be an $n$-vertex graph.
+Let $n \ge 3$ and let $G$ be an $n$-vertex graph.
 \begin{enumerate}[label=(\arabic*)]
-  \item \emph{(Almost-spanning paths and cycles.)} If $\tau(G) \ge 2^{160} L A$, then every two distinct vertices $u, v \in V(G)$ are joined by a path omitting at most $12(256 L + 2) \alpha(G) = O(L \alpha(G))$ vertices (at most $O(n L / \tau(G))$ when $G$ is noncomplete); in particular, every edge lies in a cycle omitting $O(L \alpha(G))$ vertices.
-  \item \emph{(Local switch lists.)} If all but at most $\lfloor (\tau(G) - 1)/1024 \rfloor$ vertices of $G$ satisfy the local switch-list hypothesis with parameters $(b, \Lambda, m)$ and $\tau(G) \ge 2^{160} L A$, then $G$ is Hamilton-connected. If all vertices satisfy the local switch-list hypothesis and $G$ is noncomplete with $\tau(G) \ge 2^{180} L A$, then $G$ admits a spanning $k$-linkage for every $1 \le k \le \tau(G)/2^{36}$. In particular, both hold when $V(G)$ partitions into cliques of order at least $2m + 1$, or when $G$ is vertex-transitive and some open neighborhood contains an $m$-matching ($b = 2$, $\Lambda = 100$).
+  \item \emph{(Almost-spanning paths and cycles.)} If $\tau(G) \ge 2^{160} L A = \Theta(\ln n \ln(e\ln n))$, then every two distinct vertices $u, v \in V(G)$ are joined by a path omitting at most $12(256 L + 2)\alpha(G) = O(L \alpha(G))$ vertices (at most $O(n L / \tau(G))$ when $G$ is noncomplete); in particular, every edge lies in a cycle omitting $O(L \alpha(G))$ vertices.
+  \item \emph{(Local switch lists.)} If $\tau(G) \ge 2^{160} L A$ and all but at most $\lfloor (\tau(G) - 1)/1024 \rfloor$ vertices of $G$ satisfy the local switch-list hypothesis with parameters $(b, \Lambda, m)$, then $G$ is Hamilton-connected. If all vertices satisfy the local switch-list hypothesis and $G$ is noncomplete with $\tau(G) \ge 2^{180} L A$, then $G$ admits a spanning $k$-linkage for every $1 \le k \le \tau(G)/2^{36}$. In particular, both hold when $V(G)$ partitions into cliques of order at least $2m + 1$, or when $G$ is vertex-transitive and some open neighborhood contains an $m$-matching ($b = 2$, $\Lambda = 100$).
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:local}(1) lowers the almost-Hamiltonicity threshold from $\omega(\log^3 n)$~\cite{ChristophHunterSudakov2026} to $O(\ln n \ln(e\ln n))$ while also prescribing endpoints.
+Theorem~\ref{thm:local}(1) lowers the almost-Hamiltonicity threshold from $\omega(\log^3 n)$~\cite{ChristophHunterSudakov2026} to $O(\ln n \ln(e\ln n))$ while also prescribing endpoints. At the threshold $\tau = \Theta(\ln n \ln\ln n)$ itself, however, the bound omits $O(n / \ln\ln n)$ vertices---genuinely $o(n)$, though only barely---before tightening linearly as $O(n L / \tau)$ once $\tau$ grows.
 
-\begin{theorem}\label{thm:barriers}
-Write $\ell := \ln n$ and $\lambda := \ln(e\ell)$.
-\begin{enumerate}[label=(\arabic*)]
-  \item \emph{(Girth-entropy lower bound.)} In any graph of girth at least $q \ge 16$, every single-vertex switch uses $\Omega(q^2 / \ln q)$ support vertices.
-  \item \emph{(Separation of layer models.)} For all large $N$ and every integer $1 \le a \le (\ln N)^{10}$, there exists an $n$-vertex graph $G_a$ of order $n = N^2$, girth at least $q := \lfloor (\ln N)/(2000 \ln\ln N) \rfloor = \Theta(\ell/\lambda)$, chromatic number at most $64a$, and toughness $a \le \tau(G_a) \le 8a$, in which every single-vertex switch uses $\Omega(q^2)$ support vertices. For any fixed $c > 0$, let $R_1, \dots, R_r$ ($r \ge c \ln n$) be pairwise disjoint layers in $G_a$ with union $U := \bigcup_{i=1}^r R_i$:
-  \begin{enumerate}[label=(\alph*)]
-    \item If each vertex of $U$ receives a private switch in $G_a$, with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint, and each $R_i$ contains at least $\beta |I|$ neighbors of every independent set $I \subseteq V(G_a) \setminus U$ (fixed $\beta > 0$, arbitrary correlation), then $a = \Omega(\ell^3 / \lambda^2)$.
-    \item If each individual $R_i$ marginally includes vertices independently at deterministic rate $p_i \in (0, 1/2]$ (with no cross-layer independence) and all $r$ layers are simultaneously connected and dominating with probability $1 - o(1)$, then $a = \Omega(\ell^3)$ even without switches. If in addition, with probability $1 - o(1)$, every vertex of $U$ owns a private switch in $G_a$ with the supports contained in $V(G_a) \setminus U$ and pairwise disjoint, then $a = \Omega(\ell^7 / \lambda^4)$.
-  \end{enumerate}
-  Since $T(N^2)/(\ell^7/\lambda^4) = O(\lambda^{12}/\ell) = o(1)$, the correlated physical trees in Theorem~\ref{thm:main} realize this private-switch model on $G_a$ at $a = \lceil T(N^2) \rceil$, separating correlated trees from independent layers.
+\paragraph{Barriers and separation of layer models.}
+In Section~\ref{sec:barriers} (Theorem~\ref{thm:barriers}), we explain why the proof of Theorem~\ref{thm:main} builds \emph{correlated} physical trees rather than using independent random vertex layers. First, in any graph of girth at least $q \ge 16$, every single-vertex switch must use $\Omega(q^2/\ln q)$ support vertices. Second, we construct a unified family of $n$-vertex $O(a)$-colorable block-ring graphs $G_a$ of toughness $\Theta(a)$ and girth $q = \Theta(\ell/\lambda)$ in which every single-vertex switch requires $\Omega(q^2)$ vertices. On $G_a$, any family of $\Omega(\ln n)$ disjoint \emph{independent marginal layers} that are simultaneously connected, dominating, and equipped with pairwise disjoint private switches forces toughness $a = \Omega(\ell^7 / \lambda^4)$, whereas our correlated physical trees realize the exact same private-switch model at $a = \lceil T(n) \rceil = O(\ell^6 \lambda^8) = o(\ell^7/\lambda^4)$. Even with arbitrary correlation, private disjoint switches plus linear independent-set expansion force $a = \Omega(\ell^3/\lambda^2)$.
+
+\subsection{Proof in a nutshell and where the exponent comes from}\label{sec:nutshell}
+
+Before introducing any technical lemmas, we describe the proof of Theorem~\ref{thm:main} in plain words. Fix two distinct vertices $u, v$ in a noncomplete $n$-vertex graph $G$ of toughness $\tau \ge T(n)/2^{40}$, and set $Q := G - \{u, v\}$. To find a spanning $u$--$v$ path of $G$, we build $R = \Theta(\log n)$ pairwise disjoint bounded-degree spanning-like trees $T_1, \dots, T_R$ in $Q$, each containing a dense set of seeds that sees many neighbors of every independent set. The construction then runs in four steps:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Prepare absorbers over $L \approx \log_2 n$ adaptive rounds.} We maintain an unprocessed set $U_r \subseteq V(Q)$ starting from $U_0 = V(Q)$. Round~$r$ uses the fresh tree $T_r$ as a reservoir: any vertices of $U_{r-1}$ that happen to fall in $T_r$ are retired, so every remaining vertex of $T_r$ was already settled in an earlier round and carries a \emph{promise} of a private absorber if needed.
+  \item \emph{Local absorbers first, tree-piece absorbers second.} Within the remaining unprocessed vertices $U_{r-1} \setminus V(T_r)$, we extract as many vertices as possible that admit rich collections of short \emph{local switches} (multi-path absorbers built from short odd cycles and chords). The leftover vertices have large independence number on every subset, which lets us assign each leftover vertex many distinct neighbors (\emph{marks}) in $T_r$. Chopping $T_r$ into bounded-weight connected \emph{pieces} turns each leftover vertex into one side of a dense bipartite graph against pieces of $T_r$; either a leftover vertex hits one piece twice (giving a direct absorber), or it gets an absorber through a short even cycle of pieces whose own vertices already carry earlier absorbers.
+  \item \emph{Halve every round until all later tree vertices are settled.} Both local and piece-based absorbers are packed cleanly into the host so that they avoid all future trees $T_{r+1}, \dots, T_R$. Each round leaves fewer than half as many unprocessed vertices, so after $L$ rounds $U_L = \varnothing$: every vertex in the joining trees $T_{L+1}, \dots, T_R$ now owns a private absorber supported inside the host $V_0 := V(Q) \setminus \bigcup_{r > L} V(T_r)$, pairwise disjoint across all vertices of $\bigcup_{r > L} V(T_r)$.
+  \item \emph{Merge the host path forest and absorb unused tree vertices.} Take a minimum-component spanning path forest of $Q[V_0]$ keeping all absorber base paths contiguous. Choosing one endpoint per path gives an independent set; matching those endpoints into $T_{L+1}$ and pairing them inside the bounded-degree tree merges a constant fraction of the paths. Repeating across $T_{L+1}, \dots, T_{R-2}$ collapses the forest to a single path covering $V_0$; $T_{R-1}$ and $T_R$ connect its two ends to $u$ and $v$; and finally, substituting the augmented paths of the private switches simultaneously inserts every unused vertex of $T_{L+1}, \dots, T_R$.
 \end{enumerate}
-\end{theorem}
 
-\subsection{Proof overview, attribution, and notation}\label{sec:overview}
+\paragraph{Why correlated trees instead of independent random layers?}
+A naive approach would sample each reservoir $R_r$ independently at some rate $p$. To keep $R_r$ connected across sparse cuts of toughness $t$, independent vertex sampling requires $p^2 t \gtrsim \ln n$, forcing each layer to have size $\Omega(n \sqrt{\ln n / t})$. As Theorem~\ref{thm:barriers} proves on high-girth block-rings, paying $\Omega(q^2)$ private absorber vertices for every vertex of $\Theta(\ln n)$ such layers forces $t = \Omega(\ell^7 / \lambda^4)$. We beat this barrier by decoupling \emph{seeds} (sampled at tiny rate $p$) from \emph{helpers} (sampled at larger rate $f \approx 1/(4R)$): within each round, we take a fractional spanning-tree mixture of short seed-to-seed helper paths and retain $J = \Theta(\ln n)$ independent copies of each option, extracting a degree-$\le 2048$ tree $T_r$ whose helper vertices only enter $T_r$ when selected by a low-weight option. Averaging over the helper label produces a sharp exponential moment bound of order $e^{3pW}$---as sparse as the seed rate $p$ alone, despite connectivity coming from the much denser helper pool $f$.
 
-\noindent\textbf{External inputs, formal verification, and attribution.}
-The paper uses two published combinatorial results directly: the matroid-intersection transversal theorem of Aharoni and Berger~\cite{AharoniBerger2006} (Lemma~\ref{lem:transversal}; a self-contained $\mathbb{F}_2$-homology proof is included in Appendix~\ref{app:transversal} for completeness) and the linear-connectivity linkage theorem of Thomas and Wollan~\cite[Corollary~1.3]{ThomasWollan2005} ($10j$-connected graphs are $j$-linked, used only for the spanning-linkage consequences). In addition, Lemma~\ref{lem:thinning} proves a finite-constant version of the thinning-and-sprinkling argument of Christoph, Hunter, and Sudakov~\cite[Sections~2 and~4]{ChristophHunterSudakov2026}. The absorbing framework originates with R\"odl, Ruci\'nski, and Szemer\'edi~\cite{RodlRucinskiSzemeredi2006}.
-
-All four main theorems (Theorems~\ref{thm:main}--\ref{thm:barriers}), together with every supporting probabilistic, topological, and linear-algebraic lemma---including the $\mathbb{F}_2$-homology proof of Lemma~\ref{lem:transversal}, finite thinning-and-sprinkling (Lemma~\ref{lem:thinning}), and a self-contained dense-side proof that every noncomplete $32j$-tough graph is $j$-linked---are formally verified unconditionally in Lean~4 (\texttt{v4.33.1}, Mathlib~\texttt{v4.33.1}; 18~files, 26{,}128~lines, zero \texttt{sorry}, zero custom axioms or probabilistic oracles). Automated CI checks an escape-hatch scan, builds the full library, and audits \texttt{\#print axioms} across 53~exported theorems and lemmas against only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The Lean~4 formalization and 14~standalone Python finite-verification scripts are available at \url{https://github.com/davidtorcivia/polylog-toughness} (Lean library verified by CI at commit~\texttt{f6ceb99}, unchanged in release~\texttt{v1.0}).
+\paragraph{Where the exponent $(\ln n)^6 (\ln\ln n)^8$ comes from.}
+Four lines of arithmetic explain the exact polylogarithmic exponent in Theorem~\ref{thm:main}:
+\begin{itemize}
+  \item Short routes and cycles inside a good separator subgraph have length at most $D = \Theta(\ell\lambda)$, so each absorber distribution (\emph{menu}) has total support mass $\Theta(D^2)$ and aggregate per-vertex load $O(D^2)$.
+  \item To pack disjoint absorbers for a random future reservoir $P = \bigcup_{r > r_0} V(T_r)$ across $R = \Theta(L)$ rounds without mutual collisions, the effective sampling rate per round must satisfy $R p \ll D^{-3}$, giving $p \approx 1/(L D^3)$.
+  \item Meanwhile, the two-cutoff price search needs minimum separator threshold $g = \Theta(L D A^4)$, which sets the mark demand per leftover vertex in Step~2 to $h = \Theta(g) = \Theta(L D A^4)$.
+  \item Assigning $h$ neighbors in $S_r$ to every leftover vertex requires $p t \gtrsim h$. Substituting $p \approx 1/(L D^3)$ and $h \approx L D A^4$ gives
+  \[
+    t \;\approx\; L^2 D^4 A^4 \;=\; \Theta\bigl(\ell^6 \lambda^8\bigr).
+  \]
+\end{itemize}
 
 \begin{figure}[t]
 \centering
@@ -84,45 +101,41 @@ All four main theorems (Theorems~\ref{thm:main}--\ref{thm:barriers}), together w
   arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.7pt, draw=black!75},
   lbl/.style={font=\scriptsize, text=black!85, align=center}
 ]
-  % Tier 1: text width=6.1cm => outer width ~6.45cm; centers at -4.2 and +4.2 => guaranteed 1.95cm center gap
   \node[box, fill=blue!5, text width=6.1cm, minimum height=1.95cm] (s1) at (-4.2, 0) {%
-    {\small\textbf{1. One separator \& two-cutoff routes}}\\[2pt]
-    Potential $F(x) = 2 + \frac{\ln x}{L} - \frac{A}{A+\ln x}$ (Lemma~\ref{lem:extraction}).\\
-    One price order (cutoffs $g/16$, $g D^3$) gives short paths and odd or $2\bmod 4$ cycles (Lemma~\ref{lem:two-cutoff}).
+    {\small\textbf{1. Extract dense pieces \& short routes}}\\[2pt]
+    Find well-connected subgraphs (\S\ref{sec:extraction}).\\
+    Low-cost routing finds short paths and odd or $2\bmod 4$ cycles of length $\le D$ (\S\ref{sec:two-cutoff}).
   };
 
   \node[box, fill=blue!5, text width=6.1cm, minimum height=1.95cm] (s2) at (4.2, 0) {%
-    {\small\textbf{2. Reflection menus \& packing}}\\[2pt]
-    Reflection $(\iota_\varepsilon, \psi)$ turns cycles and chords into switches with overlap $\le \eta$ (Lemma~\ref{lem:reflection}).\\
-    Deletion-pricing and packing (Lemmas~\ref{lem:delete-price}--\ref{lem:packing}).
+    {\small\textbf{2. Build \& pack absorber menus}}\\[2pt]
+    Cycle reflections turn short cycles and chords into balanced absorber distributions (\S\ref{sec:reflection}).\\
+    Deletion-pricing and packing yield disjoint switches (\S\ref{sec:packing}).
   };
 
-  % Tier 2: identical y-coordinate and height so horizontal arrow is strictly level
   \node[box, fill=teal!6, text width=6.1cm, minimum height=2.25cm] (s3) at (-4.2, -3.0) {%
-    {\small\textbf{3. Fresh-pool correlated trees}}\\[2pt]
-    $R = 2^{14}L$ disjoint rounds of seeds ($p$) and helpers ($f$).\\
-    Thinning-sprinkling (Lemma~\ref{lem:thinning}) + $J = 2^{18}L$ independent edge copies (Lemma~\ref{lem:cut-sampling}) give degree-$\le 2048$ trees $T_1, \dots, T_R$ (Lemma~\ref{lem:fresh-pools}).
+    {\small\textbf{3. Sample correlated tree reservoirs}}\\[2pt]
+    Split $Q$ into $R = \Theta(L)$ exclusive rounds of sparse seeds ($p$) and denser helpers ($f$).\\
+    Thinning-sprinkling (\S\ref{sec:thinning}) + cut-preserving edge copies (\S\ref{sec:cut-sampling}) yield degree-$\le 2048$ trees $T_1, \dots, T_R$ (\S\ref{sec:fresh-pools}).
   };
 
   \node[box, fill=teal!6, text width=6.1cm, minimum height=2.25cm] (s4) at (4.2, -3.0) {%
-    {\small\textbf{4. $L$-round preparation cascade}}\\[2pt]
-    Each round $r \le L$ halves unprocessed vertices via local deletion, flow marks into $T_r$, chopping, direct switches, and incidence deletion; retrospective packing resolves promises (Lemma~\ref{lem:prepare}).
+    {\small\textbf{4. Halve unprocessed vertices in $L$ rounds}}\\[2pt]
+    Round~$r$ settles local switches, routes leftover roots through chopped pieces of $T_r$, and resolves earlier promises retrospectively (\S\ref{sec:prepare}).
   };
 
-  % Tier 3 aligned flush with outer edges (-7.42 to +7.42 => width ~14.85cm)
   \node[box, fill=orange!6, text width=14.45cm, minimum height=1.35cm, anchor=north] (s5) at (0, -4.95) {%
-    {\small\textbf{5. Tree joining \& simultaneous switch substitution (Lemma~\ref{lem:joining})}}\\[2pt]
-    Minimum spanning linear forest on host off $T_{L+1}, \dots, T_R$ retaining switch bases; deepest-subtree pairings in $T_{L+1}, \dots, T_{R-2}$ merge to one path, $T_{R-1}, T_R$ close to $u, v$, and private switches absorb unused tree vertices.
+    {\small\textbf{5. Merge path forest \& absorb unused tree vertices (\S\ref{sec:joining})}}\\[2pt]
+    Take a minimum spanning path forest of $Q[V_0]$ keeping all switch bases intact; merge via $T_{L+1}, \dots, T_{R-2}$ to one path, connect its ends to $u, v$ through $T_{R-1}, T_R$, and substitute private switches for all unused tree vertices.
   };
 
-  % Strictly horizontal/vertical arrows with guaranteed clearance
-  \draw[arr] (s1.east) -- node[lbl, above=2pt] {cycles,\\routes} (s2.west);
-  \draw[arr] (s2.south) -- node[lbl, right=4pt] {menus \& packing} (s4.north);
+  \draw[arr] (s1.east) -- node[lbl, above=2pt] {short cycles,\\paths} (s2.west);
+  \draw[arr] (s2.south) -- node[lbl, right=4pt] {balanced menus\\\& packing} (s4.north);
   \draw[arr] (s3.east) -- node[lbl, above=2pt] {$T_1, \dots, T_L$} (s4.west);
   \draw[arr] (s3.south) -- node[lbl, right=4pt] {$T_{L+1}, \dots, T_R$} (s5.north -| s3.south);
   \draw[arr] (s4.south) -- node[lbl, left=4pt] {disjoint switches off $\bigcup_{r>L} V(T_r)$} (s5.north -| s4.south);
 \end{tikzpicture}
-\caption{Five-stage architecture of the proof of Theorem~\ref{thm:main}.}
+\caption{Five-stage outline of the proof of Theorem~\ref{thm:main}.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -146,7 +159,25 @@ Theorem~\ref{thm:main} & Hamilton-connected & $O(\ell^6 \lambda^8)$ & Two-cutoff
 \label{tab:comparison}
 \end{table}
 
-\medskip\noindent\textbf{Architecture, notation, and organization.}
-Figure~\ref{fig:pipeline} outlines the five-stage proof of Theorem~\ref{thm:main}, and Table~\ref{tab:comparison} compares our bounds with prior work. One separator potential $F(x)$ drives both local and incidence extractions; a two-cutoff price search avoids distance weights and cleaning, producing reflection menus with uniform overlap bound $\eta$ and balanced aggregate load at most $34 D^2$. Fresh exclusive pools and $J = 2^{18} L$ independent edge copies yield $R = 2^{14} L$ disjoint degree-$\le 2048$ physical trees $T_1, \dots, T_R$ whose moment bound averages over the helper label before bounding the price sum. The first $L$ trees halve the unprocessed set per round while resolving promised switches in order; the remaining trees merge a host spanning path forest, close to $u, v$, and absorb unused tree vertices via simultaneous switch substitution. Numerical constants are chosen for clarity rather than optimality.
+\subsection{Glossary, external inputs, and formal verification}\label{sec:glossary}
 
-All graphs are finite, simple, and undirected unless noted as multigraphs or contractions. We write $|G| := |V(G)|$, $e(G) := |E(G)|$, $N_G(x)$ for open neighborhood, $N_G[x] := N_G(x) \cup \{x\}$, and $\Gamma_G(J) := \bigcup_{x \in J} N_G(x)$. Standard parameters are $c, \alpha, \delta, \Delta, \kappa, \dist, \diam$; we write $[r] := \{1, \dots, r\}$, reserve $\tau(\cdot)$ exclusively for toughness, $F(\cdot)$ for the separator potential, and $T_1, \dots, T_R$ for physical correlated trees. Parameters $L, A$ stay fixed to $n$ on auxiliary graphs unless a new order is passed explicitly. Section~\ref{sec:tools} gives elementary rules and Lemma~\ref{lem:transversal}; Section~\ref{sec:switches} builds and packs reflection menus; Section~\ref{sec:trees} constructs fresh-pool trees; Section~\ref{sec:main-proof} proves Theorem~\ref{thm:main}; Section~\ref{sec:consequences} proves Theorem~\ref{thm:consequences}; Section~\ref{sec:local} proves Theorem~\ref{thm:local}; Section~\ref{sec:barriers} proves Theorem~\ref{thm:barriers}; Appendix~\ref{app:transversal} gives a self-contained binary-homology proof of Lemma~\ref{lem:transversal}.
+Because the argument combines absorbing, tree reservoirs, and topological matchings, we collect our recurring terms in one place before starting the proofs.
+
+\begin{description}[leftmargin=1.4em,style=nextline,itemsep=1.5pt,topsep=3pt]
+  \item[\textbf{Switch (multi-path absorber) and promise (\S\ref{sec:elementary}).}] A \emph{switch} at $w$ is a multi-path absorber in the usual sense (called an absorber in~\cite{Torcivia2026}): two vertex-disjoint path partitions $\mathcal{P}_w^{\mathrm{base}}$ of $U_w$ and $\mathcal{P}_w^{\mathrm{aug}}$ of $U_w \cup \{w\}$ with the same unordered endpoint pairs. A \emph{promise} records that a vertex settled in round~$r$ will receive a private switch if it falls into a later tree $T_j$ ($j > r$).
+  \item[\textbf{Arrows and cores (\S\ref{sec:arrows}, \S\ref{sec:binary-span}).}] \emph{Arrows} are an orientation of a spanning subgraph with large outdegree and bounded indegree, used to control non-domination in the warm-up proof of Theorem~\ref{thm:local}. A \emph{core} is a nonempty subset $C \subseteq V(G)$ such that every superset $U \supseteq C$ of size $\ge 3$ induces a Hamilton-connected graph.
+  \item[\textbf{Two-cutoff routes, local vs.\ incidence settings, and pieces (\S\ref{sec:two-cutoff}--\ref{sec:reflection}).}] In a well-connected subgraph, a \emph{two-cutoff} breadth-first search avoids high-priced vertices using a tighter cutoff while the ball is small and a looser cutoff once it is large, yielding short low-cost paths and cycles. In the \emph{local setting}, every vertex of the subgraph is a single resource; in the \emph{incidence setting}, the graph is bipartite between unprocessed \emph{primary roots} and connected vertex-disjoint \emph{pieces} chopped from a tree $T_r$, where each piece (together with its vertices' already-promised switch supports) counts as one resource.
+  \item[\textbf{Skeleton, chord requests, menu, and forced run (\S\ref{sec:reflection}--\ref{sec:packing}).}] A \emph{skeleton} at $w$ is a short cycle through $w$ (odd in the local setting, length $\equiv 2 \pmod 4$ in the incidence setting); its reflection pairs up antipodal vertices into \emph{chord requests}. A \emph{menu} at $w$ is a probability distribution over skeletons and chord routes with low resource overlap. To pack disjoint switches for a random set $P$, we sample skeletons sequentially and control chord-request marginals via the \emph{forced run}, which pins a single turn to a fixed skeleton to decouple conditioning.
+  \item[\textbf{Fresh pools (\S\ref{sec:fresh-pools}).}] Disjoint random rounds $(S_r, B_r)$ of sparse seeds and denser helpers assigned from independent exclusive vertex labels, ensuring that conditional sampling rates for future trees stay bounded throughout the adaptive cascade.
+\end{description}
+
+\paragraph{External inputs and attribution.}
+The paper uses two published combinatorial theorems directly: the topological matroid-intersection theorem of Aharoni and Berger~\cite{AharoniBerger2006} (Lemma~\ref{lem:transversal}; a self-contained $\mathbb{F}_2$-homology proof is included in Appendix~\ref{app:transversal}) and the linear-connectivity linkage theorem of Thomas and Wollan~\cite[Corollary~1.3]{ThomasWollan2005} ($10j$-connected graphs are $j$-linked, used only in the paper proofs of spanning linkages). In addition, Lemma~\ref{lem:thinning} adapts the thinning-and-sprinkling argument of Christoph, Hunter, and Sudakov~\cite[Sections~2 and~4]{ChristophHunterSudakov2026} to explicit finite constants, and the absorbing paradigm originates with R\"odl, Ruci\'nski, and Szemer\'edi~\cite{RodlRucinskiSzemeredi2006}.
+
+\paragraph{Lean~4 formalization.}
+All main theorems of this paper (Theorems~\ref{thm:main}--\ref{thm:local} and Theorem~\ref{thm:barriers}), together with every supporting probabilistic, topological, and linear-algebraic lemma---including the $\mathbb{F}_2$-homology proof of Lemma~\ref{lem:transversal}, finite thinning-and-sprinkling (Lemma~\ref{lem:thinning}), a self-contained dense-side proof that every noncomplete $32j$-tough graph is $j$-linked (avoiding any dependence on Thomas--Wollan), a bridge restating Theorem~\ref{thm:main} directly against Mathlib's own \texttt{Walk.IsHamiltonian} and \texttt{SimpleGraph.IsHamiltonian}, and explicit non-vacuity witnesses via $K_n - e$---are formally verified unconditionally in Lean~4 (\texttt{v4.33.1}, Mathlib~\texttt{v4.33.1}; 19~Lean files totaling 26{,}633~lines, zero \texttt{sorry}, zero custom axioms or probabilistic oracles). Automated CI runs an escape-hatch scan, builds the full library with zero warnings, and audits \texttt{\#print axioms} across 61~exported theorems and lemmas against only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Verbatim Lean definitions and headline statements appear in Appendix~\ref{app:formal}; the formalization and 14~standalone Python finite-verification scripts are archived at release~\texttt{v1.1} of \url{https://github.com/davidtorcivia/polylog-toughness}.
+
+\paragraph{Notation and organization.}
+All graphs are finite, simple, and undirected unless explicitly described as multigraphs or contractions. We write $|G| := |V(G)|$, $e(G) := |E(G)|$, $N_G(x)$ for open neighborhood, $N_G[x] := N_G(x) \cup \{x\}$, and $\Gamma_G(J) := \bigcup_{x \in J} N_G(x)$. Standard parameters are $c, \alpha, \delta, \Delta, \kappa, \dist, \diam$; we write $[r] := \{1, \dots, r\}$, reserve $\tau(\cdot)$ for toughness, $F(\cdot)$ for the separator potential, and $T_1, \dots, T_R$ for physical trees. Parameters $L, A$ stay fixed to $n$ on auxiliary graphs unless a new order is passed explicitly.
+
+To ease entry into the proof, we present the simpler warm-up results first. Section~\ref{sec:tools} gives elementary rules and Lemma~\ref{lem:transversal}. Section~\ref{sec:sampling} establishes thinning-and-sprinkling, bounded-degree tree extraction, and tree joining. Section~\ref{sec:local} uses only Sections~\ref{sec:tools}--\ref{sec:sampling} to prove Theorem~\ref{thm:local} (almost-spanning paths and local switches). Section~\ref{sec:switches} introduces the parameter table and builds and packs reflection menus. Section~\ref{sec:main-proof} constructs correlated fresh-pool trees and proves Theorem~\ref{thm:main}. Section~\ref{sec:consequences} deduces Theorem~\ref{thm:consequences}. Section~\ref{sec:barriers} proves the girth-entropy and block-ring separation barriers (Theorem~\ref{thm:barriers}). Appendix~\ref{app:transversal} gives the self-contained $\mathbb{F}_2$-homology proof of Lemma~\ref{lem:transversal}, and Appendix~\ref{app:formal} lists the verbatim Lean~4 definitions and headline theorem statements.
