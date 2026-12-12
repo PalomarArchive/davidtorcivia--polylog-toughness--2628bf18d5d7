@@ -11,6 +11,8 @@ namespace PolylogToughness
 open Finset SimpleGraph Real
 open scoped Classical
 
+section
+
 variable {n : ℕ} {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
   {S B : Finset V}
 
@@ -3564,6 +3566,8 @@ theorem lemma_5_1_prepare (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
   obtain ⟨_,_,_,hsize,hb⟩ := lemma_4_5_fresh_pools G hn hnc ht u v hne hq
   exact Cascade.prepare hn (restLe u v) hsize hb
 
+end
+
 /-- Theorem 1.1, Hamilton-connectedness at the reduced toughness threshold. -/
 theorem theorem_1_1 {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
@@ -3579,6 +3583,8 @@ theorem theorem_1_1_hamiltonian {V : Type*} [Fintype V] [DecidableEq V]
     (ht : IsTough G ((Tparam (Fintype.card V) : ℝ) / 2 ^ 40)) :
     IsHamiltonianCycle G :=
   (theorem_1_1 G hn ht).toCycle
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem theorem_1_1_at_T (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
     (ht : IsTough G (Tparam (Fintype.card V) : ℝ)) : IsHamiltonConnected G :=
