@@ -122,7 +122,7 @@ In this successful realization, every vertex of $\bigcup_{r = L + 1}^R V(T_r)$ r
 \begin{claimproof}{clm:prep-resolve}
 We resolve promises inductively for $r = 1, \dots, L$, maintaining the invariant that before round~$r$, every earlier settled vertex in $\bigcup_{j = r}^R V(T_j)$ owns a switch avoiding $\bigcup_{j = r}^R V(T_j)$, with pairwise disjoint supports contained in earlier settled vertices (vacuous at $r = 1$). At round~$r$, every vertex of $T_r - Z$ already owns such a switch. For roots landing in $P^{(>r)} = \bigcup_{j = r + 1}^R V(T_j)$:
 \begin{itemize}
-  \item the round-$r$ local packing gives switches for $G^{\mathrm{loc}}_r \cap P^{(>r)}$ supported on surviving vertices of $U_{r-1} \setminus Z$ off $P^{(>r)}$;
+  \item the round-$r$ local packing gives switches for $G^{\mathrm{loc}}_r \cap P^{(>r)}$ supported on $G^{\mathrm{loc}}_r \setminus P^{(>r)}$ (since Step~1 deleted both $P^{\mathrm{loc}}_r$ and $B_0$, leaving $G^{\mathrm{loc}}_r$ as the surviving resources, disjoint from $B_0 \supseteq B'_0 \supseteq G^{\mathrm{inc}}_r$);
   \item direct reservations settle roots in $(B_0 \setminus B'_0) \cap P^{(>r)}$ using only their privately reserved pieces of $T_r - Z$ (together with those piece vertices' already-resolved switches, and no primary vertices);
   \item the round-$r$ incidence packing gives switches for $G^{\mathrm{inc}}_r \cap P^{(>r)}$ using primary vertices in $G^{\mathrm{inc}}_r \subseteq B'_0$ (disjoint from $G^{\mathrm{loc}}_r$ and $B_0 \setminus B'_0$) and pairwise disjoint unreserved pieces of $T_r - Z$ together with their vertices' already-resolved switches.
 \end{itemize}
