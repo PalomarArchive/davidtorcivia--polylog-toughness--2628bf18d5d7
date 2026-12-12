@@ -5,6 +5,7 @@ authors:
   - family-names: "Torcivia"
     given-names: "David"
 date-released: 2026-12-12
+doi: 10.5281/zenodo.25112868
 license: MIT
 repository-code: "https://github.com/davidtorcivia/polylog-toughness"
 keywords:

@@ -1,5 +1,6 @@
 # Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112868.svg)](https://doi.org/10.5281/zenodo.25112868)
 [![Lean 4 CI](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
