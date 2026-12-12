@@ -1,0 +1,23 @@
+{
+  "title": "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages",
+  "description": "Manuscript and complete, unconditional Lean 4 formalization (19 files, 26,638 lines, zero sorry, zero custom axioms) proving that toughness O((ln n)^6 (ln ln n)^8) implies Hamilton-connectedness, deletion resilience, linear-order spanning k-linkages, exact binary Hamilton-cycle span, and prescribed path and cycle lengths, together with an O(ln n ln ln n) almost-spanning and local-switch theorem and girth-entropy/block-ring separation barriers.",
+  "creators": [
+    {
+      "name": "Torcivia, David"
+    }
+  ],
+  "keywords": [
+    "Hamilton-connected",
+    "Hamiltonian cycle",
+    "toughness",
+    "Chvatal toughness conjecture",
+    "spanning linkage",
+    "binary cycle space",
+    "absorbing method",
+    "bounded-degree tree",
+    "Lean 4"
+  ],
+  "license": "MIT",
+  "upload_type": "publication",
+  "publication_type": "preprint"
+}

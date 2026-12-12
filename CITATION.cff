@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below."
+title: "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages"
+authors:
+  - family-names: "Torcivia"
+    given-names: "David"
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/davidtorcivia/polylog-toughness"
+keywords:
+  - Hamilton-connected
+  - Hamiltonian cycle
+  - toughness
+  - spanning linkage
+  - binary cycle space
+  - absorbing method
+  - bounded-degree tree
+  - Lean 4

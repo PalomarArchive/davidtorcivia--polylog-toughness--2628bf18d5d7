@@ -1,8 +1,10 @@
 # Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages
 
 [![Lean 4 CI](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml)
+![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.1.1`, **19 Lean files / 26,638 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
+Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.0`, **19 Lean files / 26,638 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
 
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
