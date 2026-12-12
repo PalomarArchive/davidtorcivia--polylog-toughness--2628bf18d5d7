@@ -15,15 +15,21 @@ First, run Lemma~\ref{lem:delete-price} locally on candidate roots $U \setminus 
   |Y| \le K \alpha(Q[Y]).
 \end{equation}
 
-Second, assign each $x \in B_0$ a set of $h$ distinct neighbors (\emph{marks}) in $V(T_r)$ with at most $K$ marks per vertex of $T_r$. By Proposition~\ref{prop:elementary}(3), a flow with demand $h$ per client, capacity $1$ per incidence, and capacity $K$ per head exists if $e_Q(X, V(T_r) \setminus W) + K|W| \ge h|X|$ for all $X \subseteq B_0$ and $W \subseteq V(T_r)$. For the subset $X' \subseteq X$ having fewer than $h$ neighbors in $V(T_r) \setminus W$, a maximum independent set $I \subseteq X'$ has at least $2h|I|$ neighbors in $S_r \subseteq V(T_r)$ by Lemma~\ref{lem:fresh-pools}(1), hence at least $h|I|$ in $W$; thus $K|W| \ge h K \alpha(Q[X']) \ge h|X'|$ by~\eqref{eq:B0-alpha}, and clients in $X \setminus X'$ supply $h$ edges each.
+\begin{claim}\label{clm:prep-marks}
+Each $x \in B_0$ can be assigned $h$ distinct neighbors (\emph{marks}) in $V(T_r)$ so that every vertex of $T_r$ receives at most $K$ marks.
+\end{claim}
 
-Third, delete $Z$ from $T_r$ (losing at most $K|Z|$ marks and leaving at most $1 + 2048|Z|$ components by $\Delta(T_r) \le 2048$). Root each component and chop bottom-up, combining each vertex with its children's open pieces and closing a piece whenever its mark count reaches $k_0$ (closing any nonempty remainder at each component root). Each piece is connected, has mark weight at most $2048 k_0 + K \le 2049 k_0$, and the number of pieces is at most
+\begin{claimproof}{clm:prep-marks}
+By Proposition~\ref{prop:elementary}(3), a flow with demand $h$ per client in $B_0$, capacity $1$ per incidence, and capacity $K$ per head in $V(T_r)$ exists if $e_Q(X, V(T_r) \setminus W) + K|W| \ge h|X|$ for all $X \subseteq B_0$ and $W \subseteq V(T_r)$. Let $X' \subseteq X$ be the clients having fewer than $h$ neighbors in $V(T_r) \setminus W$. A maximum independent set $I \subseteq X'$ has at least $2h|I|$ neighbors in $S_r \subseteq V(T_r)$ by Lemma~\ref{lem:fresh-pools}(1), hence at least $h|I|$ in $W$. Thus $K|W| \ge h K \alpha(Q[X']) \ge h|X'|$ by~\eqref{eq:B0-alpha}, while each client in $X \setminus X'$ supplies at least $h$ edges.
+\end{claimproof}
+
+Next, fix marks from Claim~\ref{clm:prep-marks} and delete $Z$ from $T_r$, losing at most $K|Z|$ marks and leaving at most $1 + 2048|Z|$ components by $\Delta(T_r) \le 2048$. Root each component and chop bottom-up, combining each vertex with its children's open pieces and closing a piece whenever its mark count reaches $k_0$ (closing any nonempty remainder at each component root). Each piece is connected, has mark weight at most $2048 k_0 + K \le 2049 k_0$, and the number of pieces is at most
 \begin{equation}\label{eq:piece-count}
   M \le 1 + 2048|Z| + \frac{h b}{k_0}.
 \end{equation}
-While any remaining root $x \in B_0$ has two marks in an available piece $P_0$, reserve $P_0$ privately for $x$, settle $x$ in the \emph{direct group}, and remove both $x$ and $P_0$ (the path in $P_0$ between the two marks versus the two-edge path through $x$, equalized by piece vertices' private switches as in Lemma~\ref{lem:reflection}(1), realizes a switch for $x$).
+While any remaining root $x \in B_0$ has two marks in an available piece $P_0$, reserve $P_0$ privately for $x$, settle $x$ in the \emph{direct group}, and remove both $x$ and $P_0$. When promises on $T_r - Z$ are resolved, the path in $P_0$ between the two marks versus the two-edge path through $x$ (equalized by piece vertices' private switches as in Lemma~\ref{lem:reflection}(1)) realizes a switch for $x$.
 
-Fourth, the remaining bipartite incidence graph between roots $B'_0 \subseteq B_0$ and available pieces $\mathcal{P}'$ is simple. Run Lemma~\ref{lem:delete-price} on candidate roots $B'_0$ and resource set $B'_0 \cup \mathcal{P}'$ (offering menus from Lemma~\ref{lem:reflection} on bipartite subgraphs usable for incidence), obtaining surviving \emph{incidence group} $G^{\mathrm{inc}}_r$, paid resources $P^{\mathrm{inc}}_r$ ($|P^{\mathrm{inc}}_r| \le b/16$), and failed roots $Y \subseteq B'_0$. Set $U_r := Y \cup P^{\mathrm{loc}}_r \cup (P^{\mathrm{inc}}_r \cap B'_0)$.
+Then the remaining bipartite incidence graph between roots $B'_0 \subseteq B_0$ and available pieces $\mathcal{P}'$ is simple. Run Lemma~\ref{lem:delete-price} on candidate roots $B'_0$ and resource set $B'_0 \cup \mathcal{P}'$ (offering menus from Lemma~\ref{lem:reflection} on bipartite subgraphs usable for incidence), obtaining surviving \emph{incidence group} $G^{\mathrm{inc}}_r$, paid resources $P^{\mathrm{inc}}_r$ ($|P^{\mathrm{inc}}_r| \le b/16$), and failed roots $Y \subseteq B'_0$. Set $U_r := Y \cup P^{\mathrm{loc}}_r \cup (P^{\mathrm{inc}}_r \cap B'_0)$.
 
 \begin{claim}\label{clm:prep-halve}
 We have $|U_r| < b_*/2$, so $U_L = \varnothing$.
@@ -39,13 +45,25 @@ Adding at most $2 b_*/16$ paid roots gives $|U_r| < (1/4 + 1/8) b_* < b_*/2$, so
 
 At the end of each round $r \in [L]$, fix balanced mixed menus~\eqref{eq:load} on the two disjoint groups $G^{\mathrm{loc}}_r$ and $G^{\mathrm{inc}}_r$ using only the history through round $r$. By Lemma~\ref{lem:fresh-pools}(3), $P^{(>r)} := \bigcup_{j = r + 1}^R V(T_j)$ satisfies~\eqref{eq:tail-hyp} given the history through round $r$, so Lemma~\ref{lem:packing} fails for a group with probability at most $4n e^{-100 L}$ (total error at most $8 L n e^{-100 L}$ over all $2L$ groups). Applying Lemma~\ref{lem:fresh-pools}(3) at $r_0 = 0$ with $y \equiv 1$ shows $|V_0| < |V(Q)|/2$ with probability at most $e^{(\rho - 1/8)|V(Q)|}$. Together with Lemma~\ref{lem:fresh-pools}(1), total error is at most $1/16 + 8 L n e^{-100 L} + e^{(\rho - 1/8)|V(Q)|} < 1$. Fix a successful realization.
 
-Resolve promises inductively for $r = 1, \dots, L$, maintaining that before round $r$, every earlier settled vertex in $\bigcup_{j = r}^R V(T_j)$ owns a switch avoiding $\bigcup_{j = r}^R V(T_j)$, with pairwise disjoint supports inside earlier settled vertices (vacuous at $r = 1$). At round $r$, every vertex of $T_r - Z$ already owns such a switch. For roots in $P^{(>r)}$: the round-$r$ local packing supplies switches on surviving vertices of $U_{r-1} \setminus Z$ off $P^{(>r)}$; direct reservations and the round-$r$ incidence packing supply switches on primary vertices in $B'_0 \subseteq U_{r-1} \setminus Z$ (disjoint from $G^{\mathrm{loc}}_r$) and pairwise disjoint pieces of $T_r - Z$ together with their vertices' already-resolved switches. All supports remain pairwise disjoint and off $P^{(>r)}$; discard old promises on $V(T_r)$ after using its pieces. Since $U_L = \varnothing$, after round $L$ every vertex of $\bigcup_{r = L + 1}^R V(T_r)$ owns a private switch in $V_0$, pairwise disjoint across the union.
+\begin{claim}\label{clm:prep-resolve}
+In this successful realization, every vertex of $\bigcup_{r = L + 1}^R V(T_r)$ receives a private switch in $Q$ with support in $V_0$, pairwise disjoint across the union.
+\end{claim}
+
+\begin{claimproof}{clm:prep-resolve}
+We resolve promises inductively for $r = 1, \dots, L$, maintaining that before round $r$, every earlier settled vertex in $\bigcup_{j = r}^R V(T_j)$ owns a switch avoiding $\bigcup_{j = r}^R V(T_j)$, with pairwise disjoint supports contained in earlier settled vertices (vacuous at $r = 1$). At round $r$, every vertex of $T_r - Z$ already owns such a switch. For roots landing in $P^{(>r)} = \bigcup_{j = r + 1}^R V(T_j)$:
+\begin{itemize}
+  \item the round-$r$ local packing gives switches for $G^{\mathrm{loc}}_r \cap P^{(>r)}$ supported on surviving vertices of $U_{r-1} \setminus Z$ off $P^{(>r)}$;
+  \item direct reservations settle roots in $(B_0 \setminus B'_0) \cap P^{(>r)}$ using only their privately reserved pieces of $T_r - Z$ (together with those piece vertices' already-resolved switches, and no primary vertices);
+  \item the round-$r$ incidence packing gives switches for $G^{\mathrm{inc}}_r \cap P^{(>r)}$ using primary vertices in $G^{\mathrm{inc}}_r \subseteq B'_0$ (disjoint from $G^{\mathrm{loc}}_r$ and $B_0 \setminus B'_0$) and pairwise disjoint unreserved pieces of $T_r - Z$ together with their vertices' already-resolved switches.
+\end{itemize}
+All supports remain pairwise disjoint and avoid $P^{(>r)}$; discard old promises on $V(T_r)$ after using its pieces. Since $U_L = \varnothing$, completing round $L$ yields the claim.
+\end{claimproof}
 \end{proof}
 
 \subsection{Tree joining and proof of Theorem~\ref{thm:main}}\label{sec:joining}
 
 \begin{lemma}\label{lem:joining}
-Every tree $T$ of maximum degree $\Delta \ge 2$ with $q_{\mathrm{mk}} \ge 2$ marked vertices contains at least $q_{\mathrm{mk}} / (2(\Delta + 1))$ pairwise vertex-disjoint simple paths joining pairs of marked vertices.
+Every tree $T$ of maximum degree at most $\Delta$ ($\Delta \ge 2$) with $q_{\mathrm{mk}} \ge 2$ marked vertices contains at least $q_{\mathrm{mk}} / (2(\Delta + 1))$ pairwise vertex-disjoint simple paths joining pairs of marked vertices.
 \end{lemma}
 
 \begin{proof}
@@ -53,7 +71,7 @@ Root $T$ arbitrarily. Repeatedly pick a deepest vertex $x$ whose rooted subtree 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $G$ be an $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, and let $u, v \in V(G)$ be distinct. Cliques are immediate. For noncomplete $G$, put $Q := G - \{u, v\}$; if $Q$ is complete, pick distinct neighbors of $u, v$ in $Q$ (each has at least $2t \ge 2$ neighbors) and order $Q$ between them.
+Let $G$ be an $n$-vertex graph ($n \ge 3$) with $\tau(G) \ge T(n)/2^{40}$, and let $u, v \in V(G)$ be distinct. Cliques are immediate. For noncomplete $G$, put $Q := G - \{u, v\}$; if $Q$ is complete, pick distinct neighbors of $u, v$ in $Q$ (each has at least $2\tau(G) - 1 \ge 2$ neighbors by Proposition~\ref{prop:toughness-basics}(1)) and order $Q$ between them.
 
 Assume $Q$ is noncomplete and fix a realization from Lemma~\ref{lem:prepare}. Write $V_{\mathrm{join}} := \bigcup_{r = L + 1}^R V(T_r)$ and $V_0 := V(Q) \setminus V_{\mathrm{join}}$ ($|V_0| \ge |V(Q)|/2 \ge 2$). Starting from all switch base paths of $V_{\mathrm{join}}$ and remaining singletons of $V_0$, take a minimum-component spanning path forest $\mathcal{Q}_0$ of $Q[V_0]$ keeping every switch base path contiguous. Ends of distinct paths are nonadjacent by concatenation, so choosing one end per path gives an independent set; this persists whenever current paths are formed by joining disjoint groups of paths of $\mathcal{Q}_0$ (even for singletons).
 

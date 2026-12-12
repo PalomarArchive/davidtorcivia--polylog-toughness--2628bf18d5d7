@@ -54,7 +54,7 @@ Let $G_0$ have order at most $n$.
   \begin{equation}\label{eq:seed-undom}
     \bigl|\{x \in V(G_0) : N_{G_0}(x) \cap (S \setminus X) = \varnothing\}\bigr| \le \frac{4|X|}{p} \quad \text{for every } X \subseteq S.
   \end{equation}
-  \item Let $S_1, \dots, S_r \subseteq V(G_0)$ be pairwise disjoint \emph{nonempty} seed classes and $B \subseteq V(G_0) \setminus \bigcup_i S_i$ disjoint helpers such that each $G_0[B \cup S_i]$ is $s$-tough and at most $b_0 |X|$ helpers have no neighbor in $S_i \setminus X$ for every $X \subseteq S_i$, with $1 + b_0 \le 2s$. Offering on $S_i$ all paths of length at most $3$ between distinct seeds with interiors in $B$, deleting all options touching $X \subseteq S_i$ or $Z \subseteq B$ leaves component excess over $1$ on $S_i$ at most
+  \item Let $S_1, \dots, S_r \subseteq V(G_0)$ be pairwise disjoint \emph{nonempty} seed classes and $B \subseteq V(G_0) \setminus \bigcup_i S_i$ disjoint helpers. Suppose each $G_0[B \cup S_i]$ is $s$-tough, and at most $b_0 |X|$ helpers have no neighbor in $S_i \setminus X$ for every $X \subseteq S_i$, with $1 + b_0 \le 2s$. Offering on $S_i$ all paths of length at most $3$ between distinct seeds with interiors in $B$, deleting all options touching $X \subseteq S_i$ or $Z \subseteq B$ leaves component excess over $1$ on $S_i$ at most
   \begin{equation}\label{eq:comp-excess}
     |X| + \frac{(1 + b_0)|X| + |Z|}{s} \le 3|X| + \frac{|Z|}{s}.
   \end{equation}
@@ -90,11 +90,15 @@ In Lemma~\ref{lem:seed-proj}(2) for one nonempty class $S$ with $s \ge 2^{14}$ a
 \begin{proof}
 For~(1) (trivial if $|S| = 1$), give options path costs under arbitrary prices $y \ge 0$ on $S \cup B$ and run Kruskal's algorithm. Options avoiding $\{v : y_v > z\}$ cost at most $4z$, so at threshold $4z$ the remaining tree edges equal the component excess, at most $3|X_z| + |Z_z|/s$ by~\eqref{eq:comp-excess}. Integrating over $z \ge 0$ bounds the tree cost by $12 \sum_S y_v + (4/s) \sum_B y_w$; Proposition~\ref{prop:elementary}(1) gives the mixture.
 
-For~(2) (trivial if $|S| = 1$), group nontrivial cuts $(U, S \setminus U)$ into $\mathcal{U}_j := \{U : j \le x(\partial U) < j + 1\}$ ($j \ge 1$). A mixture tree crosses any $U \in \mathcal{U}_j$ at most $2j + 2$ times with probability at least $1/2$ by Markov, and a fixed tree has at most $2 \sum_{h \le 2j + 2} \binom{|S|-1}{h} \le 2(2n)^{2j+2}$ such oriented cuts (crossing edges and starting side determine the cut), so $|\mathcal{U}_j| \le 4(2n)^{2j+2}$. By Proposition~\ref{prop:elementary}(2), the probability that some cut keeps fewer than $J/2$ copies, some seed has degree $> 64 J$, or some helper occurs $> J/128$ times is at most
+For~(2) (trivial if $|S| = 1$), group nontrivial cuts $(U, S \setminus U)$ into $\mathcal{U}_j := \{U : j \le x(\partial U) < j + 1\}$ ($j \ge 1$). A mixture tree crosses any $U \in \mathcal{U}_j$ at most $2j + 2$ times with probability at least $1/2$ by Markov. A fixed tree has at most $2 \sum_{h \le 2j + 2} \binom{|S|-1}{h} \le 2(2n)^{2j+2}$ such oriented cuts (crossing edges and starting side determine the cut), so $|\mathcal{U}_j| \le 4(2n)^{2j+2}$. By Proposition~\ref{prop:elementary}(2), the probability that some cut keeps fewer than $J/2$ copies, some seed has degree $> 64 J$, or some helper occurs $> J/128$ times is at most
 \[
-  \sum_{j \ge 1} 4(2n)^{2j+2} e^{-Jj/8} + n\bigl(e^{12 J} 2^{-64 J} + e^{4 J / s} 2^{-J/128}\bigr) < n^{-16}
+  \sum_{j \ge 1} 4(2n)^{2j+2} e^{-Jj/8} + n\bigl(e^{12 J} 2^{-64 J} + e^{4 J / s} 2^{-J/128}\bigr) < n^{-16},
 \]
-(using $\ln(2n) \le L$ and $(\ln 2)/128 - 4/s > 1/256$). On success, give each seed $2048$ slots and offer all slot copies of retained options ($b = 4$ claims). A hitting set exhausting seeds $X$ and helpers $Z$ kills at most $64 J |X| + (J/128)|Z|$ retained copies. If $c \ge 2$ components remain, their cuts totaled at least $c J / 2$ initially (counting lost copies at most twice), so $c - 1 \le 256|X| + |Z|/32$ (also for $c = 1$), and $2048|X| + |Z| \ge 8(c - 1)$. Lemma~\ref{lem:transversal}(2) gives $T_0$. Part~(3) follows from $\prod_e (1 + x_e(u_e - 1))^J \le \exp(J \sum_e x_e(u_e - 1))$.
+using $\ln(2n) \le L$ and $(\ln 2)/128 - 4/s > 1/256$.
+
+On success, give each seed $2048$ slots and offer all slot copies of retained options ($b = 4$ claims). A hitting set exhausting seeds $X$ and helpers $Z$ kills at most $64 J |X| + (J/128)|Z|$ retained copies. If $c \ge 2$ components remain, their cuts totaled at least $c J / 2$ initially (counting lost copies at most twice), so $c - 1 \le 256|X| + |Z|/32$ (also for $c = 1$), and $2048|X| + |Z| \ge 8(c - 1)$. Lemma~\ref{lem:transversal}(2) gives $T_0$.
+
+For~(3), independence across all copies yields $\mathbb{E}[\prod_{e \in \mathcal{E}_{\mathrm{ret}}} u_e] = \prod_e (1 + x_e(u_e - 1))^J \le \exp(J \sum_e x_e(u_e - 1))$.
 \end{proof}
 
 \subsection{Fresh-pool correlated trees}\label{sec:fresh-pools}
