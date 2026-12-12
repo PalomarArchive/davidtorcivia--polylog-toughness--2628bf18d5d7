@@ -1,4 +1,4 @@
-\section{Elementary tools and the binary transversal test}\label{sec:tools}
+\section{Elementary tools and the matroid transversal test}\label{sec:tools}
 
 \subsection{Toughness, switches, and elementary rules}\label{sec:elementary}
 
@@ -46,11 +46,11 @@ For~(4), induct on $|S|$ to prove $\Pr(\bigcap_{j \in S} \overline{E_j}) > 0$ an
 For~(a), assigning each $j \sim i$ to one shared variable gives $\prod_{j \sim i}(1 - x_j) \ge (1 - 1/8)^{k_i} > 2^{-k_i}$; for~(b), $(1 - 1/(d_L + 1))^{d_L} \ge 1/e > 1/4$.
 \end{proof}
 
-\subsection{The binary transversal test}\label{sec:transversal}
+\subsection{The matroid transversal test}\label{sec:transversal}
 
-The following lemma gives a binary-homology proof of the selection principle of Aharoni and Berger~\cite{AharoniBerger2006}.
+We use the following specialization of the topological matroid-intersection theorem of Aharoni and Berger~\cite{AharoniBerger2006} to the cycle matroid of a multigraph and an independence complex.
 
-\begin{lemma}\label{lem:transversal}
+\begin{lemma}[Aharoni--Berger~\cite{AharoniBerger2006}]\label{lem:transversal}
 Let $M$ be a finite multigraph with named edge set $E$, let $c(E')$ count components (including isolates) on edge set $E' \subseteq E$, and let $c_0 \le c(E)$.
 \begin{enumerate}[label=(\arabic*)]
   \item Given a conflict graph $G_{\mathrm{conf}}$ on vertex set $E$, suppose that for every $X \subseteq E$, every total dominating set of $G_{\mathrm{conf}}[X]$ (every $x \in X$ has a neighbor in the set) has size at least $2[c(E \setminus X) - c_0]$. Then there exists a forest $F_0 \subseteq E$ with $c_0$ components independent in $G_{\mathrm{conf}}$.
@@ -62,37 +62,4 @@ Let $M$ be a finite multigraph with named edge set $E$, let $c(E')$ count compon
 \end{enumerate}
 \end{lemma}
 
-Setting $X = \varnothing$ forces $c_0 = c(E)$. Placing a separate vertex pair with parallel edges per request yields disjoint (or conflict-free) representatives.
-
-\begin{proof}
-\setcounter{claim}{0}\stepcounter{claimblock}
-Part~(2) follows from~(1) by putting an edge in $G_{\mathrm{conf}}$ between distinct options with intersecting claims: the resource union of any total dominating set $D_0 \subseteq X$ has size at most $b|D_0|$ and hits all claims of $X$, forcing $|D_0| \ge 2[c(E \setminus X) - c_0]$ (if $G_{\mathrm{conf}}[X]$ has an isolate, no total dominating set exists and~(1) is vacuous). We prove~(1), where $c_0 = c(E)$.
-
-For a finite simplicial complex $\mathcal{K}$ (including $\varnothing$ of dimension $-1$), let $C_d(\mathcal{K})$ be the $\mathbb{F}_2$-vector space on $d$-dimensional faces with boundary $\partial(\sigma) := \sum_{x \in \sigma}(\sigma \setminus \{x\})$ and $\partial(\varnothing) := 0$, so $\partial^2 = 0$. Define $h(\mathcal{K}) \in \mathbb{Z}_{\ge 0} \cup \{\infty\}$ to be the largest integer (or $\infty$) such that every cycle in dimensions $-1, \dots, h(\mathcal{K}) - 2$ bounds (so $h(\mathcal{K}) \ge 0$ holds automatically).
-
-\begin{claim}\label{clm:tr-join}
-Every cone $\mathcal{K}$ satisfies $h(\mathcal{K}) = \infty$. For disjoint ground sets, $h(\mathcal{K}_1 * \mathcal{K}_2) \ge h(\mathcal{K}_1) + h(\mathcal{K}_2)$.
-\end{claim}
-
-\begin{claimproof}{clm:tr-join}
-For a cone with apex $v$, $u(\sigma) := \sigma \cup \{v\}$ ($v \notin \sigma$) and $u(\sigma) := 0$ ($v \in \sigma$) satisfies $\partial u + u \partial = \mathrm{id}$, so every cycle bounds. For the join, take arbitrary integers $a_1, a_2 \ge 0$ with $h(\mathcal{K}_1) \ge a_1$ and $h(\mathcal{K}_2) \ge a_2$. Decompose $C_*(\mathcal{K}_1)$ and $C_*(\mathcal{K}_2)$ into two-term identity pairs ($0 \to \mathbb{F}_2 \xrightarrow{\sim} \mathbb{F}_2 \to 0$) and isolated homology generators in degrees $\ge a_1 - 1$ and $\ge a_2 - 1$, respectively. Tensoring bases gives $C_d(\mathcal{K}_1 * \mathcal{K}_2) \cong \bigoplus_{p+q=d-1} C_p(\mathcal{K}_1) \otimes C_q(\mathcal{K}_2)$ with differential $\partial_1 \otimes \mathrm{id} + \mathrm{id} \otimes \partial_2$. Any tensor factor containing a two-term pair contracts by inverting that pair on its lower term and sending its upper term to $0$ (cross terms cancel via $\partial^2 = 0$). Surviving degrees are at least $(a_1 - 1) + (a_2 - 1) + 1 = a_1 + a_2 - 1$, so $h(\mathcal{K}_1 * \mathcal{K}_2) \ge a_1 + a_2$.
-\end{claimproof}
-
-\begin{claim}\label{clm:tr-indep}
-If every total dominating set of a graph $J$ has size at least $2a$ ($a \ge 0$), then $h(\mathcal{I}(J)) \ge a$.
-\end{claim}
-
-\begin{claimproof}{clm:tr-indep}
-Induct on $e(J)$; $a = 0$ is automatic. If $a \ge 1$, an isolate makes $\mathcal{I}(J)$ a cone (Claim~\ref{clm:tr-join}), and the empty graph is impossible, so pick an edge $xy$. Both $J_1 := J - xy$ (bound $2a$) and $J_2 := J - (N_J[x] \cup N_J[y])$ (bound $2(a - 1)$, since adding $x, y$ restores total domination) satisfy the induction hypothesis. Fill any cycle $z \in C_d(\mathcal{I}(J))$ ($d \le a - 2$) in $\mathcal{I}(J_1)$ as $z = \partial(w_1)$ with $w_1 = w_0 + \{x, y\} * \beta$, $w_0 \in C_{d+1}(\mathcal{I}(J))$, and $\beta \in C_{d-1}(\mathcal{I}(J_2))$. Inspecting faces containing $\{x, y\}$ in $\partial(w_1) = z$ gives $\partial(\beta) = 0$. Pick $\beta' \in C_d(\mathcal{I}(J_2))$ with $\partial(\beta') = \beta$; then $w_1 + \partial(\{x, y\} * \beta') = w_0 + \{x\} * \beta' + \{y\} * \beta' \in C_{d+1}(\mathcal{I}(J))$ fills $z$.
-\end{claimproof}
-
-\begin{claim}\label{clm:tr-matroid}
-For the complex $\mathcal{M}$ of linearly independent subsets of columns of an $\mathbb{F}_2$-matrix of rank $r$, $h(\mathcal{M}) \ge r$.
-\end{claim}
-
-\begin{claimproof}{clm:tr-matroid}
-Induct on the column count, discarding zero columns ($r = 0$ is automatic). An indispensable column gives a cone (Claim~\ref{clm:tr-join}). Otherwise delete a nonzero column $v$: the deletion $\mathcal{M}_1$ has rank $r$ and the link $\mathcal{M}_2$ (quotient modulo $\langle v \rangle$) has rank $r - 1$. Writing a cycle $z \in C_d(\mathcal{M})$ ($d \le r - 2$) as $z_0 + \{v\} * \beta$ gives $\partial(\beta) = 0$ in $\mathcal{M}_2$, so $\beta = \partial(\beta')$ by induction; then $z + \partial(\{v\} * \beta') \in C_d(\mathcal{M}_1)$ bounds in $\mathcal{M}_1$ (including $d = -1$ with $\beta = 0$).
-\end{claimproof}
-
-To finish~(1), let $B_{\mathrm{inc}}$ be the binary incidence matrix of $M$, which has rank $|V(M)| - c(E')$ on any $E' \subseteq E$, and let $N_{\mathrm{ker}}$ have rows forming a basis of $\ker(B_{\mathrm{inc}})$. On columns $X \subseteq E$, $\operatorname{rank}(N_{\mathrm{ker}}|_X) = \dim\ker(B_{\mathrm{inc}}) - \dim\ker(B_{\mathrm{inc}}|_{E \setminus X}) = |X| - c(E \setminus X) + c(E)$. On two disjoint copies $E^{(1)}, E^{(2)}$ of $E$, form the join $\mathcal{J} := \mathcal{I}(G_{\mathrm{conf}}) * \mathcal{M}(N_{\mathrm{ker}})$. By Claims~\ref{clm:tr-join}--\ref{clm:tr-matroid}, its restriction $\mathcal{J}_X$ to $X^{(1)} \cup X^{(2)}$ satisfies $h(\mathcal{J}_X) \ge |X|$ for every $X \subseteq E$. Set $f(\varnothing) := \varnothing \in C_{-1}(\mathcal{J}_\varnothing)$ and recursively pick $f(X) \in C_{|X|-1}(\mathcal{J}_X)$ filling the cycle $\sum_{e \in X} f(X \setminus \{e\})$. Projecting faces to $E$ (killing any face containing both copies of an element) commutes with $\partial$ and sends $f(X) \mapsto X$ by induction (as $X$ is the only $(|X|-1)$-face and has nonzero boundary for $X \ne \varnothing$). Hence $f(E)$ contains a face $F_1^{(1)} \cup X^{(2)}$ partitioning $E$. Linear independence of $X^{(2)}$ forces $|X| = |X| - c(E \setminus X) + c(E)$, so $c(F_1) = c(E) = c_0$, and $F_1$ is conflict-free; dropping cycles gives $F_0$.
-\end{proof}
+Setting $X = \varnothing$ forces $c_0 = c(E)$. Placing a separate vertex pair with parallel edges per request yields disjoint (or conflict-free) representatives. Part~(2) follows from~(1) by making distinct options with intersecting claims adjacent in $G_{\mathrm{conf}}$ (the resource union of any total dominating set $D_0 \subseteq X$ has size at most $b|D_0|$ and hits all claims of $X$). Part~(1) is an instance of~\cite{AharoniBerger2006} applied to the cycle matroid of $M$ (rank $|V(M)| - c(E')$) and the independence complex $\mathcal{I}(G_{\mathrm{conf}})$ (whose topological connectivity on $X$ is at least half the total domination number of $G_{\mathrm{conf}}[X]$). A self-contained $\mathbb{F}_2$-homology proof is included in Appendix~\ref{app:transversal}.

@@ -1,68 +1,8 @@
 \section{Linkages, prescribed lengths, and the binary Hamilton span}\label{sec:consequences}
 
-\subsection{Self-contained linear-toughness linkage}\label{sec:ordinary-linkage}
-
-A graph is \emph{$j$-linked} ($j \ge 1$) if any $j$ pairwise disjoint pairs of distinct vertices can be joined by pairwise vertex-disjoint paths (not necessarily spanning). Adapting the dense-side method of Thomas and Wollan~\cite[Sections~1--3]{ThomasWollan2005}, we prove the following self-contained bound.
-
-\begin{lemma}\label{lem:ordinary-linkage}
-For every integer $j \ge 1$, every noncomplete graph $G$ of toughness at least $32j$ is $j$-linked.
-\end{lemma}
-
-\begin{proof}
-\setcounter{claim}{0}\stepcounter{claimblock}
-Fix $j \ge 1$ and set $\mu_0 := 32j$. Let $m(U)$ count edges incident to $U$ once each. A \emph{separation} $(A_0, B_0)$ covers $V(G)$ with no edges between $A_0 \setminus B_0$ and $B_0 \setminus A_0$, and has order $|A_0 \cap B_0|$. Call $X \subseteq V(G)$ ($|X| \le 2j$) \emph{linkable} in $G$ if every matching on any subset of $X$ routes by disjoint paths with interiors off $X$. Call $(G, X)$ \emph{eligible} if
-\begin{equation}\label{eq:eligible}
-  m(V(G) \setminus X) > \mu_0 |V(G) \setminus X|,
-  \qquad\text{and}\qquad
-  m(B_0 \setminus A_0) \le \mu_0 |B_0 \setminus A_0|
-\end{equation}
-for every separation $(A_0, B_0)$ with $X \subseteq A_0$ and $|A_0 \cap B_0| < |X|$. For a noncomplete $32j$-tough graph and $2j$ terminals $X$, Proposition~\ref{prop:toughness-basics}(1) gives $\delta(G), \kappa(G) \ge 64j$ and $|V(G)| > 2j$, verifying~\eqref{eq:eligible} (with strictness in the first inequality from an edge crossing to $X$).
-
-Suppose an eligible pair $(G, X)$ with unlinkable $X$ exists; minimize $|V(G)|$ and then $m(V(G) \setminus X)$.
-
-\begin{claim}\label{clm:lk-dense}
-If a separation $(A_0, B_0)$ of a graph $G'$ has $S := A_0 \cap B_0$, $|S| \le 2j$, and $m_{G'}(B_0 \setminus A_0) > \mu_0 |B_0 \setminus A_0|$, then either $(G'[B_0], S)$ is eligible, or $G'$ has a separation $(A_1, B_1)$ with $A_0 \subseteq A_1$, $B_1 \subsetneq B_0$, $|A_1 \cap B_1| < |S|$, and $m_{G'}(B_1 \setminus A_1) > \mu_0 |B_1 \setminus A_1|$. Hence a violating separation minimizing $|B_0|$ is eligible on its boundary.
-\end{claim}
-
-\begin{claimproof}{clm:lk-dense}
-A violation $(A'_1, B_1)$ of eligibility in $(G'[B_0], S)$ has $S \subseteq A'_1$ and $|A'_1 \cap B_1| < |S|$, so $A'_1 \setminus B_1$ meets $S$, forcing $B_1 \subsetneq B_0$. Setting $A_1 := A_0 \cup A'_1$ extends it to $G'$ with unchanged incident count on $B_1 \setminus A_1$.
-\end{claimproof}
-
-Call a separation $(A_0, B_0)$ of $G$ with $X \subseteq A_0$ and $B_0 \setminus A_0 \ne \varnothing$ \emph{replaceable} if $S := A_0 \cap B_0$ is linkable in $G[B_0]$.
-
-\begin{claim}\label{clm:lk-repl}
-$G$ has no replaceable separation of order less than $|X|$.
-\end{claim}
-
-\begin{claimproof}{clm:lk-repl}
-Otherwise choose one minimizing $|A_0|$, and let $G'$ be $G[A_0]$ with $S := A_0 \cap B_0$ turned into a clique. Any linkage of $X$ in $G'$ lifts to $G$ by shortening each path across its first and last visits to $S$ and routing the resulting matching inside $G[B_0]$. Also $m_{G'}(V(G') \setminus X) > \mu_0 |V(G') \setminus X|$ by~\eqref{eq:eligible} on $(A_0, B_0)$. By minimality of $|V(G)|$, $G'$ has a violating separation $(A', B')$ with $X \subseteq A'$, $|A' \cap B'| < |X|$, minimizing $|B'|$; by Claim~\ref{clm:lk-dense} and minimality, $A' \cap B'$ is linkable in $G'[B']$. By the clique on $S$, either $S \subseteq A'$ (then $(A' \cup B_0, B')$ contradicts~\eqref{eq:eligible} in $G$) or $S \subseteq B'$ (then lifting the linkage of $A' \cap B'$ through $G[B_0]$ makes $(A', B' \cup B_0)$ replaceable in $G$ with $|A'| < |A_0|$, contradiction).
-\end{claimproof}
-
-\begin{claim}\label{clm:lk-target}
-(a) No subset $J \subseteq V(G)$ of size at least $|X|$ has every subset of size at most $|X|$ linkable inside $G[J]$.
-(b) $G$ has no replaceable separation of order $|X|$.
-\end{claim}
-
-\begin{claimproof}{clm:lk-target}
-For~(a), take a maximum family $\mathcal{P}$ of disjoint $X$--$J$ paths stopped at first entry in $J$. If $|\mathcal{P}| = |X|$, link their ends in $G[J]$ to finish. Otherwise Proposition~\ref{prop:elementary}(3)(b) gives a separator $S'$ of size $|\mathcal{P}| < |X|$. Putting vertices reachable from $X \setminus S'$ in $G - S'$ plus $S'$ on the near side $A_0$ and the rest plus $S'$ on $B_0$ places $J \subseteq B_0$ ($B_0 \setminus A_0 \ne \varnothing$ as $|J| \ge |X| > |S'|$), and the suffixes of $\mathcal{P}$ after $S'$ lie in $B_0$ and link $S'$ to $J$, making $(A_0, B_0)$ replaceable of order $< |X|$ and contradicting Claim~\ref{clm:lk-repl}. Part~(b) applies the same argument in $G[A_0]$ from $X$ to $S := A_0 \cap B_0$ (adjoining $B_0$ to the far side if fewer than $|X|$ paths arrive).
-\end{claimproof}
-
-\begin{claim}\label{clm:lk-contract}
-Contracting any edge $e = w_1 w_2$ with $w_1, w_2 \notin X$ to a vertex $w_e$ preserves the second inequality of~\eqref{eq:eligible} for $X$.
-\end{claim}
-
-\begin{claimproof}{clm:lk-contract}
-Suppose $(A_1, B_1)$ violates it in $G/e$ with $X \subseteq A_1$, $|A_1 \cap B_1| < |X|$, minimizing $|B_1|$ (so $A_1 \cap B_1$ is linkable in $(G/e)[B_1]$ by Claim~\ref{clm:lk-dense} and minimality). Expand $w_e$ back to $\{w_1, w_2\}$. If $w_e \in A_1 \setminus B_1$, this directly violates~\eqref{eq:eligible} in $G$. If $w_e \in B_1 \setminus A_1$, lifting the boundary linkage through $e$ gives a replaceable separation of order $< |X|$, contradicting Claim~\ref{clm:lk-repl}. If $w_e \in A_1 \cap B_1$, expanding in both sides gives a dense separation $(A_0, B_0)$ in $G$ of order $|S| \le |X|$ with $|B_0| < |V(G)|$ (as $w_1, w_2 \notin X$ and $|A_1 \cap B_1| < |X|$ leave some vertex of $X$ in $A_0 \setminus B_0$). By Claim~\ref{clm:lk-dense}, if $(G[B_0], S)$ is ineligible it contains a nested violation of order $< |S| \le |X|$ contradicting~\eqref{eq:eligible}; if eligible, it is linkable by minimality, giving a forbidden replaceable separation of order at most $|X|$ (Claims~\ref{clm:lk-repl} and~\ref{clm:lk-target}(b)).
-\end{claimproof}
-
-Any linkage in $G/e$ lifts through $e$, so every edge $e$ in $G - X$ must violate the first inequality of~\eqref{eq:eligible} upon contraction, forcing at least $\mu_0 = 32j$ common neighbors for every edge off $X$. Such an edge exists (since $|X| < \mu_0$), and deleting it cannot violate the second inequality (any separated endpoints would need all $\ge 32j$ common neighbors in the separator), so edge minimality yields $m(V(G) \setminus X) \le \mu_0 |V(G) \setminus X| + 1$. No vertex off $X$ is isolated in $G - X$ (deleting it loses at most $|X| < \mu_0$ edges and preserves the second inequality by placing it on the near side). Averaging gives $v_0 \notin X$ with $1 \le \deg_{G - X}(v_0) \le 2\mu_0 = 64j$.
-
-Let $H_0 := G[N_G(v_0) \setminus X]$; then $|V(H_0)| \le 64j$ and $\delta(H_0) \ge 32j - 2j = 30j$. Route any $j$ disjoint pairs in $H_0$ greedily using paths of length at most $5$ (at most $4$ interior vertices each), deleting other terminals and used interiors at each step. At most $2(j - 1) + 4(j - 1) = 6j - 6 < 7j$ vertices are missing, so the remainder $H'$ has $\delta(H') > 23j$. If $H'$ is connected, $\diam(H') \le 5$ (three disjoint closed neighborhoods along a shortest path of length $6$ would exceed $69j > 64j$). Thus either every prescription succeeds greedily (so $J := H_0$ is $j$-linked) or some remainder $H'$ is disconnected, in which case its smallest component $J$ has $|V(J)| \le 32j$ and $\delta(J) > 23j$; any two vertices of $J$ share $> 46j - 32j = 14j$ common neighbors, so any $j$ pairs route greedily by $2$-edge paths (at most $3j - 3 < 14j$ blocked vertices). Either way $J$ is $j$-linked of order $\ge 23j + 1 \ge 2j$, contradicting Claim~\ref{clm:lk-target}(a). Indeed, given a matching $M$ on a subset of $S \subseteq V(J)$ with $|S| \le |X| \le 2j$, pad $S$ to a $2j$-subset $S^+ \subseteq V(J)$, pair the $2(j - |M|)$ vertices of $S^+$ not covered by $M$ arbitrarily, route all $j$ pairs in $J$ (so interiors avoid $S$), and discard the extra paths.
-\end{proof}
-
 \subsection{Twelve cores and the binary Hamilton span}\label{sec:binary-span}
 
-A nonempty subset $C \subseteq V(G)$ is a \emph{core} if $G[U]$ is Hamilton-connected for every $C \subseteq U \subseteq V(G)$ with $|U| \ge 3$.
+A nonempty subset $C \subseteq V(G)$ is a \emph{core} if $G[U]$ is Hamilton-connected for every $C \subseteq U \subseteq V(G)$ with $|U| \ge 3$. The next lemma is a short, standalone $\mathbb{F}_2$-linear-algebra criterion showing that twelve disjoint cores force Hamilton cycles to span the entire parity-allowed binary cycle space.
 
 \begin{lemma}\label{lem:binary-span}
 If a connected $n$-vertex graph $G$ ($n \ge 3$) has twelve pairwise disjoint cores $C_1, \dots, C_{12}$, then the span of Hamilton-cycle differences is $Z_0(G)$, and
@@ -89,7 +29,7 @@ For fixed distinct $x, z$, any two left-hand pairs $(y_1, C^{(1)}), (y_2, C^{(2)
 
 \medskip\noindent\emph{(2)} For $G = K_n$, route $k - 1$ pairs by single edges and order the remaining vertices for the last pair. Assume $G$ is noncomplete with $\tau := \tau(G) \ge T(n)$ and $1 \le k \le \tau/65536$. For $k = 1$, this is Hamilton-connectedness (Theorem~\ref{thm:main}). For $k \ge 2$, remove the $2k$ terminals $X_{\mathrm{term}}$ to form $G'$ (order $> \tau$, toughness $\ge \tau - k$, remaining independent neighborhoods $\ge \tau|I|/2$), and randomly split $V(G') = U_{\mathrm{rt}} \sqcup U_{\mathrm{res}}$ at rates $3/4$ and $1/4$. By Lemma~\ref{lem:thinning}(1) ($z_1 \ge \tau/2$, $z_2 \ge \tau/32$) and Proposition~\ref{prop:elementary}(2), with error at most $2n^{-12} + 2e^{-\tau/32} + 2\sum_{j \ge 1}(n e^{-\tau/64})^j < 1$, both parts have size at least $\tau/8$, see at least $\tau|I|/16$ neighbors of every independent $I \subseteq V(G)$, and satisfy $\tau(G[U_{\mathrm{rt}}]) \ge \tau/2048$ and $\tau(G[U_{\mathrm{res}}]) \ge \tau/32768$.
 
-Attach the first $2k - 2$ terminals greedily to distinct neighbors in $U_{\mathrm{rt}}$ and route them in $G[U_{\mathrm{rt}}]$ by Lemma~\ref{lem:ordinary-linkage} (since $\tau/2048 \ge 32(k - 1)$) or as a clique. The remaining graph $G_{\mathrm{rem}}$ contains $U_{\mathrm{res}}$ and the last two terminals, so Lemma~\ref{lem:thinning}(2) gives $\tau(G_{\mathrm{rem}}) \ge \tau/65536 \ge T(|G_{\mathrm{rem}}|)/2^{40}$, and Theorem~\ref{thm:main} finishes with a spanning $u_k$--$v_k$ path. Joining two disjoint cliques of order $2a + 1$ completely to a separating $K_{2a}$ gives toughness $a$ with $2a + 1$ unlinkable cross pairs, showing sharpness.
+Attach the first $2k - 2$ terminals greedily to distinct neighbors in $U_{\mathrm{rt}}$. If $G[U_{\mathrm{rt}}]$ is noncomplete, Proposition~\ref{prop:toughness-basics}(1) gives $\kappa(G[U_{\mathrm{rt}}]) \ge 2\tau/2048 \ge 64(k - 1) \ge 10(k - 1)$, so Thomas and Wollan~\cite[Corollary~1.3]{ThomasWollan2005} routes these $k - 1$ pairs in $G[U_{\mathrm{rt}}]$ (if $G[U_{\mathrm{rt}}]$ is complete, single edges suffice). The remaining graph $G_{\mathrm{rem}}$ contains $U_{\mathrm{res}}$ and the last two terminals, so Lemma~\ref{lem:thinning}(2) gives $\tau(G_{\mathrm{rem}}) \ge \tau/65536 \ge T(|G_{\mathrm{rem}}|)/2^{40}$, and Theorem~\ref{thm:main} finishes with a spanning $u_k$--$v_k$ path. Joining two disjoint cliques of order $2a + 1$ completely to a separating $K_{2a}$ gives toughness $a$ with $2a + 1$ unlinkable cross pairs, showing sharpness.
 
 \medskip\noindent\emph{(3)} For noncomplete $G$ with real $\tau := \tau(G) \ge T(n)$, independently assign each vertex one of $12$ equiprobable colors $C_1, \dots, C_{12}$. By Lemma~\ref{lem:thinning}(1) ($\pi = 1/12$) and the first bound~\eqref{eq:seed-dom} of Lemma~\ref{lem:seed-proj}(1) (requiring no integrality of $\tau$), with error at most $12(n^{-12} + n^{-20}) < 1$ every $C_i$ is nonempty, $\tau(G[C_i]) \ge \tau/(144 \cdot 1024)$, and $|\Gamma_G(I) \cap C_i| \ge \tau|I|/24$ for every independent $I$. By Lemma~\ref{lem:thinning}(2) and Theorem~\ref{thm:main} (since $\tau/(288 \cdot 1024) \ge T(n)/2^{40}$), $C_1, \dots, C_{12}$ are twelve disjoint cores, so Lemma~\ref{lem:binary-span} gives~\eqref{eq:W-span}.
 
