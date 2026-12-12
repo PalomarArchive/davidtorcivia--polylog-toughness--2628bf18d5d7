@@ -10,6 +10,8 @@ Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.3
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
 
+**Status:** No human has reviewed the Lean statement or proof, and the manuscript has not been refereed.
+
 ## Abstract
 
 Chvátal conjectured that some constant toughness forces Hamiltonicity; for general $n$-vertex graphs, the classical Chvátal–Erdős threshold was $\sqrt{n/2} + O(1)$, and an earlier preprint by the author lowered this to $n^{2/9 + o(1)}$. We prove that polylogarithmic toughness—specifically $O((\ln n)^6 (\ln\ln n)^8)$—already implies Hamilton-connectedness, and hence Hamiltonicity. At the same threshold we deduce deletion resilience, spanning $k$-linkages up to linear order $k = \Theta(\tau(G))$ (sharp up to a constant factor), prescribed path and cycle lengths, and exact generation of the binary cycle space by Hamilton cycles. We also show that toughness $O(\ln n \cdot \ln\ln n)$ guarantees paths and cycles through all but $o(n)$ vertices between any two prescribed ends, improving the $\omega(\log^3 n)$ almost-spanning bound of Christoph, Hunter, and Sudakov, together with exact Hamilton-connectedness when vertices admit bounded-size local absorbers. A matching barrier on a high-girth block-ring family shows why correlated trees, rather than independent random layers, are required. All main theorems, including their probabilistic and topological ingredients, are formally verified unconditionally in Lean 4.
