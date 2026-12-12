@@ -28,7 +28,7 @@ All four main theorems of the paper — including every probabilistic, topologic
 - `PolylogToughness/` — 17 Lean 4 modules (plus root `PolylogToughness.lean`), totaling 26,128 lines:
   - `Defs.lean` (529 lines): graph invariants, parameters (`Lparam`, `Aparam`, `Tparam`, `Fpot`, `PhiPrice`), switches, binary cycle spaces (`ZSpace`, `Z0Space`, `WSpace`), and finite probability (`FinDist`).
   - `ParameterArith.lean` (1,026 lines): all exact numerical, logarithmic, exponential, and asymptotic inequalities.
-  - `Elementary.lean` (1,223 lines): Proposition 2.1 (toughness basics) and Proposition 2.2(1)–(4) (convex price-capacity, exponential tails, integer max-flow/min-cut, Hall, vertex Menger, Lovász local lemma).
+  - `Elementary.lean` (1,223 lines): Proposition 2.1 (toughness basics) and Proposition 2.3(1)–(4) (convex price-capacity, exponential tails, integer max-flow/min-cut, Hall, vertex Menger, Lovász local lemma).
   - `Transversal.lean` (1,265 lines): Lemma 2.4 (self-contained $\mathbb{F}_2$-homology proof of the Aharoni–Berger transversal test).
   - `ExtractionAndRoutes.lean` (1,608 lines): Lemmas 3.1 and 3.2 (one-potential extraction and two-cutoff routes/cycles).
   - `SwitchAndJoining.lean` (1,457 lines): simultaneous switch substitution, Lemma 3.3(1) reflection switches, Lemma 5.2 tree joining, and Lemma 7.2 tree compression.
@@ -36,9 +36,9 @@ All four main theorems of the paper — including every probabilistic, topologic
   - `Thinning.lean` (2,234 lines): Lemma 4.1(1)–(2) finite thinning-and-sprinkling & stability, Lemma 4.2 seed projection & disjoint degree-64 trees, and Corollary 4.3.
   - `CutSampling.lean` (1,149 lines): Lemma 4.4 spanning-tree mixture, independent edge-copy cut sampling, and exact product MGF.
   - `OrdinaryLinkage.lean` (1,161 lines): self-contained unconditional proof that every noncomplete $32j$-tough graph is $j$-linked.
-  - `BinarySpan.lean` (1,008 lines): Lemma 6.2 twelve-cores exact binary Hamilton-cycle span, even-cycle differences, and $K_n$.
+  - `BinarySpan.lean` (1,008 lines): Lemma 6.1 twelve-cores exact binary Hamilton-cycle span, even-cycle differences, and $K_n$.
   - `GirthEntropy.lean` (1,013 lines): Lemma 8.1 girth-entropy $\Omega(q^2/\ln q)$ switch lower bound.
-  - `BlockRing.lean` (2,276 lines): Lemmas 8.2 and 8.3 unified colored block-ring family and layer-counting lower bounds.
+  - `BlockRing.lean` (2,276 lines): Lemmas 8.2 and 8.4 unified colored block-ring family and layer-counting lower bounds.
   - `MainTheorem.lean` (3,597 lines): Lemma 4.5 fresh-pool correlated trees, Lemma 5.1 $L$-round preparation cascade, and Theorem 1.1.
   - `Consequences.lean` (810 lines): Theorem 1.2(1)–(4).
   - `LocalTheorems.lean` (3,084 lines): Lemmas 7.1 and 7.3, and Theorem 1.3(1)–(2).
