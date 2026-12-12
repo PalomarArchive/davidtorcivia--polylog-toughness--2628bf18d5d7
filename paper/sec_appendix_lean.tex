@@ -1,6 +1,6 @@
 \section{Formal statements in Lean~4}\label{app:formal}
 
-To allow a referee to audit the formal specification without inspecting the 26{,}633-line proof library, we reproduce verbatim the core definitions from \texttt{PolylogToughness/Defs.lean} together with the headline statements from \texttt{MainTheorem.lean} and \texttt{MathlibBridge.lean}. All 61~CI-audited declarations in release~\texttt{v1.1} (\url{https://github.com/davidtorcivia/polylog-toughness}) compile with Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}, contain zero \texttt{sorry} or custom axioms, and depend exclusively on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+To allow a referee to audit the formal specification without inspecting the 26{,}638-line proof library, we reproduce verbatim the core definitions from \texttt{PolylogToughness/Defs.lean} together with the headline statements from \texttt{MainTheorem.lean} and \texttt{MathlibBridge.lean}. All 64~CI-audited declarations in release~\texttt{v1.1.1} (\url{https://github.com/davidtorcivia/polylog-toughness}) compile with Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}, contain zero \texttt{sorry} or custom axioms, and depend exclusively on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 
 \medskip\noindent\textbf{Core graph definitions (\texttt{PolylogToughness/Defs.lean}).}
 \emph{Component count $c(H)$, vertex deletion $G - S$, and $t$-toughness:}
@@ -69,7 +69,7 @@ Theorem~\ref{thm:main} & \texttt{theorem\_1\_1}, \texttt{*\_at\_T}, \texttt{*\_m
 Theorem~\ref{thm:consequences}(1)--(4) & \texttt{theorem\_1\_2\_deletion\_resilience}, \texttt{*\_spanning\_linkages}, & \texttt{Consequences} \\
  & \texttt{*\_binary\_span\_odd/even}, \texttt{*\_prescribed\_path/cycle} & \\
 Theorem~\ref{thm:local}(1)--(2) & \texttt{theorem\_1\_3\_almost\_spanning}, \texttt{*\_local\_hc}, \texttt{*\_local\_linkage} & \texttt{LocalTheorems} \\
-Theorem~\ref{thm:barriers}(1)--(2) & \texttt{theorem\_1\_4\_part1}, \texttt{*\_part2}, \texttt{*\_separation\_realization} & \texttt{Barriers} \\
+Theorem~\ref{thm:barriers}(1)--(2) & \texttt{theorem\_8\_1\_part1}, \texttt{*\_part2}, \texttt{*\_separation\_realization} & \texttt{Barriers} \\
 Dense-side linkage & \texttt{ordinary\_linkage\_of\_tough} ($\tau \ge 32j \implies j$-linked) & \texttt{OrdinaryLinkage} \\
 Non-vacuity & \texttt{nonvacuous\_theorem\_1\_1}, \texttt{*\_1\_1\_at\_T}, \texttt{*\_1\_3} & \texttt{MathlibBridge} \\
 \bottomrule

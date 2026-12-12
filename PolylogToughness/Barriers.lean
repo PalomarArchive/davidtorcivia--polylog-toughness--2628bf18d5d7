@@ -457,5 +457,10 @@ theorem theorem_1_4_separation_realization :
     rw [hlog] at hgap
     exact hgap.not_ge hbound
 
+/-- Aliases matching Theorem 8.1 numbering in the manuscript. -/
+alias theorem_8_1_part1 := theorem_1_4_part1
+alias theorem_8_1_part2 := theorem_1_4_part2
+alias theorem_8_1_separation_realization := theorem_1_4_separation_realization
+
 end
 end PolylogToughness

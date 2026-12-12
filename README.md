@@ -2,7 +2,7 @@
 
 [![Lean 4 CI](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtorcivia/polylog-toughness/actions/workflows/ci.yml)
 
-Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.1`, **19 Lean files / 26,633 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
+Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.1.1`, **19 Lean files / 26,638 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
 
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
@@ -22,12 +22,12 @@ All main theorems of the paper — including every probabilistic, topological, a
 | **Theorem 1.2(4)** (Prescribed path and cycle lengths) | `theorem_1_2_prescribed_path`, `theorem_1_2_prescribed_cycle` | `PolylogToughness/Consequences.lean` |
 | **Theorem 1.3(1)** (Almost-spanning paths & cycles at $2^{160} L A$) | `theorem_1_3_almost_spanning`, `theorem_1_3_almost_spanning_cycle` | `PolylogToughness/LocalTheorems.lean` |
 | **Theorem 1.3(2)** (Local switch lists: Hamilton-connectedness, spanning linkages, clique-partition & VT examples) | `theorem_1_3_local_hc`, `theorem_1_3_local_linkage`, `theorem_1_3_clique_partition_example`, `theorem_1_3_vt_example` | `PolylogToughness/LocalTheorems.lean` |
-| **Theorem 8.1(1)–(2)** (Girth-entropy $\Omega(q^2/\ln q)$, block-ring separations $\Omega(\ell^3/\lambda^2), \Omega(\ell^3), \Omega(\ell^7/\lambda^4)$, and correlated-tree separation realization) | `theorem_1_4_part1`, `theorem_1_4_part2`, `theorem_1_4_separation_realization` | `PolylogToughness/Barriers.lean` |
+| **Theorem 8.1(1)–(2)** (Girth-entropy $\Omega(q^2/\ln q)$, block-ring separations $\Omega(\ell^3/\lambda^2), \Omega(\ell^3), \Omega(\ell^7/\lambda^4)$, and correlated-tree separation realization) | `theorem_8_1_part1`, `theorem_8_1_part2`, `theorem_8_1_separation_realization` (aliases of `theorem_1_4_*`) | `PolylogToughness/Barriers.lean` |
 
 ## Repository Layout
 
 - `paper/` — 28-page LaTeX manuscript (`main.tex`, `main.pdf`, `sec_*.tex`, `references.bib`), including Appendix B reproducing the verbatim core Lean 4 definitions and headline theorem statements.
-- `PolylogToughness.lean` (18 lines) + `PolylogToughness/` (18 modules, 26,615 lines) — **19 Lean 4 files, 26,633 lines total**:
+- `PolylogToughness.lean` (18 lines) + `PolylogToughness/` (18 modules, 26,620 lines) — **19 Lean 4 files, 26,638 lines total**:
   - `Defs.lean` (529 lines): graph invariants, parameters (`Lparam`, `Aparam`, `Tparam`, `Fpot`, `PhiPrice`), switches, binary cycle spaces (`ZSpace`, `Z0Space`, `WSpace`), and finite probability (`FinDist`).
   - `ParameterArith.lean` (1,026 lines): Table 2 and Lemma 5.1 exact numerical, logarithmic, exponential, and asymptotic inequalities.
   - `Elementary.lean` (1,223 lines): Proposition 2.1 (toughness basics) and Proposition 2.3(1)–(4) (convex price-capacity, exponential tails, integer max-flow/min-cut, Hall, vertex Menger, Lovász local lemma).
@@ -44,7 +44,7 @@ All main theorems of the paper — including every probabilistic, topological, a
   - `Consequences.lean` (810 lines): Theorem 1.2(1)–(4).
   - `GirthEntropy.lean` (1,013 lines): Lemma 8.2 girth-entropy $\Omega(q^2/\ln q)$ switch lower bound.
   - `BlockRing.lean` (2,276 lines): Lemmas 8.3 and 8.5 unified colored block-ring family and layer-counting lower bounds.
-  - `Barriers.lean` (461 lines): Theorem 8.1(1)–(2) and formal realization separating correlated trees from independent marginal layers.
+  - `Barriers.lean` (466 lines): Theorem 8.1(1)–(2) (`theorem_8_1_*`, aliases of `theorem_1_4_*`) and formal realization separating correlated trees from independent marginal layers.
   - `MathlibBridge.lean` (504 lines): direct restatement of Theorem 1.1 against Mathlib's `Walk.IsHamiltonian` and `SimpleGraph.IsHamiltonian`, plus non-vacuity witnesses via $K_n - e$.
 - `scripts/` — 14 standalone Python 3 finite verification scripts.
 
@@ -55,4 +55,4 @@ lake build PolylogToughness
 tectonic paper/main.tex
 ```
 
-CI (`.github/workflows/ci.yml`) runs an automated escape-hatch scan, builds `PolylogToughness`, and verifies `#print axioms` across all **61** exported theorems and lemmas against `{propext, Classical.choice, Quot.sound}`.
+CI (`.github/workflows/ci.yml`) runs an automated escape-hatch scan, builds `PolylogToughness`, and verifies `#print axioms` across all **64** exported theorems and lemmas against `{propext, Classical.choice, Quot.sound}`.

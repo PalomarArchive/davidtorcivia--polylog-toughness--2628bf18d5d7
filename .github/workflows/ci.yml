@@ -92,6 +92,9 @@ jobs:
           #print axioms PolylogToughness.theorem_1_4_part1
           #print axioms PolylogToughness.theorem_1_4_part2
           #print axioms PolylogToughness.theorem_1_4_separation_realization
+          #print axioms PolylogToughness.theorem_8_1_part1
+          #print axioms PolylogToughness.theorem_8_1_part2
+          #print axioms PolylogToughness.theorem_8_1_separation_realization
           #print axioms PolylogToughness.theorem_1_1_mathlib_hamiltonian_path
           #print axioms PolylogToughness.theorem_1_1_mathlib_hamiltonian
           #print axioms PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian_path
@@ -158,6 +161,9 @@ jobs:
               "PolylogToughness.theorem_1_4_part1",
               "PolylogToughness.theorem_1_4_part2",
               "PolylogToughness.theorem_1_4_separation_realization",
+              "PolylogToughness.theorem_8_1_part1",
+              "PolylogToughness.theorem_8_1_part2",
+              "PolylogToughness.theorem_8_1_separation_realization",
               "PolylogToughness.theorem_1_1_mathlib_hamiltonian_path",
               "PolylogToughness.theorem_1_1_mathlib_hamiltonian",
               "PolylogToughness.theorem_1_1_at_T_mathlib_hamiltonian_path",
