@@ -5,10 +5,14 @@
 ![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.0`, **19 Lean files / 26,638 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
+Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.33.1`, Mathlib `v4.33.1`, release `v1.0.1`, **19 Lean files / 26,638 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
 
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
+
+## Abstract
+
+Chvátal conjectured that some constant toughness forces Hamiltonicity; for general $n$-vertex graphs, the classical Chvátal–Erdős threshold was $\sqrt{n/2} + O(1)$, and an earlier preprint by the author lowered this to $n^{2/9 + o(1)}$. We prove that polylogarithmic toughness—specifically $O((\ln n)^6 (\ln\ln n)^8)$—already implies Hamilton-connectedness, and hence Hamiltonicity. At the same threshold we deduce deletion resilience, spanning $k$-linkages up to linear order $k = \Theta(\tau(G))$ (sharp up to a constant factor), prescribed path and cycle lengths, and exact generation of the binary cycle space by Hamilton cycles. We also show that toughness $O(\ln n \cdot \ln\ln n)$ guarantees paths and cycles through all but $o(n)$ vertices between any two prescribed ends, improving the $\omega(\log^3 n)$ almost-spanning bound of Christoph, Hunter, and Sudakov, together with exact Hamilton-connectedness when vertices admit bounded-size local absorbers. A matching barrier on a high-girth block-ring family shows why correlated trees, rather than independent random layers, are required. All main theorems, including their probabilistic and topological ingredients, are formally verified unconditionally in Lean 4.
 
 ## Main Certified Theorems
 
