@@ -403,7 +403,7 @@ theorem hasHomConn_join (hK : HasHomConn K a) (hL : HasHomConn L b) :
 
 /-! ### Claim 2. Deleting an edge and removing its two closed neighborhoods -/
 
-private def indOn (J : SimpleGraph α) (A : Finset α) : FinSimpComplex α := by
+def indOn (J : SimpleGraph α) (A : Finset α) : FinSimpComplex α := by
   classical
   exact {
     faces := A.powerset.filter fun s => J.IsIndepSet (s : Set α)
@@ -577,7 +577,7 @@ private theorem independent_rank {A : Finset α} (h : LinearIndepOn 𝔽 f (A : 
   exact (finrank_span_eq_card (b := fun x : A => f x) h).trans (Fintype.card_coe A)
 
 /-- The columns in T have already been contracted. -/
-private def columns (A T : Finset α) (ht : LinearIndepOn 𝔽 f (T : Set α)) :
+def columns (A T : Finset α) (ht : LinearIndepOn 𝔽 f (T : Set α)) :
     FinSimpComplex α := by
   classical
   exact {
@@ -671,7 +671,7 @@ private theorem col_conn (A T : Finset α) (ht : LinearIndepOn 𝔽 f (T : Set �
     exact fun hm => dep (Submodule.span_mono (Set.image_mono (coe_subset.mpr
       (union_subset_union ((subset_insert_iff_of_notMem he).mp h) le_rfl))) hm)
 
-private def matOn (A : Finset α) :=
+def matOn (A : Finset α) :=
   columns f A ∅ (by simp)
 
 omit [Fintype α] in
@@ -908,8 +908,13 @@ Its column at e evaluates a dependency at e. -/
 
 private def relations (f : α → W) := LinearMap.ker (Finsupp.linearCombination 𝔽 f)
 
-private def kernelCols (f : α → W) (e : α) : Dual 𝔽 (relations f) :=
-  (Finsupp.lapply e).comp (relations f).subtype
+private def relEquiv (f : α → W) :
+    relations f ≃ₗ[𝔽] (Module.Basis.ofVectorSpaceIndex 𝔽 (relations f) →₀ 𝔽) :=
+  (Module.Basis.ofVectorSpace 𝔽 (relations f)).repr
+
+private def kernelCols (f : α → W) (e : α) :
+    Dual 𝔽 (Module.Basis.ofVectorSpaceIndex 𝔽 (relations f) →₀ 𝔽) :=
+  ((Finsupp.lapply e).comp (relations f).subtype).comp (relEquiv f).symm.toLinearMap
 
 omit [DecidableEq α] [Fintype α] in
 private theorem coann_mem {U : Type*} [AddCommGroup U] [Module 𝔽 U]
@@ -942,14 +947,31 @@ private theorem kernel_rank (f : α → W) (X : Finset α) :
       X.card + finrank 𝔽 (colSpan f (univ \ X)) := by
   let S := Finsupp.supported 𝔽 𝔽 (↑(univ \ X) : Set α)
   let N := relations f
+  let eB := relEquiv f
+  have : Module.Finite 𝔽 (Module.Basis.ofVectorSpaceIndex 𝔽 (relations f) →₀ 𝔽) :=
+    Module.Finite.equiv eB
   let U := (colSpan (kernelCols f) X).dualCoannihilator
-  have e : U = S.comap N.subtype := by
+  have e : U = (S.comap N.subtype).map eB.toLinearMap := by
     ext z
-    rw [coann_mem,Submodule.mem_comap,Finsupp.mem_supported']
-    simp [kernelCols,N]
+    rw [coann_mem, Submodule.mem_map]
+    constructor
+    · intro hz
+      refine ⟨eB.symm z, ?_, eB.apply_symm_apply z⟩
+      rw [Submodule.mem_comap, Finsupp.mem_supported']
+      intro a ha
+      have haX : a ∈ X := by
+        by_contra h
+        exact ha (mem_sdiff.mpr ⟨mem_univ a, h⟩)
+      simpa [kernelCols, eB] using hz a haX
+    · rintro ⟨w, hw, rfl⟩ a ha
+      rw [Submodule.mem_comap, Finsupp.mem_supported'] at hw
+      have hna : a ∉ (↑(univ \ X) : Set α) := by simp [ha]
+      simpa [kernelCols, eB] using hw a hna
   have h := Subspace.finrank_add_finrank_dualCoannihilator_eq (colSpan (kernelCols f) X)
-  rw [← Submodule.finrank_map_subtype_eq N U, e,Submodule.map_comap_eq,
-    Submodule.range_subtype,inf_comm] at h
+  rw [← eB.finrank_eq] at h
+  change finrank 𝔽 (colSpan (kernelCols f) X) + finrank 𝔽 U = finrank 𝔽 N at h
+  rw [e, LinearEquiv.finrank_map_eq, ← Submodule.finrank_map_subtype_eq N (S.comap N.subtype),
+    Submodule.map_comap_eq, Submodule.range_subtype, inf_comm] at h
   have h₁ := rank_null f univ
   rw [coe_univ,Finsupp.supported_univ,top_inf_eq,card_univ] at h₁
   have h₂ := rank_null f (univ \ X)
