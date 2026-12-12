@@ -1,4 +1,6 @@
 .DS_Store
+.lake/
+axioms.out
 __pycache__/
 *.pyc
 *.aux

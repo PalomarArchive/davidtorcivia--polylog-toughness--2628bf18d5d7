@@ -1,0 +1,171 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+      - name: Escape-hatch scan
+        run: |
+          set -euo pipefail
+          set +e
+          grep -rnE '\b(sorry|sorryAx|axiom|admit|native_decide|unsafe|partial|maxHeartbeats|set_option|opaque|csimp|implemented_by|extern|skipKernelTC|moreLeanArgs)\b' \
+            PolylogToughness/ PolylogToughness.lean lakefile.toml
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "Forbidden escape hatch found!"
+            exit 1
+          elif [ "$status" -ne 1 ]; then
+            echo "Escape-hatch scan failed with grep exit code $status"
+            exit "$status"
+          fi
+      - name: Build PolylogToughness
+        run: lake build PolylogToughness
+      - name: Axiom audit (#print axioms)
+        run: |
+          set -euo pipefail
+          cat <<'EOF' | lake env lean --stdin 2>&1 | tee axioms.out
+          import PolylogToughness
+          #print axioms PolylogToughness.prop_toughness_basics
+          #print axioms PolylogToughness.convex_price_capacity
+          #print axioms PolylogToughness.lovasz_local_lemma
+          #print axioms PolylogToughness.lemma_2_4_conflict
+          #print axioms PolylogToughness.lemma_2_4_resources
+          #print axioms PolylogToughness.lemma_3_1_local
+          #print axioms PolylogToughness.lemma_3_1_incidence
+          #print axioms PolylogToughness.lemma_3_2_path
+          #print axioms PolylogToughness.lemma_3_2_odd_cycle
+          #print axioms PolylogToughness.lemma_3_2_bipartite_cycle
+          #print axioms PolylogToughness.lemma_3_3_local_switch
+          #print axioms PolylogToughness.lemma_3_3_incidence_switch
+          #print axioms PolylogToughness.lemma_3_4_delete_price
+          #print axioms PolylogToughness.lemma_3_5_packing
+          #print axioms PolylogToughness.lemma_4_1_thinning
+          #print axioms PolylogToughness.lemma_4_1_stability
+          #print axioms PolylogToughness.lemma_4_2_seed_proj
+          #print axioms PolylogToughness.lemma_4_2_disjoint_trees
+          #print axioms PolylogToughness.corollary_4_3_disjoint_trees
+          #print axioms PolylogToughness.lemma_4_4_cut_sampling
+          #print axioms PolylogToughness.lemma_4_5_fresh_pools
+          #print axioms PolylogToughness.lemma_5_1_prepare
+          #print axioms PolylogToughness.lemma_5_2_tree_joining
+          #print axioms PolylogToughness.theorem_1_1
+          #print axioms PolylogToughness.theorem_1_1_hamiltonian
+          #print axioms PolylogToughness.ordinary_linkage_of_tough
+          #print axioms PolylogToughness.lemma_6_2_binary_span
+          #print axioms PolylogToughness.theorem_1_2_deletion_resilience
+          #print axioms PolylogToughness.theorem_1_2_deletion_resilience_le
+          #print axioms PolylogToughness.theorem_1_2_spanning_linkages
+          #print axioms PolylogToughness.theorem_1_2_spanning_linkages_complete
+          #print axioms PolylogToughness.theorem_1_2_linkage_sharpness
+          #print axioms PolylogToughness.theorem_1_2_binary_span_odd
+          #print axioms PolylogToughness.theorem_1_2_binary_span_even
+          #print axioms PolylogToughness.theorem_1_2_even_cycle_diff
+          #print axioms PolylogToughness.theorem_1_2_prescribed_path
+          #print axioms PolylogToughness.theorem_1_2_prescribed_cycle
+          #print axioms PolylogToughness.lemma_7_1_arrows
+          #print axioms PolylogToughness.lemma_7_2_tree_compression
+          #print axioms PolylogToughness.lemma_7_3_local_switches
+          #print axioms PolylogToughness.theorem_1_3_almost_spanning
+          #print axioms PolylogToughness.theorem_1_3_almost_spanning_cycle
+          #print axioms PolylogToughness.theorem_1_3_local_hc
+          #print axioms PolylogToughness.theorem_1_3_local_linkage
+          #print axioms PolylogToughness.theorem_1_3_clique_partition_example
+          #print axioms PolylogToughness.theorem_1_3_vt_example
+          #print axioms PolylogToughness.lemma_8_1_girth_entropy
+          #print axioms PolylogToughness.lemma_8_2_block_ring
+          #print axioms PolylogToughness.lemma_8_3_correlated
+          #print axioms PolylogToughness.lemma_8_3_marginal_indep_switch
+          #print axioms PolylogToughness.theorem_1_4_part1
+          #print axioms PolylogToughness.theorem_1_4_part2
+          #print axioms PolylogToughness.theorem_1_4_separation_realization
+          EOF
+          python3 - <<'PY'
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {
+              "PolylogToughness.prop_toughness_basics",
+              "PolylogToughness.convex_price_capacity",
+              "PolylogToughness.lovasz_local_lemma",
+              "PolylogToughness.lemma_2_4_conflict",
+              "PolylogToughness.lemma_2_4_resources",
+              "PolylogToughness.lemma_3_1_local",
+              "PolylogToughness.lemma_3_1_incidence",
+              "PolylogToughness.lemma_3_2_path",
+              "PolylogToughness.lemma_3_2_odd_cycle",
+              "PolylogToughness.lemma_3_2_bipartite_cycle",
+              "PolylogToughness.lemma_3_3_local_switch",
+              "PolylogToughness.lemma_3_3_incidence_switch",
+              "PolylogToughness.lemma_3_4_delete_price",
+              "PolylogToughness.lemma_3_5_packing",
+              "PolylogToughness.lemma_4_1_thinning",
+              "PolylogToughness.lemma_4_1_stability",
+              "PolylogToughness.lemma_4_2_seed_proj",
+              "PolylogToughness.lemma_4_2_disjoint_trees",
+              "PolylogToughness.corollary_4_3_disjoint_trees",
+              "PolylogToughness.lemma_4_4_cut_sampling",
+              "PolylogToughness.lemma_4_5_fresh_pools",
+              "PolylogToughness.lemma_5_1_prepare",
+              "PolylogToughness.lemma_5_2_tree_joining",
+              "PolylogToughness.theorem_1_1",
+              "PolylogToughness.theorem_1_1_hamiltonian",
+              "PolylogToughness.ordinary_linkage_of_tough",
+              "PolylogToughness.lemma_6_2_binary_span",
+              "PolylogToughness.theorem_1_2_deletion_resilience",
+              "PolylogToughness.theorem_1_2_deletion_resilience_le",
+              "PolylogToughness.theorem_1_2_spanning_linkages",
+              "PolylogToughness.theorem_1_2_spanning_linkages_complete",
+              "PolylogToughness.theorem_1_2_linkage_sharpness",
+              "PolylogToughness.theorem_1_2_binary_span_odd",
+              "PolylogToughness.theorem_1_2_binary_span_even",
+              "PolylogToughness.theorem_1_2_even_cycle_diff",
+              "PolylogToughness.theorem_1_2_prescribed_path",
+              "PolylogToughness.theorem_1_2_prescribed_cycle",
+              "PolylogToughness.lemma_7_1_arrows",
+              "PolylogToughness.lemma_7_2_tree_compression",
+              "PolylogToughness.lemma_7_3_local_switches",
+              "PolylogToughness.theorem_1_3_almost_spanning",
+              "PolylogToughness.theorem_1_3_almost_spanning_cycle",
+              "PolylogToughness.theorem_1_3_local_hc",
+              "PolylogToughness.theorem_1_3_local_linkage",
+              "PolylogToughness.theorem_1_3_clique_partition_example",
+              "PolylogToughness.theorem_1_3_vt_example",
+              "PolylogToughness.lemma_8_1_girth_entropy",
+              "PolylogToughness.lemma_8_2_block_ring",
+              "PolylogToughness.lemma_8_3_correlated",
+              "PolylogToughness.lemma_8_3_marginal_indep_switch",
+              "PolylogToughness.theorem_1_4_part1",
+              "PolylogToughness.theorem_1_4_part2",
+              "PolylogToughness.theorem_1_4_separation_realization",
+          }
+          text = open("axioms.out").read()
+          pat = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", re.S)
+          matches = list(pat.finditer(text))
+          leftover = pat.sub("", text).strip()
+          if leftover:
+              sys.exit(f"Unexpected output in axioms.out:\n{leftover}")
+          seen = set()
+          for m in matches:
+              name, body = m.group(1), m.group(2) or ""
+              seen.add(name)
+              axs = {a.strip() for a in body.split(",") if a.strip()}
+              bad = axs - allowed
+              if bad:
+                  sys.exit(f"Forbidden axioms on {name}: {sorted(bad)}")
+          if seen != expected or len(matches) != len(expected):
+              sys.exit(f"Declaration mismatch: missing={sorted(expected - seen)}, extra={sorted(seen - expected)}, count={len(matches)}")
+          print(f"Axiom audit PASSED on all {len(expected)} expected theorems.")
+          PY
+          rm -f axioms.out
