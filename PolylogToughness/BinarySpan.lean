@@ -18,13 +18,13 @@ def IsCore {V : Type*} [Fintype V] (G : SimpleGraph V) (C : Finset V) : Prop :=
 
 noncomputable section
 
-private abbrev F := ZMod 2
-private abbrev E (V : Type*) := Sym2 V → ZMod 2
-private abbrev Form (V : Type*) := Module.Dual (ZMod 2) (E V)
+abbrev F := ZMod 2
+abbrev E (V : Type*) := Sym2 V → ZMod 2
+abbrev Form (V : Type*) := Module.Dual (ZMod 2) (E V)
 
 variable {V : Type*} {G : SimpleGraph V} {x y z w : V}
 
-private def Ham (G : SimpleGraph V) (a : E V) : Prop :=
+def Ham (G : SimpleGraph V) (a : E V) : Prop :=
   ∃ (v : V) (c : G.Walk v v), c.IsCycle ∧ (∀ t, t ∈ c.support) ∧ a = walkEdgeVec c
 
 /-- Span of differences of Hamilton cycle vectors. -/
@@ -623,7 +623,7 @@ private theorem rail_vec (p : G.Walk x x) (hl : p.length = 2 * j) :
   rw [show j + (j - 1 - i) = 2 * j - (i + 1) by omega,
     show 2 * j - (i + 1) + 1 = 2 * j - i by omega, edge_symm, two_mul]
 
-private def dest (L R : ℕ → V) (i : Fin j) : V :=
+def dest (L R : ℕ → V) (i : Fin j) : V :=
   if i.val = 0 then L j else R i.val
 
 variable {L R : ℕ → V} (P : ∀ i : Fin j, G.Walk (L i.val) (dest L R i))

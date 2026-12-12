@@ -454,7 +454,7 @@ end CutOptions
 
 abbrev CopyOutcome (E : Type*) (J : ℕ) := E × Fin J → Bool
 
-private def coin (x : E → ℝ) (hx : ∀ e, 0 ≤ x e ∧ x e ≤ 1) (p : E × Fin J) :=
+def coin (x : E → ℝ) (hx : ∀ e, 0 ≤ x e ∧ x e ≤ 1) (p : E × Fin J) :=
   FinDist.bernoulli (x p.1) (hx _).1 (hx _).2
 
 /-- Independent Bernoulli draws, one per named option and copy number. -/
@@ -482,7 +482,7 @@ theorem lemma_4_4_mgf (J : ℕ) (x : E → ℝ) (hx : ∀ e, 0 ≤ x e ∧ x e �
   simp only [copyDist, FinDist.expect, FinDist.pi, ← prod_mul_distrib]
   rw [← Fintype.prod_sum (fun (p : E × Fin J) (b : Bool) =>
     (coin x hx p).w b * (if b then u p.1 else 1))]
-  refine prod_le_prod (fun p _ => sum_nonneg fun b _ =>
+  refine prod_le_prod₀ (fun p _ => sum_nonneg fun b _ =>
     mul_nonneg ((coin x hx p).nonneg b) ?_) (fun p _ => ?_)
   · split
     · exact zero_le_one.trans (hu _)

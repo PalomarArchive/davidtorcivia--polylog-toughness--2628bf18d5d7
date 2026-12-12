@@ -218,7 +218,7 @@ private lemma all_prob {J : Type*} (ν : ∀ i, FinDist (α i)) (D : J → Finse
     exact forall_congr' fun j => forall_congr' fun hj => he j x y fun k hk =>
       h k (mem_compl.mpr fun hi' => disjoint_left.mp (hd (show i ≠ j by grind)) hi' hk)
 
-private abbrev coins (V : Type*) [Fintype V] [DecidableEq V] {p : ℝ}
+abbrev coins (V : Type*) [Fintype V] [DecidableEq V] {p : ℝ}
     (h : 0 ≤ p) (h' : p ≤ 1) := FinDist.pi (fun _ : V => FinDist.bernoulli p h h')
 
 private lemma one_prob {p : ℝ} (h : 0 ≤ p) (h' : p ≤ 1) (v : V) :
