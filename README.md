@@ -5,7 +5,7 @@
 ![Lean 4](https://img.shields.io/badge/Lean-v4.35.0-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.35.0`, Mathlib `v4.35.0`, release `v1.0.1`, **19 library files / 26,714 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
+Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.35.0`, Mathlib `v4.35.0`, release `v1.0.1`, **19 library files / 26,746 lines**, zero `sorry`, zero custom axioms, zero probabilistic oracles, zero external black-box hypotheses) of:
 
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
@@ -68,11 +68,11 @@ ruby scripts/validate-formalization.rb
 ## Repository Layout
 
 - `paper/` — 28-page LaTeX manuscript (`main.tex`, `main.pdf`, `sec_*.tex`, `references.bib`), including Appendix B reproducing the verbatim core Lean 4 definitions and headline theorem statements.
-- `PolylogToughness.lean` (22 lines) + `PolylogToughness/` (18 modules, 26,692 lines) — **19 library files, 26,714 lines total**, plus the Palomar statement file `Challenge.lean` (299 lines) and `Solution.lean` (30 lines):
+- `PolylogToughness.lean` (22 lines) + `PolylogToughness/` (18 modules, 26,724 lines) — **19 library files, 26,746 lines total**, plus the Palomar statement file `Challenge.lean` (299 lines) and `Solution.lean` (30 lines):
   - `Defs.lean` (533 lines): graph invariants, parameters (`Lparam`, `Aparam`, `Tparam`, `Fpot`, `PhiPrice`), switches, binary cycle spaces (`ZSpace`, `Z0Space`, `WSpace`), and finite probability (`FinDist`).
   - `ParameterArith.lean` (1,030 lines): Table 2 and Lemma 5.1 exact numerical, logarithmic, exponential, and asymptotic inequalities.
   - `Elementary.lean` (1,227 lines): Proposition 2.1 (toughness basics) and Proposition 2.3(1)–(4) (convex price-capacity, exponential tails, integer max-flow/min-cut, Hall, vertex Menger, Lovász local lemma).
-  - `Transversal.lean` (1,269 lines): Lemma 2.4 (self-contained $\mathbb{F}_2$-homology proof of the Aharoni–Berger transversal test, Appendix A).
+  - `Transversal.lean` (1,291 lines): Lemma 2.4 (self-contained $\mathbb{F}_2$-homology proof of the Aharoni–Berger transversal test, Appendix A).
   - `Thinning.lean` (2,238 lines): Lemma 3.1(1)–(2) finite thinning-and-sprinkling & stability, Lemma 3.2 seed projection & disjoint degree-64 trees, and Corollary 3.3.
   - `SwitchAndJoining.lean` (1,461 lines): simultaneous switch substitution, Lemma 3.4 tree joining, Lemma 4.2 tree compression, and Lemma 5.4(1) reflection switches.
   - `LocalTheorems.lean` (3,088 lines): Lemmas 4.1 and 4.3, and Theorem 1.3(1)–(2).
@@ -82,7 +82,7 @@ ruby scripts/validate-formalization.rb
   - `MainTheorem.lean` (3,601 lines): Lemma 6.2 fresh-pool correlated trees, Lemma 6.3 $L$-round preparation cascade, and Theorem 1.1.
   - `OrdinaryLinkage.lean` (1,165 lines): self-contained unconditional proof that every noncomplete $32j$-tough graph is $j$-linked (replacing Thomas–Wollan inside the formalization).
   - `BinarySpan.lean` (1,012 lines): Lemma 7.1 twelve-cores exact binary Hamilton-cycle span, even-cycle differences, and $K_n$.
-  - `Consequences.lean` (814 lines): Theorem 1.2(1)–(4).
+  - `Consequences.lean` (824 lines): Theorem 1.2(1)–(4).
   - `GirthEntropy.lean` (1,017 lines): Lemma 8.2 girth-entropy $\Omega(q^2/\ln q)$ switch lower bound.
   - `BlockRing.lean` (2,280 lines): Lemmas 8.3 and 8.5 unified colored block-ring family and layer-counting lower bounds.
   - `Barriers.lean` (470 lines): Theorem 8.1(1)–(2) (`theorem_8_1_*`, aliases of `theorem_1_4_*`) and formal realization separating correlated trees from independent marginal layers.
