@@ -401,7 +401,7 @@ private theorem product_moment (ν : ∀ i, FinDist (α i)) (X : ∀ i, α i →
     simp_rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), mul_sum, Real.exp_sum]
   simp only [FinDist.expect, FinDist.pi, he, ← prod_mul_distrib, Real.exp_sum]
   rw [← Fintype.prod_sum (fun i a => (ν i).w a * (2 : ℝ) ^ X i a)]
-  exact prod_le_prod (fun i _ => sum_nonneg fun a _ =>
+  exact prod_le_prod₀ (fun i _ => sum_nonneg fun a _ =>
     mul_nonneg ((ν i).nonneg a) (by positivity)) (fun i _ => h i)
 
 /-- Upper tail for independent variables taking values in the unit interval. -/
@@ -528,7 +528,7 @@ theorem lovasz_local_lemma (ν : ∀ a, FinDist (α a)) (E : J → (∀ a, α a)
         intro j hj
         by_contra hn
         exact (mem_sdiff.mp hj).2 (mem_sdiff.mpr ⟨(mem_sdiff.mp hj).1, hn⟩)
-      have hprod := prod_le_prod_of_subset_of_le_one (f := q) hsub
+      have hprod := prod_le_prod_of_subset_of_le_one₀ (f := q) hsub
         (fun j _ => (hq j).le) (fun j _ _ => sub_le_self _ (hx j).1)
       have hbad : μ.prob (fun ω => E i ω ∧ avoid B ω) ≤ x i * P R := by
         rw [independent_blocks ν _ _ _ (hd i) hf]
@@ -592,7 +592,7 @@ theorem lovasz_local_lemma_vars (ν : ∀ a, FinDist (α a)) (E : J → (∀ a, 
   have hprod : (1/2 : ℝ) ^ (deps i).card ≤ ∏ j ∈ N, (1 - x j) := by
     rw [← prod_fiberwise_of_maps_to (s := N) (t := deps i) (g := f) (fun j _ => hf j)]
     rw [← prod_const]
-    refine prod_le_prod (by intros; norm_num) ?_
+    refine prod_le_prod₀ (by intros; norm_num) ?_
     intro a _
     refine le_trans ?_ (product_union_bound x hx _)
     have hs : N.filter (fun j => f j = a) ⊆ univ.filter (fun j => a ∈ deps j) := by

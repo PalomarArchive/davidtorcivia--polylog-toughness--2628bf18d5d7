@@ -1507,7 +1507,7 @@ private theorem missBound (μ : Layer M → FinDist Bool) (i j : Layer M)
   unfold Q
   rw [combineCoins D A (keys i j) P dis (fun e _ => dep e),neg_mul,← mul_neg,exp_nat_mul,
     ← prod_const]
-  apply prod_le_prod (fun _ _ => FinDist.prob_nonneg _ _)
+  apply prod_le_prod₀ (fun _ _ => FinDist.prob_nonneg _ _)
   intro e _
   unfold P
   rw [FinDist.prob_compl,fixCoins D _ (fun _ => true)]

@@ -290,9 +290,19 @@ private theorem endpoint_arith (hm : 3 ≤ m) (hmn : m ≤ n) (hp : p = (m:ℝ)/
       p^m * (1-p)^(n-m) * (n-2).choose (m-2) := by
   have hn : (3:ℝ) ≤ n := by exact_mod_cast hm.trans hmn
   have hm' : (3:ℝ) ≤ m := by exact_mod_cast hm
+  have hc2 (k : ℕ) (hk : 1 ≤ k) : (k.choose 2 : ℝ) = (k : ℝ) * ((k : ℝ) - 1) / 2 := by
+    have hmul : 2 * k.choose 2 = k * (k - 1) := by
+      have := Nat.descFactorial_eq_factorial_mul_choose k 2
+      simp [Nat.descFactorial_succ, Nat.factorial] at this
+      linarith
+    have hcast : (2 : ℝ) * (k.choose 2 : ℝ) = (k : ℝ) * ((k : ℝ) - 1) := by
+      have := congrArg (Nat.cast : ℕ → ℝ) hmul
+      push_cast [Nat.cast_sub hk] at this
+      exact this
+    linarith
   have h := congrArg (Nat.cast : ℕ → ℝ)
     (Nat.choose_mul (n := n) (k := m) (s := 2) (by omega))
-  rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_choose_two,Nat.cast_choose_two] at h
+  rw [Nat.cast_mul,Nat.cast_mul,hc2 m (by omega),hc2 n (by omega)] at h
   have h' := mode_bound hm hmn hp
   unfold mass at h'
   rw [div_le_iff₀ (mul_pos (by positivity) (by linarith : (0:ℝ) < n-1))]
