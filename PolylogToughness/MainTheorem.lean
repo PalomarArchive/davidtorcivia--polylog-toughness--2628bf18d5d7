@@ -1,6 +1,10 @@
-import PolylogToughness.MenusAndPacking
-import PolylogToughness.Thinning
-import PolylogToughness.CutSampling
+module
+
+public import PolylogToughness.MenusAndPacking
+public import PolylogToughness.Thinning
+public import PolylogToughness.CutSampling
+
+@[expose] public section
 
 noncomputable section
 namespace PolylogToughness

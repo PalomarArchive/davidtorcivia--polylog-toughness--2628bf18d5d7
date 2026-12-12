@@ -1,7 +1,11 @@
-import PolylogToughness.Elementary
-import PolylogToughness.ParameterArith
-import PolylogToughness.Transversal
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import PolylogToughness.Elementary
+public import PolylogToughness.ParameterArith
+public import PolylogToughness.Transversal
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+@[expose] public section
 
 /-!
 # Finite thinning, seed projection and disjoint trees

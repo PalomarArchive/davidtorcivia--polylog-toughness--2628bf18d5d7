@@ -1,0 +1,264 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages"
+  description: >-
+    A Lean 4 formalization, against Mathlib, of the main theorems of the preprint "Polylogarithmic
+    toughness, Hamilton-connectedness, and spanning linkages" (D. Torcivia, 2026). Write
+    L(n) = 2 + ceil(log2 n), A(n) = 1 + ceil(log2 L(n)) and T(n) = 2^520 L(n)^6 A(n)^8, so that
+    T(n) = Theta((log n)^6 (log log n)^8). The headline theorem says that every graph on n >= 3
+    vertices whose toughness is at least T(n)/2^40 is Hamilton-connected, and hence Hamiltonian. It
+    is stated both with the project's own definitions and with Mathlib's
+    SimpleGraph.Walk.IsHamiltonian and SimpleGraph.IsHamiltonian. This bears on Chvatal's 1973
+    conjecture that some constant toughness forces Hamiltonicity. It does not resolve that
+    conjecture: the threshold proved here grows polylogarithmically in n, and the conjecture asks
+    for a constant. The previous general thresholds known to the author are Chvatal-Erdos-type
+    bounds of order sqrt(n) and an earlier preprint by the same author at n^(2/9+o(1)). At
+    toughness T(n), the formalization also proves the following: deletion resilience;
+    spanning k-linkages for all k up to tau/2^16; and that Hamilton cycles span the binary cycle
+    space Z(G) when n is odd, or its even-size subspace Z_0(G) when n is even. It further proves
+    an almost-spanning theorem: at toughness 2^160 L(n) A(n), any two vertices are joined by a
+    path missing at most 12(256 L(n) + 2) alpha(G) = O(n / log log n) vertices. Non-vacuity
+    theorems show that K_n minus an edge, which is noncomplete, meets the toughness hypotheses
+    once n >= 2^570 (Theorem 1.1) and n >= 2^180 (Theorem 1.3(1)). The constants are explicit and
+    very large. To the author's knowledge no polylogarithmic toughness threshold for
+    Hamiltonicity was previously known, but novelty has not been independently established.
+    The repository also formalizes results that this record does not compare: prescribed path and cycle lengths, a local switch-list theorem, and a girth-entropy and
+    block-ring barrier explaining why the proof uses correlated rather than independent random
+    layers. The proof and most of the Lean code were produced with substantial AI assistance;
+    see automation and review.
+  authors:
+    - "David Torcivia"
+  license: "MIT"
+  responsible_maintainers:
+    - "David Torcivia"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C42", "05C38", "05C40", "05D40", "03B35"]
+
+sources:
+  - title: "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages"
+    authors:
+      - "David Torcivia"
+    id: "doi:10.5281/zenodo.25112868"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25112868"
+    relationship: formalizes
+    note: >-
+      The companion manuscript, by the same author, was developed together with this
+      formalization. It is an unrefereed preprint. Its Appendix B reproduces the Lean definitions
+      and headline statements, and its Table 3 gives the paper-to-Lean correspondence.
+    license: "MIT"
+    author_endorsement: participated
+  - title: "Thinning and sprinkling: from robust sampling to almost Hamiltonicity"
+    authors:
+      - "Micha Christoph"
+      - "Zach Hunter"
+      - "Benny Sudakov"
+    id: "arXiv:2609.30165"
+    type: paper
+    location: "https://arxiv.org/abs/2609.30165"
+    relationship: adapts
+    note: >-
+      The formalization re-proves a finite version of this paper's thinning-and-sprinkling
+      sampling method (PolylogToughness/Thinning.lean, Lemma 3.1 of the companion manuscript),
+      which is a key ingredient of the proof. The manuscript compares Theorem 1.3(1) with this
+      paper's almost-Hamiltonicity result at toughness omega(log^3 n).
+  - title: "The intersection of a matroid and a simplicial complex"
+    authors:
+      - "Ron Aharoni"
+      - "Eli Berger"
+    id: "Trans. Amer. Math. Soc. (2006)"
+    type: paper
+    relationship: adapts
+    note: >-
+      The transversal test used to build correlated bounded-degree trees is proved inside the
+      formalization by a self-contained F_2-homology argument (PolylogToughness/Transversal.lean;
+      Appendix A of the companion manuscript). It is not imported from this paper.
+  - title: "Tough graphs and Hamiltonian circuits"
+    authors:
+      - "Vaclav Chvatal"
+    id: "Discrete Math. (1973)"
+    type: paper
+    relationship: background
+    note: "Defines toughness and states the toughness conjecture that motivates the result."
+  - title: "A note on Hamiltonian circuits"
+    authors:
+      - "Vaclav Chvatal"
+      - "Paul Erdos"
+    id: "Discrete Math. (1972)"
+    type: paper
+    relationship: background
+    note: "Classical sufficient condition behind the earlier sqrt(n)-order toughness thresholds."
+  - title: "Not every 2-tough graph is Hamiltonian"
+    authors:
+      - "Douglas Bauer"
+      - "Hajo J. Broersma"
+      - "Henk J. Veldman"
+    id: "Discrete Appl. Math. (2000)"
+    type: paper
+    relationship: background
+    note: "Non-Hamiltonian graphs of toughness 9/4 - epsilon; any constant in Chvatal's conjecture is at least 9/4."
+  - title: "An improved linear edge bound for graph linkages"
+    authors:
+      - "Robin Thomas"
+      - "Paul Wollan"
+    id: "European J. Combin. (2005)"
+    type: paper
+    relationship: background
+    note: >-
+      The manuscript cites this linkage theorem. The formalization does not use it: it proves
+      instead that every noncomplete 32j-tough graph is j-linked
+      (PolylogToughness/OrdinaryLinkage.lean).
+  - title: "Toughness n^(2/9+o(1)) implies Hamilton-connectedness"
+    authors:
+      - "David Torcivia"
+    id: "doi:10.5281/zenodo.25072245"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25072245"
+    relationship: background
+    note: "Earlier, unrefereed preprint by the same author, superseded by the present result."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    This record compares twelve declarations (see comparator.json and Challenge.lean). They are:
+    Theorem 1.1 in three forms (project definitions, and Mathlib Hamiltonian paths and cycles);
+    the agreement of the project's Hamilton-path predicate with Mathlib's; the closed form of
+    T(n); two non-vacuity theorems; three parts of Theorem 1.2 (deletion resilience, spanning
+    linkages, and the binary span in both parities); and Theorem 1.3(1). All are proved with no
+    sorry and no axioms beyond propext, Classical.choice and Quot.sound. The repository proves
+    further results that are not compared here. They include a single-threshold variant of
+    Theorem 1.1 at T(n), prescribed path and cycle lengths, even-cycle differences, a sharpness
+    example for linkages, the almost-spanning cycle version and local switch-list theorems of
+    Theorem 1.3, and the girth-entropy and block-ring barriers (Theorem 8.1). The manuscript's
+    heuristic discussion of exponents is not formalized. Degenerate cases: a complete graph
+    satisfies the toughness hypothesis for every threshold, by Chvatal's convention
+    tau(K_n) = infinity, and the conclusions hold for it. For a noncomplete graph the threshold
+    can only be met when n is astronomically large, as the non-vacuity theorems quantify.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Google Gemini", "OpenAI Codex", "Anthropic Claude"]
+      framework: "Chat interfaces and coding agents (several)"
+      tool_setup: >-
+        AI-assisted throughout. The models proposed and revised proof strategies, drafted and
+        revised lemmas and their proofs, wrote most of the Lean 4 code, and drafted much of the
+        manuscript's prose. Lean 4 and Mathlib served as the checker, and GitHub Actions CI ran
+        the build, an escape-hatch scan and a #print axioms audit.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "API and subscription services; local machine for builds"
+      prompting_notes: "n/a"
+    - method: manual
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        The author chose the problem and overall approach, directed and iterated on the
+        arguments, assembled the manuscript and repository, and checked the Challenge
+        definitions and statements against the manuscript.
+  spend_usd: "subscription-based"
+  notes: >-
+    The author, an independent researcher, directed AI models that generated and revised the
+    mathematical argument and the Lean formalization. Correctness of the deduction rests on the
+    Lean kernel, together with Palomar's independent checkers. The human contribution consists of
+    direction, iteration, and an audit of the statement surface (the definitions and theorem
+    statements in Challenge.lean). It does not include a line-by-line check of the proofs.
+
+fidelity:
+  divergences: >-
+    The manuscript states Theorem 1.1 with an absolute constant C0 and asymptotic notation. The
+    Lean statements instead fix explicit constants: logarithms are base 2 and rounded up
+    (Nat.clog), and the threshold is T(n)/2^40 with T(n) = 2^520 L^6 A^8. Hamilton-connectedness
+    in Lean includes the condition n >= 3. Toughness is defined by quantifying only over
+    separating sets, so complete graphs are t-tough for every t, matching tau(K_n) = infinity.
+    The Thomas-Wollan linkage theorem cited in the manuscript is replaced in Lean by a
+    self-contained weaker linkage lemma (noncomplete 32j-tough implies j-linked). No other
+    divergences are known.
+
+review:
+  status: "agent-reviewed (partial); no human expert review"
+  reviewers:
+    - "AI models (including Anthropic Claude) reviewed selected lemmas, the parameter chain and the statement surface"
+  notes: >-
+    No human expert has refereed the manuscript or reviewed the Lean proof. AI models
+    spot-checked several key lemmas (the halving cascade, the two-cutoff route lemma and the
+    parameter facts) and statically compared the Lean definitions with the manuscript. The author
+    audited the definitions and theorem statements in Challenge.lean. This is self-assessment and
+    AI review, not peer review.
+
+alignment:
+  namespace: "PolylogToughness"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "PolylogToughness.theorem_1_1"
+      module: "PolylogToughness.MainTheorem"
+      status: proved
+      note: "Explicit-constant form: toughness at least T(n)/2^40 and n >= 3 imply Hamilton-connected."
+    - source: "Theorem 1.1 (Mathlib form)"
+      lean: "PolylogToughness.theorem_1_1_mathlib_hamiltonian_path"
+      module: "PolylogToughness.MathlibBridge"
+      status: proved
+      note: "Same hypothesis; conclusion uses Mathlib's SimpleGraph.Walk.IsHamiltonian."
+    - source: "Theorem 1.1 (Mathlib form)"
+      lean: "PolylogToughness.theorem_1_1_mathlib_hamiltonian"
+      module: "PolylogToughness.MathlibBridge"
+      status: proved
+      note: "Same hypothesis; conclusion is Mathlib's SimpleGraph.IsHamiltonian."
+    - source: "Appendix B (definition check)"
+      lean: "PolylogToughness.isHamiltonPath_iff_mathlib"
+      module: "PolylogToughness.MathlibBridge"
+      status: proved
+      note: "The project's IsHamiltonPath agrees with Mathlib's Hamiltonian walks."
+    - source: "Section 1 / Table 2 (threshold)"
+      lean: "PolylogToughness.Tparam_eq"
+      module: "PolylogToughness.Defs"
+      status: proved
+      note: "T(n) = 2^520 L^6 A^8."
+    - source: "Section 1 (non-vacuity)"
+      lean: "PolylogToughness.nonvacuous_theorem_1_1"
+      module: "PolylogToughness.MathlibBridge"
+      status: proved
+      note: "K_n minus an edge is noncomplete and T(n)/2^40-tough for n >= 2^570."
+    - source: "Section 1 (non-vacuity)"
+      lean: "PolylogToughness.nonvacuous_theorem_1_3"
+      module: "PolylogToughness.MathlibBridge"
+      status: proved
+      note: "K_n minus an edge is noncomplete and 2^160 L A-tough for n >= 2^180."
+    - source: "Theorem 1.2(1)"
+      lean: "PolylogToughness.theorem_1_2_deletion_resilience"
+      module: "PolylogToughness.Consequences"
+      status: proved
+      note: "Deleting any b vertices from a (b/2 + T(n-b)/2^40)-tough graph leaves a Hamilton-connected graph when n - b >= 3."
+    - source: "Theorem 1.2(2)"
+      lean: "PolylogToughness.theorem_1_2_spanning_linkages"
+      module: "PolylogToughness.Consequences"
+      status: proved
+      note: "Noncomplete, tau-tough, tau >= T(n): spanning k-linkages for 1 <= k <= tau/65536."
+    - source: "Theorem 1.2(3), n odd"
+      lean: "PolylogToughness.theorem_1_2_binary_span_odd"
+      module: "PolylogToughness.Consequences"
+      status: proved
+      note: "Hamilton cycles span the binary cycle space Z(G)."
+    - source: "Theorem 1.2(3), n even"
+      lean: "PolylogToughness.theorem_1_2_binary_span_even"
+      module: "PolylogToughness.Consequences"
+      status: proved
+      note: "Hamilton cycles span the even-size subspace Z_0(G)."
+    - source: "Theorem 1.3(1)"
+      lean: "PolylogToughness.theorem_1_3_almost_spanning"
+      module: "PolylogToughness.LocalTheorems"
+      status: proved
+      note: "At toughness 2^160 L A, a u-v path missing at most 12(256 L + 2) alpha(G) vertices."
+
+acknowledgements: >-
+  Lean 4 and Mathlib (leanprover-community); the Palomar starter template and Comparator. The
+  arguments draw on the sources listed above.

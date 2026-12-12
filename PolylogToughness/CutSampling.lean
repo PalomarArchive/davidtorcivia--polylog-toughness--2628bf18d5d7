@@ -1,7 +1,11 @@
-import PolylogToughness.Elementary
-import PolylogToughness.Transversal
-import PolylogToughness.ParameterArith
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import PolylogToughness.Elementary
+public import PolylogToughness.Transversal
+public import PolylogToughness.ParameterArith
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+@[expose] public section
 
 /-! ## Independent edge copies and cut preservation (Section 4.3) -/
 

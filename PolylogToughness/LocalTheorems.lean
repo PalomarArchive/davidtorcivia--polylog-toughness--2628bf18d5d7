@@ -1,6 +1,10 @@
-import PolylogToughness.Thinning
-import PolylogToughness.SwitchAndJoining
-import PolylogToughness.OrdinaryLinkage
+module
+
+public import PolylogToughness.Thinning
+public import PolylogToughness.SwitchAndJoining
+public import PolylogToughness.OrdinaryLinkage
+
+@[expose] public section
 
 /-! # Bounded indegree, coloured seeds and local switch lists -/
 namespace PolylogToughness

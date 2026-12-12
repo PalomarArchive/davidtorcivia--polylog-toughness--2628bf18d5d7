@@ -1,7 +1,11 @@
-import PolylogToughness.Defs
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Data.Finset.Sum
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import PolylogToughness.Defs
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! ## The binary transversal test (Section 2.2) -/
 

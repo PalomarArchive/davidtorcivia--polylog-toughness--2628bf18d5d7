@@ -1,5 +1,9 @@
-import PolylogToughness.MainTheorem
-import PolylogToughness.LocalTheorems
+module
+
+public import PolylogToughness.MainTheorem
+public import PolylogToughness.LocalTheorems
+
+@[expose] public section
 
 /-!
 # Mathlib Bridge and Non-Vacuity Witnesses

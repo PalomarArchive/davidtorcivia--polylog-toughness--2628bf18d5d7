@@ -1,6 +1,10 @@
-import PolylogToughness.MainTheorem
-import PolylogToughness.OrdinaryLinkage
-import PolylogToughness.BinarySpan
+module
+
+public import PolylogToughness.MainTheorem
+public import PolylogToughness.OrdinaryLinkage
+public import PolylogToughness.BinarySpan
+
+@[expose] public section
 
 namespace PolylogToughness
 open SimpleGraph Finset

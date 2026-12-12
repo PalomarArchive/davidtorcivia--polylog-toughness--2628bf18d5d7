@@ -1,8 +1,12 @@
-import PolylogToughness.Elementary
-import PolylogToughness.Transversal
-import PolylogToughness.ExtractionAndRoutes
-import PolylogToughness.SwitchAndJoining
-import PolylogToughness.ParameterArith
+module
+
+public import PolylogToughness.Elementary
+public import PolylogToughness.Transversal
+public import PolylogToughness.ExtractionAndRoutes
+public import PolylogToughness.SwitchAndJoining
+public import PolylogToughness.ParameterArith
+
+@[expose] public section
 
 /-!
 # Reflection menus, deletion pricing and packing

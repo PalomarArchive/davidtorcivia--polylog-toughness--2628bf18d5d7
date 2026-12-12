@@ -1,5 +1,9 @@
-import PolylogToughness.BlockRing
-import PolylogToughness.MainTheorem
+module
+
+public import PolylogToughness.BlockRing
+public import PolylogToughness.MainTheorem
+
+@[expose] public section
 
 namespace PolylogToughness
 open SimpleGraph Finset Real Filter Fresh

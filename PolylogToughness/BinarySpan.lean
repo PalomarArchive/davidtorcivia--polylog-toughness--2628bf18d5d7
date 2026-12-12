@@ -1,6 +1,10 @@
-import PolylogToughness.Defs
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import PolylogToughness.Defs
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! Binary Hamilton spans, core swaps and reflection linkages. -/
 

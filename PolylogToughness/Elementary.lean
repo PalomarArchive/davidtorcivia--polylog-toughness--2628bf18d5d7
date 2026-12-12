@@ -1,9 +1,13 @@
-import PolylogToughness.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Combinatorics.Hall.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import PolylogToughness.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Combinatorics.Hall.Basic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! # Toughness and elementary tools (Section 2.1) -/
 

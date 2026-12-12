@@ -1,6 +1,10 @@
-import PolylogToughness.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
+module
+
+public import PolylogToughness.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 namespace PolylogToughness
 open SimpleGraph Finset

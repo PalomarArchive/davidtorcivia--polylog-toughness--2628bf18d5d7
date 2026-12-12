@@ -4,18 +4,53 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  metadata:
+    name: Check formalization.yaml and MIT licence
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+        with:
+          ruby-version: "3.3.12"
+          bundler-cache: true
+      - name: Validate formalization.yaml
+        run: ruby scripts/validate-formalization.rb
+      - name: Detect the repository licence
+        run: |
+          bundle exec licensee detect LICENSE --json --no-packages --no-readme > "$RUNNER_TEMP/license.json"
+          ruby -rjson -e '
+            report = JSON.parse(File.read(ARGV.fetch(0)))
+            identifiers = report.fetch("licenses").map { |item| item.fetch("spdx_id") }
+            abort "LICENSE is not detected exactly as MIT" unless identifiers == ["MIT"]
+          ' "$RUNNER_TEMP/license.json"
+
+  build:
+    name: Build, escape-hatch scan, axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     defaults:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          auto-config: true
+          persist-credentials: false
+      - name: Check Lean source requirements (module headers, line caps)
+        run: python3 scripts/check-lean-sources.py
+      - name: Check Challenge definitions match Defs.lean
+        run: python3 scripts/check-challenge-sync.py
       - name: Escape-hatch scan
         run: |
           set -euo pipefail
@@ -31,8 +66,9 @@ jobs:
             echo "Escape-hatch scan failed with grep exit code $status"
             exit "$status"
           fi
-      - name: Build PolylogToughness
-        run: lake build PolylogToughness
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: true
       - name: Axiom audit
         run: |
           set -euo pipefail
@@ -191,3 +227,24 @@ jobs:
           print(f"Axiom audit PASSED on all {len(expected)} expected theorems.")
           PY
           rm -f axioms.out
+
+  comparator:
+    name: Check Challenge against Solution (lake comparator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the toolchain's lake comparator
+        run: ./scripts/verify-comparator.sh

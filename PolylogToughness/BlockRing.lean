@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.Pigeonhole
-import PolylogToughness.Elementary
-import PolylogToughness.GirthEntropy
-import PolylogToughness.ParameterArith
+module
+
+public import Mathlib.Combinatorics.Pigeonhole
+public import PolylogToughness.Elementary
+public import PolylogToughness.GirthEntropy
+public import PolylogToughness.ParameterArith
+
+@[expose] public section
 
 /-! # Colored block rings and layer counting
 
