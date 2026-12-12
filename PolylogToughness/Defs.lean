@@ -309,7 +309,7 @@ def ZSpace {V : Type*} [Fintype V] (G : SimpleGraph V) :
       apply hne
       simp [h0]
     · intro v
-      simp [← Finset.mul_sum, ha.2 v]
+      show (∑ u : V, c * a s(v, u)) = 0; rw [← Finset.mul_sum, ha.2 v, mul_zero]
 
 /-- The even-cardinality subspace `Z₀(G) ⊆ Z(G)`. -/
 def Z0Space {V : Type*} [Fintype V] (G : SimpleGraph V) :
@@ -321,7 +321,7 @@ def Z0Space {V : Type*} [Fintype V] (G : SimpleGraph V) :
   zero_mem' := ⟨(ZSpace G).zero_mem, by simp⟩
   smul_mem' := by
     intro c a ha
-    exact ⟨(ZSpace G).smul_mem c ha.1, by simp [← Finset.mul_sum, ha.2]⟩
+    exact ⟨(ZSpace G).smul_mem c ha.1, by show (∑ e : Sym2 V, c * a e) = 0; rw [← Finset.mul_sum, ha.2, mul_zero]⟩
 
 /-- The indicator vector of a walk's edge set (modulo 2, exact for simple cycles). -/
 noncomputable def walkEdgeVec {V : Type*} {G : SimpleGraph V} {u v : V}
