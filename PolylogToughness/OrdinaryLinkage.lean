@@ -1,4 +1,8 @@
-import PolylogToughness.Elementary
+module
+
+public import PolylogToughness.Elementary
+
+@[expose] public section
 
 /-! # Ordinary linkage from linear toughness
 

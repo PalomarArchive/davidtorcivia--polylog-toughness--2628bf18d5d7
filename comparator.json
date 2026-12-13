@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolylogToughness.theorem_1_1",
+    "PolylogToughness.theorem_1_1_mathlib_hamiltonian_path",
+    "PolylogToughness.theorem_1_1_mathlib_hamiltonian",
+    "PolylogToughness.isHamiltonPath_iff_mathlib",
+    "PolylogToughness.Tparam_eq",
+    "PolylogToughness.nonvacuous_theorem_1_1",
+    "PolylogToughness.nonvacuous_theorem_1_3",
+    "PolylogToughness.theorem_1_2_deletion_resilience",
+    "PolylogToughness.theorem_1_2_binary_span_odd",
+    "PolylogToughness.theorem_1_2_binary_span_even",
+    "PolylogToughness.theorem_1_2_spanning_linkages",
+    "PolylogToughness.theorem_1_3_almost_spanning"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

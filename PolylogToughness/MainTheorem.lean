@@ -1,11 +1,17 @@
-import PolylogToughness.MenusAndPacking
-import PolylogToughness.Thinning
-import PolylogToughness.CutSampling
+module
+
+public import PolylogToughness.MenusAndPacking
+public import PolylogToughness.Thinning
+public import PolylogToughness.CutSampling
+
+@[expose] public section
 
 noncomputable section
 namespace PolylogToughness
 open Finset SimpleGraph Real
 open scoped Classical
+
+section
 
 variable {n : ℕ} {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
   {S B : Finset V}
@@ -16,7 +22,7 @@ def PhysicalTree2048 (G : SimpleGraph V) (A : Finset V) : Prop :=
 namespace Fresh
 
 omit [Fintype V] in
-private lemma route (hd : Disjoint S B) (e : OptionPath G S B) :
+lemma route (hd : Disjoint S B) (e : OptionPath G S B) :
     ∃ p : G.Walk e.x.val e.y.val, p.IsPath ∧
       p.support.toFinset = {e.x.val,e.y.val} ∪ e.inside := by
   obtain ⟨x,y,hxy,l,r,hl,hr,hm,_⟩ := e
@@ -60,7 +66,7 @@ private lemma route (hd : Disjoint S B) (e : OptionPath G S B) :
       · ext z
         by_cases hz : z = l <;> by_cases hw : z = r <;> simp [hz,hw,hl,hr]
 
-private def options (G : SimpleGraph V) (hs : S.Nonempty) (hd : Disjoint S B) :
+def options (G : SimpleGraph V) (hs : S.Nonempty) (hd : Disjoint S B) :
     CutOptions S B (OptionPath G S B) where
   ends := OptionPath.ends
   distinct e := e.ne
@@ -70,7 +76,7 @@ private def options (G : SimpleGraph V) (hs : S.Nonempty) (hd : Disjoint S B) :
   nonempty := hs
   disjoint := hd
 
-private def routes (G : SimpleGraph V) (hs : S.Nonempty) (hd : Disjoint S B) :
+def routes (G : SimpleGraph V) (hs : S.Nonempty) (hd : Disjoint S B) :
     (options G hs hd).Paths G where
   walk e := (route hd e).choose
   simple e := (route hd e).choose_spec.1
@@ -80,7 +86,7 @@ def SeedOK (n : ℕ) (G : SimpleGraph V) (S : Finset V) :=
   (∀ I, IsIndepSet G I → fresh_p n * fresh_t n / 2 * I.card ≤ ((Gamma G I ∩ S).card : ℝ)) ∧
   ∀ X ⊆ S, ((undominated G univ (S \ X)).card : ℝ) ≤ 4 * X.card / fresh_p n
 
-private theorem excess (hn : 3 ≤ n) (hs : S.Nonempty) (hd : Disjoint S B)
+theorem excess (hn : 3 ≤ n) (hs : S.Nonempty) (hd : Disjoint S B)
     (h : SeedOK n G S) (hc : IsTough (induceFinset G (B ∪ S)) (fresh_s n)) :
     (options G hs hd).Excess (fresh_s n) := by
   intro X hx Z hz
@@ -141,7 +147,7 @@ indexed by the directed option path and the copy number. -/
 abbrev Draw (n : ℕ) (V : Type*) :=
   Finset V × Finset ((V × V × V × V) × Fin (fresh_J n))
 
-private def pathKey (G : SimpleGraph V) (S B : Finset V) :
+def pathKey (G : SimpleGraph V) (S B : Finset V) :
     OptionPath G S B ↪ V × V × V × V where
   toFun e := (e.x.val,e.l,e.r,e.y.val)
   inj' := by
@@ -150,7 +156,7 @@ private def pathKey (G : SimpleGraph V) (S B : Finset V) :
     rintro ⟨rfl,rfl,rfl,rfl⟩
     rfl
 
-private def draw {E : Type*} [Fintype E] [DecidableEq E]
+def draw {E : Type*} [Fintype E] [DecidableEq E]
     (D : CutOptions S B E) (p : D.Paths G) (key : E ↪ V × V × V × V) (n : ℕ) (he : D.Excess (fresh_s n)) :
     FinDist (Draw n V) :=
   let μ := (lemma_4_4_tree_mixture D he).choose
@@ -207,7 +213,7 @@ private theorem tpos (hn : 3 ≤ n) : 0 < fresh_t n := by
   have := Aparam_ge_three hn
   positivity
 
-private theorem seed_ne (hn : 3 ≤ n) {U W : Finset V} (h : Ready n G U W S B) :
+theorem seed_ne (hn : 3 ≤ n) {U W : Finset V} (h : Ready n G U W S B) :
     S.Nonempty := by
   have ht := tpos hn
   have hp := fresh_p_pos hn
@@ -514,9 +520,9 @@ def reveal (k : ℕ) : Label n → Label n
 def history (k : ℕ) (w : Outcome n V) : Outcome n V :=
   (fun v => reveal k (w.1 v), fun i => if i.val < k then w.2 i else (∅,∅))
 
-private def ind (P : Prop) : ℝ := if P then 1 else 0
+def ind (P : Prop) : ℝ := if P then 1 else 0
 
-private lemma ind_nn (P : Prop) : 0 ≤ ind P := by unfold ind; split <;> simp
+lemma ind_nn (P : Prop) : 0 ≤ ind P := by unfold ind; split <;> simp
 
 omit [DecidableEq I] in
 private lemma prodInd (P : I → Prop) : (∏ i, ind (P i)) = ind (∀ i, P i) := by
@@ -617,7 +623,7 @@ private lemma labelsMean (hn : 3 ≤ n) (i : Fin (fresh_R n)) (l : V → Label n
   simp only [eq,budgetProd,← prod_mul_distrib]
   rw [piMean (fun _ : V => labelLaw hn) (fun v a => f v a * factor i (y v) a),
     piMean (fun _ : V => labelLaw hn) f, mul_sum,Real.exp_sum,← prod_mul_distrib]
-  refine prod_le_prod ?_ (fun v _ => labelMean hn i (l v) (hy v))
+  refine prod_le_prod₀ ?_ (fun v _ => labelMean hn i (l v) (hy v))
   intro v _
   apply sum_nonneg
   intro a _
@@ -1712,7 +1718,7 @@ private lemma chord_law (hn : 3 ≤ n) (hg : IsUsableForIncidence n (induceFinse
     linarith only [h₀,h₁,ht']
 
 /-- Positions are numbered from one through the final copy of the root. -/
-private structure RingData (G : SimpleGraph V) (T : Finset V) (w : V) (a d : ℕ) where
+structure RingData (G : SimpleGraph V) (T : Finset V) (w : V) (a d : ℕ) where
   f : ℕ → V
   pos : 1 ≤ a
   stride : d = 1 ∨ d = 2
@@ -3560,6 +3566,8 @@ theorem lemma_5_1_prepare (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
   obtain ⟨_,_,_,hsize,hb⟩ := lemma_4_5_fresh_pools G hn hnc ht u v hne hq
   exact Cascade.prepare hn (restLe u v) hsize hb
 
+end
+
 /-- Theorem 1.1, Hamilton-connectedness at the reduced toughness threshold. -/
 theorem theorem_1_1 {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
@@ -3575,6 +3583,8 @@ theorem theorem_1_1_hamiltonian {V : Type*} [Fintype V] [DecidableEq V]
     (ht : IsTough G ((Tparam (Fintype.card V) : ℝ) / 2 ^ 40)) :
     IsHamiltonianCycle G :=
   (theorem_1_1 G hn ht).toCycle
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
 theorem theorem_1_1_at_T (G : SimpleGraph V) (hn : 3 ≤ Fintype.card V)
     (ht : IsTough G (Tparam (Fintype.card V) : ℝ)) : IsHamiltonConnected G :=

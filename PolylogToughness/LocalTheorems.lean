@@ -1,6 +1,10 @@
-import PolylogToughness.Thinning
-import PolylogToughness.SwitchAndJoining
-import PolylogToughness.OrdinaryLinkage
+module
+
+public import PolylogToughness.Thinning
+public import PolylogToughness.SwitchAndJoining
+public import PolylogToughness.OrdinaryLinkage
+
+@[expose] public section
 
 /-! # Bounded indegree, coloured seeds and local switch lists -/
 namespace PolylogToughness
@@ -487,7 +491,7 @@ abbrev Eligible (D : Finset V) := {x : V // x ∉ D}
 private def restrictTo (D X : Finset V) : Finset (Eligible D) :=
   univ.filter fun x => x.val ∈ X
 
-private def liftSet {D : Finset V} (X : Finset (Eligible D)) := X.image Subtype.val
+def liftSet {D : Finset V} (X : Finset (Eligible D)) := X.image Subtype.val
 
 variable {D : Finset V}
 

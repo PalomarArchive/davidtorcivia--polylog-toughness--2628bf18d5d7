@@ -1,5 +1,9 @@
-import PolylogToughness.Defs
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import PolylogToughness.Defs
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+@[expose] public section
 
 /-!
 # Switch substitution, reflection, and trees

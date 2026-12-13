@@ -1,18 +1,22 @@
-import PolylogToughness.Defs
-import PolylogToughness.ParameterArith
-import PolylogToughness.Elementary
-import PolylogToughness.Transversal
-import PolylogToughness.ExtractionAndRoutes
-import PolylogToughness.SwitchAndJoining
-import PolylogToughness.BinarySpan
-import PolylogToughness.GirthEntropy
-import PolylogToughness.MenusAndPacking
-import PolylogToughness.Thinning
-import PolylogToughness.CutSampling
-import PolylogToughness.OrdinaryLinkage
-import PolylogToughness.BlockRing
-import PolylogToughness.MainTheorem
-import PolylogToughness.Consequences
-import PolylogToughness.LocalTheorems
-import PolylogToughness.Barriers
-import PolylogToughness.MathlibBridge
+module
+
+public import PolylogToughness.Defs
+public import PolylogToughness.ParameterArith
+public import PolylogToughness.Elementary
+public import PolylogToughness.Transversal
+public import PolylogToughness.ExtractionAndRoutes
+public import PolylogToughness.SwitchAndJoining
+public import PolylogToughness.BinarySpan
+public import PolylogToughness.GirthEntropy
+public import PolylogToughness.MenusAndPacking
+public import PolylogToughness.Thinning
+public import PolylogToughness.CutSampling
+public import PolylogToughness.OrdinaryLinkage
+public import PolylogToughness.BlockRing
+public import PolylogToughness.MainTheorem
+public import PolylogToughness.Consequences
+public import PolylogToughness.LocalTheorems
+public import PolylogToughness.Barriers
+public import PolylogToughness.MathlibBridge
+
+@[expose] public section

@@ -1,8 +1,12 @@
-import PolylogToughness.Elementary
-import PolylogToughness.Transversal
-import PolylogToughness.ExtractionAndRoutes
-import PolylogToughness.SwitchAndJoining
-import PolylogToughness.ParameterArith
+module
+
+public import PolylogToughness.Elementary
+public import PolylogToughness.Transversal
+public import PolylogToughness.ExtractionAndRoutes
+public import PolylogToughness.SwitchAndJoining
+public import PolylogToughness.ParameterArith
+
+@[expose] public section
 
 /-!
 # Reflection menus, deletion pricing and packing
@@ -110,7 +114,7 @@ private lemma avg_bound (f : I → V → ℝ) (h : ∀ i, MenuBound n (f i)) :
   mass := by rw [avg_sum p univ f]; exact avg_le p fun i => (h i).mass
   price y hy := by rw [avg_dot]; exact avg_le p fun i => (h i).price y hy
 
-private def blend {J : I → Type*} [∀ i, Fintype (J i)] (q : ∀ i, FinDist (J i)) :
+def blend {J : I → Type*} [∀ i, Fintype (J i)] (q : ∀ i, FinDist (J i)) :
     FinDist (Sigma J) where
   w z := p.w z.1 * (q z.1).w z.2
   nonneg z := mul_nonneg (p.nonneg _) ((q _).nonneg _)
@@ -721,7 +725,7 @@ private lemma chord_law (hn : 3 ≤ n) (hg : IsUsableForIncidence n (induceFinse
     linarith only [h₀,h₁,ht']
 
 /-- Positions are numbered from one through the final copy of the root. -/
-private structure RingData (G : SimpleGraph V) (T : Finset V) (w : V) (a d : ℕ) where
+structure RingData (G : SimpleGraph V) (T : Finset V) (w : V) (a d : ℕ) where
   f : ℕ → V
   pos : 1 ≤ a
   stride : d = 1 ∨ d = 2
