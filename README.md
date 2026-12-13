@@ -10,11 +10,11 @@ Manuscript and complete, **100% unconditional Lean 4 formalization** (Lean `v4.3
 > **Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages**
 > David Torcivia
 
-**Status:** No human has reviewed the Lean statement or proof, and the manuscript has not been refereed.
+**Status:** The author audited the definitions and theorem statements in `Challenge.lean` against the manuscript, and AI models spot-checked selected lemmas, the parameter chain, and the statement surface. No independent human expert has reviewed the Lean statements or proofs, and the manuscript has not been refereed.
 
 ## Abstract
 
-Chvátal conjectured that some constant toughness forces Hamiltonicity; for general $n$-vertex graphs, the classical Chvátal–Erdős threshold was $\sqrt{n/2} + O(1)$, and an earlier preprint by the author lowered this to $n^{2/9 + o(1)}$. We prove that polylogarithmic toughness—specifically $O((\ln n)^6 (\ln\ln n)^8)$—already implies Hamilton-connectedness, and hence Hamiltonicity. At the same threshold we deduce deletion resilience, spanning $k$-linkages up to linear order $k = \Theta(\tau(G))$ (sharp up to a constant factor), prescribed path and cycle lengths, and exact generation of the binary cycle space by Hamilton cycles. We also show that toughness $O(\ln n \cdot \ln\ln n)$ guarantees paths and cycles through all but $o(n)$ vertices between any two prescribed ends, improving the $\omega(\log^3 n)$ almost-spanning bound of Christoph, Hunter, and Sudakov, together with exact Hamilton-connectedness when vertices admit bounded-size local absorbers. A matching barrier on a high-girth block-ring family shows why correlated trees, rather than independent random layers, are required. All main theorems, including their probabilistic and topological ingredients, are formally verified unconditionally in Lean 4.
+Chvátal conjectured that some constant toughness forces Hamiltonicity; for general $n$-vertex graphs, the classical Chvátal–Erdős threshold was $\sqrt{n/2} + O(1)$, and an earlier preprint by the author lowered this to $n^{2/9 + o(1)}$. We prove that polylogarithmic toughness—specifically $O((\ln n)^6 (\ln\ln n)^8)$—already implies Hamilton-connectedness, and hence Hamiltonicity. At the same threshold we deduce deletion resilience, spanning $k$-linkages on noncomplete graphs up to linear order $k = \Theta(\tau(G))$ (sharp up to a constant factor), prescribed path and cycle lengths, and exact generation of the binary cycle space by Hamilton cycles. We also show that toughness $O(\ln n \cdot \ln\ln n)$ guarantees paths and cycles through all but $o(n)$ vertices between any two prescribed ends, improving the $\omega(\log^3 n)$ almost-spanning bound of Christoph, Hunter, and Sudakov, together with exact Hamilton-connectedness when vertices admit bounded-size local absorbers. A matching barrier on a high-girth block-ring family shows why correlated trees, rather than independent random layers, are required. All main theorems, including their probabilistic and topological ingredients, are formally verified unconditionally in Lean 4.
 
 ## Main Certified Theorems
 
@@ -26,7 +26,7 @@ All main theorems of the paper — including every probabilistic, topological, a
 | **Theorem 1.1 (Mathlib bridge)** (directly in Mathlib's `Walk.IsHamiltonian` and `SimpleGraph.IsHamiltonian`) | `theorem_1_1_mathlib_hamiltonian_path`, `theorem_1_1_mathlib_hamiltonian`, `theorem_1_1_at_T_mathlib_*` | `PolylogToughness/MathlibBridge.lean` |
 | **Non-vacuity witnesses** ($K_n - e$ noncomplete with $\tau = (n-2)/2$ exceeding $T(n)/2^{40}$ for $n \ge 2^{570}$, $T(n)$ for $n \ge 2^{615}$, and $2^{160} L A$ for $n \ge 2^{180}$) | `nonvacuous_theorem_1_1`, `nonvacuous_theorem_1_1_at_T`, `nonvacuous_theorem_1_3` | `PolylogToughness/MathlibBridge.lean` |
 | **Theorem 1.2(1)** (Deletion resilience) | `theorem_1_2_deletion_resilience`, `theorem_1_2_deletion_resilience_le` | `PolylogToughness/Consequences.lean` |
-| **Theorem 1.2(2)** (Spanning $k$-linkages up to $\tau/65536$ & sharpness witness) | `theorem_1_2_spanning_linkages`, `theorem_1_2_spanning_linkages_complete`, `theorem_1_2_linkage_sharpness` | `PolylogToughness/Consequences.lean` |
+| **Theorem 1.2(2)** (Spanning $k$-linkages up to $\tau/65536$ on noncomplete graphs & sharpness witness) | `theorem_1_2_spanning_linkages`, `theorem_1_2_spanning_linkages_complete`, `theorem_1_2_linkage_sharpness` | `PolylogToughness/Consequences.lean` |
 | **Theorem 1.2(3)** (Exact binary Hamilton-cycle span $W(G)$ & $2j$-cycle differences) | `theorem_1_2_binary_span_odd`, `theorem_1_2_binary_span_even`, `theorem_1_2_even_cycle_diff` | `PolylogToughness/Consequences.lean` |
 | **Theorem 1.2(4)** (Prescribed path and cycle lengths) | `theorem_1_2_prescribed_path`, `theorem_1_2_prescribed_cycle` | `PolylogToughness/Consequences.lean` |
 | **Theorem 1.3(1)** (Almost-spanning paths & cycles at $2^{160} L A$) | `theorem_1_3_almost_spanning`, `theorem_1_3_almost_spanning_cycle` | `PolylogToughness/LocalTheorems.lean` |
@@ -46,13 +46,13 @@ In plain language, the compared theorems say the following. Throughout, $L = 2 +
 
 1. **Theorem 1.1.** A graph on $n \ge 3$ vertices with toughness at least $T(n)/2^{40}$ is Hamilton-connected. This is stated three times: with the project's own `IsHamiltonConnected`, with Mathlib's `Walk.IsHamiltonian`, and with Mathlib's `SimpleGraph.IsHamiltonian`. A further theorem shows that the project's Hamilton-path predicate agrees with Mathlib's.
 2. **Non-vacuity.** $K_n$ minus an edge is noncomplete and meets the hypothesis of Theorem 1.1 for $n \ge 2^{570}$, and that of Theorem 1.3(1) for $n \ge 2^{180}$.
-3. **Theorem 1.2**, at toughness $T(n)$:
-   - deleting $b$ vertices from a graph with toughness at least $b/2 + T(n-b)/2^{40}$ leaves it Hamilton-connected;
-   - spanning $k$-linkages exist for every $k \le \tau/2^{16}$;
-   - Hamilton cycles span the binary cycle space $Z(G)$ when $n$ is odd, and its even-size subspace $Z_0(G)$ when $n$ is even.
-4. **Theorem 1.3(1).** At toughness $2^{160} L A$, any two vertices are joined by a path that misses at most $12(256L+2)\,\alpha(G)$ vertices.
+3. **Theorem 1.2**, for graphs on $n \ge 3$ vertices:
+   - deleting any $b$ vertices with $n - b \ge 3$ from a graph with toughness at least $b/2 + T(n-b)/2^{40}$ leaves it Hamilton-connected;
+   - for every noncomplete $\tau$-tough graph on $n \ge 3$ vertices with $\tau \ge T(n)$, spanning $k$-linkages exist for every $1 \le k \le \tau/2^{16}$;
+   - at toughness $T(n)$, Hamilton cycles span the binary cycle space $Z(G)$ when $n$ is odd, and its even-size subspace $Z_0(G)$ when $n$ is even.
+4. **Theorem 1.3(1).** At toughness $2^{160} L A$ on $n \ge 3$ vertices, any two distinct vertices are joined by a path missing at most $12(256L+2)\,\alpha(G)$ vertices (which is $O(n/\log\log n)$ for noncomplete graphs via $\alpha(G) \le n/\tau(G)$, while complete graphs admit a spanning path missing $0$ vertices).
 
-**Limitations.** Theorem 1.1 is a polylogarithmic threshold, not Chvátal's conjectured constant threshold. The constants are explicit and astronomically large. No human expert has reviewed the Lean proof or refereed the manuscript. The mathematics and most of the Lean code were produced with substantial AI assistance (Gemini, Codex, Claude) under the author's direction; see `formalization.yaml`. The repository licence is MIT.
+**Limitations.** Theorem 1.1 is a polylogarithmic threshold, not Chvátal's conjectured constant threshold. The constants are explicit and astronomically large. The author audited the definitions and theorem statements in `Challenge.lean` against the manuscript, and AI models spot-checked selected lemmas, the parameter chain, and the statement surface; no independent human expert has reviewed the Lean statements or proofs or refereed the manuscript. The mathematics and most of the Lean code were produced with substantial AI assistance (Gemini, Codex, Claude) under the author's direction; see `formalization.yaml`. The repository licence is MIT.
 
 To check locally with Lean `v4.35.0` (`lake comparator` needs Linux and `bwrap`):
 

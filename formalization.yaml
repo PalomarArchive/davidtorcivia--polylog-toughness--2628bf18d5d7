@@ -14,12 +14,16 @@ project:
     conjecture that some constant toughness forces Hamiltonicity. It does not resolve that
     conjecture: the threshold proved here grows polylogarithmically in n, and the conjecture asks
     for a constant. The previous general thresholds known to the author are Chvatal-Erdos-type
-    bounds of order sqrt(n) and an earlier preprint by the same author at n^(2/9+o(1)). At
-    toughness T(n), the formalization also proves the following: deletion resilience;
-    spanning k-linkages for all k up to tau/2^16; and that Hamilton cycles span the binary cycle
-    space Z(G) when n is odd, or its even-size subspace Z_0(G) when n is even. It further proves
-    an almost-spanning theorem: at toughness 2^160 L(n) A(n), any two vertices are joined by a
-    path missing at most 12(256 L(n) + 2) alpha(G) = O(n / log log n) vertices. Non-vacuity
+    bounds of order sqrt(n) and an earlier preprint by the same author at n^(2/9+o(1)). For graphs
+    on n >= 3 vertices, the formalization also proves the following: deletion resilience (deleting
+    any b vertices with n - b >= 3 from a (b/2 + T(n-b)/2^40)-tough graph leaves it
+    Hamilton-connected); for noncomplete graphs on n >= 3 vertices with tau >= T(n), spanning
+    k-linkages for every 1 <= k <= tau/2^16; and at toughness T(n), Hamilton cycles span the
+    binary cycle space Z(G) when n is odd, or its even-size subspace Z_0(G) when n is even. It
+    further proves an almost-spanning theorem: at toughness 2^160 L(n) A(n) on n >= 3 vertices,
+    any two distinct vertices are joined by a path missing at most 12(256 L(n) + 2) alpha(G)
+    vertices (O(n / log log n) for noncomplete graphs via alpha(G) <= n/tau(G), while complete
+    graphs admit a spanning path). Non-vacuity
     theorems show that K_n minus an edge, which is noncomplete, meets the toughness hypotheses
     once n >= 2^570 (Theorem 1.1) and n >= 2^180 (Theorem 1.3(1)). The constants are explicit and
     very large. To the author's knowledge no polylogarithmic toughness threshold for

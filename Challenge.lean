@@ -285,8 +285,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {u v : V}
 
 /-- **Theorem 1.3(1).** If `G` on `n ≥ 3` vertices is `2^160 · L(n) · A(n)`-tough, any two
 distinct vertices are joined by a simple path missing at most `12 (256 L(n) + 2) α(G)` vertices,
-where `α(G)` is the independence number. (Since `α(G) ≤ n / τ(G)`, at this threshold the bound is
-`O(n / log log n)` vertices.) -/
+where `α(G)` is the independence number. (For noncomplete `G`, `α(G) ≤ n / τ(G)` makes this
+`O(n / log log n)`; for complete `G`, a spanning `u`-`v` path misses `0` vertices.) -/
 theorem theorem_1_3_almost_spanning (hn : 3 ≤ Fintype.card V)
     (hg : IsTough G (2^160*(Lparam (Fintype.card V) : ℝ)*Aparam (Fintype.card V)))
     (hne : u ≠ v) :
